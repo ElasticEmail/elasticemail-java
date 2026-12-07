@@ -1,0 +1,140 @@
+name: Publish to Maven Central and JitPack
+
+# Two independent jobs, so a failed one can be re-run alone:
+# - jitpack: asks JitPack for the tag's pom, which makes JitPack build com.github.ElasticEmail:elasticemail-java.
+# - central: mvn -P release deploy publishes com.elasticemail:elasticemail to Maven Central through the
+#   Central Portal (the "release" profile in pom.xml adds signing and central-publishing-maven-plugin).
+#   Skipped with a notice while the Maven Central secrets are not configured, and for tags whose pom.xml
+#   predates the release profile. Skips versions Maven Central already has.
+# Runs when a GitHub release is published, or manually for an existing tag. A reviewer approves the run
+# in environment "release".
+# Copied from dev/public-sdk-pipelines github-workflows/java/publish.yml: change it there.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to publish, e.g. 4.5.0"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # bash -eo pipefail: a failing command in a pipe fails the step
+
+concurrency:
+  group: publish-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  jitpack:
+    runs-on: ubuntu-latest
+    environment: release
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Check the tag
+        run: |
+          if ! [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::'$TAG' is not a release tag (expected e.g. 4.5.0)"
+            exit 1
+          fi
+
+      - name: Build on JitPack
+        run: |
+          # JitPack builds a tag the first time someone asks for it, and keeps the result: asking again is harmless.
+          base="https://jitpack.io/com/github/ElasticEmail/elasticemail-java/$TAG"
+          for attempt in $(seq 1 30); do
+            code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 300 "$base/elasticemail-java-$TAG.pom" || true)"
+            if [ "$code" = 200 ]; then
+              echo "JitPack has com.github.ElasticEmail:elasticemail-java:$TAG"
+              exit 0
+            fi
+            echo "attempt $attempt: HTTP $code"
+            sleep 30
+          done
+          echo "::error::JitPack has no build of $TAG. Its build log:"
+          curl -s "$base/build.log" | tail -n 60
+          exit 1
+
+  central:
+    runs-on: ubuntu-latest
+    environment: release
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GROUP_ID: com.elasticemail
+      ARTIFACT_ID: elasticemail
+    steps:
+      - name: Check the tag
+        run: |
+          if ! [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::'$TAG' is not a release tag (expected e.g. 4.5.0)"
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Check the tag matches VERSION
+        run: |
+          version="${TAG#v}"
+          file_version="$(tr -d '[:space:]' < VERSION)"
+          if [ "$file_version" != "$version" ]; then
+            echo "::error::VERSION says $file_version, the tag is $TAG"
+            exit 1
+          fi
+          echo "PKG_VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: "21"
+          server-id: central # <publishingServerId> in the pom's release profile
+          server-username-env-var: MAVEN_CENTRAL_USERNAME
+          server-password-env-var: MAVEN_CENTRAL_PASSWORD
+
+      - name: Check credentials, pom.xml and Maven Central
+        id: central
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+        run: |
+          skip() { echo "::notice::$1"; echo "publish=false" >> "$GITHUB_OUTPUT"; exit 0; }
+          if [ -z "$MAVEN_CENTRAL_USERNAME" ]; then
+            skip "MAVEN_CENTRAL_USERNAME is not configured in environment 'release': Maven Central skipped"
+          fi
+          group="$(mvn -B -q help:evaluate -Dexpression=project.groupId -DforceStdout)"
+          if [ "$group" != "$GROUP_ID" ] || ! grep -q '<id>release</id>' pom.xml; then
+            skip "pom.xml of $TAG has groupId $group and no release profile: it predates Maven Central publishing"
+          fi
+          # Already published? repo1 has it once Central has synced; the Publisher API knows right after publishing.
+          path="$(printf '%s' "$GROUP_ID" | tr . /)/$ARTIFACT_ID/$PKG_VERSION/$ARTIFACT_ID-$PKG_VERSION.pom"
+          code="$(curl -s -o /dev/null -w '%{http_code}' "https://repo1.maven.org/maven2/$path")"
+          case "$code" in
+            200) skip "$GROUP_ID:$ARTIFACT_ID:$PKG_VERSION is already on Maven Central, nothing to publish" ;;
+            404) ;;
+            *)   echo "::error::repo1.maven.org answered HTTP $code, not publishing blind"; exit 1 ;;
+          esac
+          token="$(printf '%s:%s' "$MAVEN_CENTRAL_USERNAME" "$MAVEN_CENTRAL_PASSWORD" | base64 -w0)"
+          published="$(curl -sSf -H "Authorization: Bearer $token" \
+            "https://central.sonatype.com/api/v1/publisher/published?namespace=$GROUP_ID&name=$ARTIFACT_ID&version=$PKG_VERSION" \
+            | jq -r .published)"
+          if [ "$published" = true ]; then
+            skip "$GROUP_ID:$ARTIFACT_ID:$PKG_VERSION is already published on the Central Portal (repo1 not synced yet)"
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to Maven Central
+        if: steps.central.outputs.publish == 'true'
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }} # armored private key, read by maven-gpg-plugin's bc signer
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+        run: mvn -B -P release -DskipTests deploy
