@@ -30,6 +30,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -49,7 +50,7 @@ import com.elasticemail.client.JSON;
 /**
  * DomainUpdatePayload
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-08-27T04:05:08.905783Z[Etc/UTC]", comments = "Generator version: 7.11.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class DomainUpdatePayload {
   public static final String SERIALIZED_NAME_CERTIFICATE_STATUS = "CertificateStatus";
   @SerializedName(SERIALIZED_NAME_CERTIFICATE_STATUS)
@@ -188,10 +189,7 @@ public class DomainUpdatePayload {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -200,14 +198,10 @@ public class DomainUpdatePayload {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>();
-    openapiFields.add("CertificateStatus");
-    openapiFields.add("VERP");
-    openapiFields.add("CustomBouncesDomain");
-    openapiFields.add("IsCustomBouncesDomainDefault");
+    openapiFields = new HashSet<String>(Arrays.asList("CertificateStatus", "VERP", "CustomBouncesDomain", "IsCustomBouncesDomainDefault"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -219,7 +213,7 @@ public class DomainUpdatePayload {
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
         if (!DomainUpdatePayload.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in DomainUpdatePayload is not found in the empty JSON string", DomainUpdatePayload.openapiRequiredFields.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in DomainUpdatePayload is not found in the empty JSON string", DomainUpdatePayload.openapiRequiredFields.toString()));
         }
       }
 
@@ -227,7 +221,7 @@ public class DomainUpdatePayload {
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!DomainUpdatePayload.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `DomainUpdatePayload` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `DomainUpdatePayload` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
@@ -236,7 +230,7 @@ public class DomainUpdatePayload {
         CertificateValidationStatus.validateJsonElement(jsonObj.get("CertificateStatus"));
       }
       if ((jsonObj.get("CustomBouncesDomain") != null && !jsonObj.get("CustomBouncesDomain").isJsonNull()) && !jsonObj.get("CustomBouncesDomain").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `CustomBouncesDomain` to be a primitive type in the JSON string but got `%s`", jsonObj.get("CustomBouncesDomain").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `CustomBouncesDomain` to be a primitive type in the JSON string but got `%s`", jsonObj.get("CustomBouncesDomain").toString()));
       }
   }
 

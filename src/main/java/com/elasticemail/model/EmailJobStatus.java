@@ -32,6 +32,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -51,7 +52,7 @@ import com.elasticemail.client.JSON;
 /**
  * EmailJobStatus
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-08-27T04:05:08.905783Z[Etc/UTC]", comments = "Generator version: 7.11.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class EmailJobStatus {
   public static final String SERIALIZED_NAME_I_D = "ID";
   @SerializedName(SERIALIZED_NAME_I_D)
@@ -678,10 +679,7 @@ public class EmailJobStatus {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -690,30 +688,10 @@ public class EmailJobStatus {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>();
-    openapiFields.add("ID");
-    openapiFields.add("Status");
-    openapiFields.add("RecipientsCount");
-    openapiFields.add("Failed");
-    openapiFields.add("FailedCount");
-    openapiFields.add("Sent");
-    openapiFields.add("SentCount");
-    openapiFields.add("Delivered");
-    openapiFields.add("DeliveredCount");
-    openapiFields.add("Pending");
-    openapiFields.add("PendingCount");
-    openapiFields.add("Opened");
-    openapiFields.add("OpenedCount");
-    openapiFields.add("Clicked");
-    openapiFields.add("ClickedCount");
-    openapiFields.add("Unsubscribed");
-    openapiFields.add("UnsubscribedCount");
-    openapiFields.add("AbuseReports");
-    openapiFields.add("AbuseReportsCount");
-    openapiFields.add("MessageIDs");
+    openapiFields = new HashSet<String>(Arrays.asList("ID", "Status", "RecipientsCount", "Failed", "FailedCount", "Sent", "SentCount", "Delivered", "DeliveredCount", "Pending", "PendingCount", "Opened", "OpenedCount", "Clicked", "ClickedCount", "Unsubscribed", "UnsubscribedCount", "AbuseReports", "AbuseReportsCount", "MessageIDs"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -725,7 +703,7 @@ public class EmailJobStatus {
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
         if (!EmailJobStatus.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in EmailJobStatus is not found in the empty JSON string", EmailJobStatus.openapiRequiredFields.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in EmailJobStatus is not found in the empty JSON string", EmailJobStatus.openapiRequiredFields.toString()));
         }
       }
 
@@ -733,22 +711,22 @@ public class EmailJobStatus {
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!EmailJobStatus.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `EmailJobStatus` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `EmailJobStatus` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("ID") != null && !jsonObj.get("ID").isJsonNull()) && !jsonObj.get("ID").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `ID` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ID").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ID` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ID").toString()));
       }
       if ((jsonObj.get("Status") != null && !jsonObj.get("Status").isJsonNull()) && !jsonObj.get("Status").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Status").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Status").toString()));
       }
       if (jsonObj.get("Failed") != null && !jsonObj.get("Failed").isJsonNull()) {
         JsonArray jsonArrayfailed = jsonObj.getAsJsonArray("Failed");
         if (jsonArrayfailed != null) {
           // ensure the json data is an array
           if (!jsonObj.get("Failed").isJsonArray()) {
-            throw new IllegalArgumentException(String.format("Expected the field `Failed` to be an array in the JSON string but got `%s`", jsonObj.get("Failed").toString()));
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Failed` to be an array in the JSON string but got `%s`", jsonObj.get("Failed").toString()));
           }
 
           // validate the optional field `Failed` (array)
@@ -759,35 +737,35 @@ public class EmailJobStatus {
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("Sent") != null && !jsonObj.get("Sent").isJsonNull() && !jsonObj.get("Sent").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Sent` to be an array in the JSON string but got `%s`", jsonObj.get("Sent").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Sent` to be an array in the JSON string but got `%s`", jsonObj.get("Sent").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("Delivered") != null && !jsonObj.get("Delivered").isJsonNull() && !jsonObj.get("Delivered").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Delivered` to be an array in the JSON string but got `%s`", jsonObj.get("Delivered").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Delivered` to be an array in the JSON string but got `%s`", jsonObj.get("Delivered").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("Pending") != null && !jsonObj.get("Pending").isJsonNull() && !jsonObj.get("Pending").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Pending` to be an array in the JSON string but got `%s`", jsonObj.get("Pending").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Pending` to be an array in the JSON string but got `%s`", jsonObj.get("Pending").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("Opened") != null && !jsonObj.get("Opened").isJsonNull() && !jsonObj.get("Opened").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Opened` to be an array in the JSON string but got `%s`", jsonObj.get("Opened").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Opened` to be an array in the JSON string but got `%s`", jsonObj.get("Opened").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("Clicked") != null && !jsonObj.get("Clicked").isJsonNull() && !jsonObj.get("Clicked").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Clicked` to be an array in the JSON string but got `%s`", jsonObj.get("Clicked").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Clicked` to be an array in the JSON string but got `%s`", jsonObj.get("Clicked").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("Unsubscribed") != null && !jsonObj.get("Unsubscribed").isJsonNull() && !jsonObj.get("Unsubscribed").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Unsubscribed` to be an array in the JSON string but got `%s`", jsonObj.get("Unsubscribed").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Unsubscribed` to be an array in the JSON string but got `%s`", jsonObj.get("Unsubscribed").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("AbuseReports") != null && !jsonObj.get("AbuseReports").isJsonNull() && !jsonObj.get("AbuseReports").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `AbuseReports` to be an array in the JSON string but got `%s`", jsonObj.get("AbuseReports").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `AbuseReports` to be an array in the JSON string but got `%s`", jsonObj.get("AbuseReports").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("MessageIDs") != null && !jsonObj.get("MessageIDs").isJsonNull() && !jsonObj.get("MessageIDs").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `MessageIDs` to be an array in the JSON string but got `%s`", jsonObj.get("MessageIDs").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `MessageIDs` to be an array in the JSON string but got `%s`", jsonObj.get("MessageIDs").toString()));
       }
   }
 

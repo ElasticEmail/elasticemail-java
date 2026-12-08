@@ -31,6 +31,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -50,7 +51,7 @@ import com.elasticemail.client.JSON;
 /**
  * A set of lists and segments names to read recipients from
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-08-27T04:05:08.905783Z[Etc/UTC]", comments = "Generator version: 7.11.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class CampaignRecipient {
   public static final String SERIALIZED_NAME_LIST_NAMES = "ListNames";
   @SerializedName(SERIALIZED_NAME_LIST_NAMES)
@@ -153,10 +154,7 @@ public class CampaignRecipient {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -165,12 +163,10 @@ public class CampaignRecipient {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>();
-    openapiFields.add("ListNames");
-    openapiFields.add("SegmentNames");
+    openapiFields = new HashSet<String>(Arrays.asList("ListNames", "SegmentNames"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -182,7 +178,7 @@ public class CampaignRecipient {
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
         if (!CampaignRecipient.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in CampaignRecipient is not found in the empty JSON string", CampaignRecipient.openapiRequiredFields.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in CampaignRecipient is not found in the empty JSON string", CampaignRecipient.openapiRequiredFields.toString()));
         }
       }
 
@@ -190,17 +186,17 @@ public class CampaignRecipient {
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!CampaignRecipient.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `CampaignRecipient` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `CampaignRecipient` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // ensure the optional json data is an array if present
       if (jsonObj.get("ListNames") != null && !jsonObj.get("ListNames").isJsonNull() && !jsonObj.get("ListNames").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `ListNames` to be an array in the JSON string but got `%s`", jsonObj.get("ListNames").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ListNames` to be an array in the JSON string but got `%s`", jsonObj.get("ListNames").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("SegmentNames") != null && !jsonObj.get("SegmentNames").isJsonNull() && !jsonObj.get("SegmentNames").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `SegmentNames` to be an array in the JSON string but got `%s`", jsonObj.get("SegmentNames").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `SegmentNames` to be an array in the JSON string but got `%s`", jsonObj.get("SegmentNames").toString()));
       }
   }
 

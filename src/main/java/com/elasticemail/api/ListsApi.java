@@ -91,7 +91,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsByListnameContactsGetCall(String listname, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call listsByListnameContactsGetCall(@javax.annotation.Nonnull String listname, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -145,7 +145,7 @@ public class ListsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listsByListnameContactsGetValidateBeforeCall(String listname, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listsByListnameContactsGetValidateBeforeCall(@javax.annotation.Nonnull String listname, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'listname' is set
         if (listname == null) {
             throw new ApiException("Missing the required parameter 'listname' when calling listsByListnameContactsGet(Async)");
@@ -170,7 +170,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<Contact> listsByListnameContactsGet(String listname, Integer limit, Integer offset) throws ApiException {
+    public List<Contact> listsByListnameContactsGet(@javax.annotation.Nonnull String listname, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<Contact>> localVarResp = listsByListnameContactsGetWithHttpInfo(listname, limit, offset);
         return localVarResp.getData();
     }
@@ -190,7 +190,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<Contact>> listsByListnameContactsGetWithHttpInfo(String listname, Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<Contact>> listsByListnameContactsGetWithHttpInfo(@javax.annotation.Nonnull String listname, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = listsByListnameContactsGetValidateBeforeCall(listname, limit, offset, null);
         Type localVarReturnType = new TypeToken<List<Contact>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -212,13 +212,14 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsByListnameContactsGetAsync(String listname, Integer limit, Integer offset, final ApiCallback<List<Contact>> _callback) throws ApiException {
+    public okhttp3.Call listsByListnameContactsGetAsync(@javax.annotation.Nonnull String listname, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<Contact>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listsByListnameContactsGetValidateBeforeCall(listname, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<Contact>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for listsByNameContactsPost
      * @param name Name of your list. (required)
@@ -233,7 +234,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsByNameContactsPostCall(String name, EmailsPayload emailsPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call listsByNameContactsPostCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull EmailsPayload emailsPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -280,7 +281,7 @@ public class ListsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listsByNameContactsPostValidateBeforeCall(String name, EmailsPayload emailsPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listsByNameContactsPostValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull EmailsPayload emailsPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling listsByNameContactsPost(Async)");
@@ -309,7 +310,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ContactsList listsByNameContactsPost(String name, EmailsPayload emailsPayload) throws ApiException {
+    public ContactsList listsByNameContactsPost(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull EmailsPayload emailsPayload) throws ApiException {
         ApiResponse<ContactsList> localVarResp = listsByNameContactsPostWithHttpInfo(name, emailsPayload);
         return localVarResp.getData();
     }
@@ -328,7 +329,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ContactsList> listsByNameContactsPostWithHttpInfo(String name, EmailsPayload emailsPayload) throws ApiException {
+    public ApiResponse<ContactsList> listsByNameContactsPostWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull EmailsPayload emailsPayload) throws ApiException {
         okhttp3.Call localVarCall = listsByNameContactsPostValidateBeforeCall(name, emailsPayload, null);
         Type localVarReturnType = new TypeToken<ContactsList>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -349,13 +350,14 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsByNameContactsPostAsync(String name, EmailsPayload emailsPayload, final ApiCallback<ContactsList> _callback) throws ApiException {
+    public okhttp3.Call listsByNameContactsPostAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull EmailsPayload emailsPayload, final ApiCallback<ContactsList> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listsByNameContactsPostValidateBeforeCall(name, emailsPayload, _callback);
         Type localVarReturnType = new TypeToken<ContactsList>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for listsByNameContactsRemovePost
      * @param name Name of your list. (required)
@@ -370,7 +372,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsByNameContactsRemovePostCall(String name, EmailsPayload emailsPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call listsByNameContactsRemovePostCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull EmailsPayload emailsPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -416,7 +418,7 @@ public class ListsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listsByNameContactsRemovePostValidateBeforeCall(String name, EmailsPayload emailsPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listsByNameContactsRemovePostValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull EmailsPayload emailsPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling listsByNameContactsRemovePost(Async)");
@@ -444,7 +446,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void listsByNameContactsRemovePost(String name, EmailsPayload emailsPayload) throws ApiException {
+    public void listsByNameContactsRemovePost(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull EmailsPayload emailsPayload) throws ApiException {
         listsByNameContactsRemovePostWithHttpInfo(name, emailsPayload);
     }
 
@@ -462,7 +464,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> listsByNameContactsRemovePostWithHttpInfo(String name, EmailsPayload emailsPayload) throws ApiException {
+    public ApiResponse<Void> listsByNameContactsRemovePostWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull EmailsPayload emailsPayload) throws ApiException {
         okhttp3.Call localVarCall = listsByNameContactsRemovePostValidateBeforeCall(name, emailsPayload, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -482,12 +484,13 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsByNameContactsRemovePostAsync(String name, EmailsPayload emailsPayload, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call listsByNameContactsRemovePostAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull EmailsPayload emailsPayload, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listsByNameContactsRemovePostValidateBeforeCall(name, emailsPayload, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for listsByNameDelete
      * @param name Name of your list. (required)
@@ -501,7 +504,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsByNameDeleteCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call listsByNameDeleteCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -546,7 +549,7 @@ public class ListsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listsByNameDeleteValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listsByNameDeleteValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling listsByNameDelete(Async)");
@@ -568,7 +571,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void listsByNameDelete(String name) throws ApiException {
+    public void listsByNameDelete(@javax.annotation.Nonnull String name) throws ApiException {
         listsByNameDeleteWithHttpInfo(name);
     }
 
@@ -585,7 +588,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> listsByNameDeleteWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<Void> listsByNameDeleteWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = listsByNameDeleteValidateBeforeCall(name, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -604,12 +607,13 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsByNameDeleteAsync(String name, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call listsByNameDeleteAsync(@javax.annotation.Nonnull String name, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listsByNameDeleteValidateBeforeCall(name, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for listsByNameGet
      * @param name Name of your list. (required)
@@ -623,7 +627,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsByNameGetCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call listsByNameGetCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -669,7 +673,7 @@ public class ListsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listsByNameGetValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listsByNameGetValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling listsByNameGet(Async)");
@@ -692,7 +696,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ContactsList listsByNameGet(String name) throws ApiException {
+    public ContactsList listsByNameGet(@javax.annotation.Nonnull String name) throws ApiException {
         ApiResponse<ContactsList> localVarResp = listsByNameGetWithHttpInfo(name);
         return localVarResp.getData();
     }
@@ -710,7 +714,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ContactsList> listsByNameGetWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<ContactsList> listsByNameGetWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = listsByNameGetValidateBeforeCall(name, null);
         Type localVarReturnType = new TypeToken<ContactsList>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -730,13 +734,14 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsByNameGetAsync(String name, final ApiCallback<ContactsList> _callback) throws ApiException {
+    public okhttp3.Call listsByNameGetAsync(@javax.annotation.Nonnull String name, final ApiCallback<ContactsList> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listsByNameGetValidateBeforeCall(name, _callback);
         Type localVarReturnType = new TypeToken<ContactsList>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for listsByNamePut
      * @param name Name of your list. (required)
@@ -751,7 +756,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsByNamePutCall(String name, ListUpdatePayload listUpdatePayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call listsByNamePutCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull ListUpdatePayload listUpdatePayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -798,7 +803,7 @@ public class ListsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listsByNamePutValidateBeforeCall(String name, ListUpdatePayload listUpdatePayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listsByNamePutValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull ListUpdatePayload listUpdatePayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling listsByNamePut(Async)");
@@ -827,7 +832,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ContactsList listsByNamePut(String name, ListUpdatePayload listUpdatePayload) throws ApiException {
+    public ContactsList listsByNamePut(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull ListUpdatePayload listUpdatePayload) throws ApiException {
         ApiResponse<ContactsList> localVarResp = listsByNamePutWithHttpInfo(name, listUpdatePayload);
         return localVarResp.getData();
     }
@@ -846,7 +851,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ContactsList> listsByNamePutWithHttpInfo(String name, ListUpdatePayload listUpdatePayload) throws ApiException {
+    public ApiResponse<ContactsList> listsByNamePutWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull ListUpdatePayload listUpdatePayload) throws ApiException {
         okhttp3.Call localVarCall = listsByNamePutValidateBeforeCall(name, listUpdatePayload, null);
         Type localVarReturnType = new TypeToken<ContactsList>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -867,13 +872,14 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsByNamePutAsync(String name, ListUpdatePayload listUpdatePayload, final ApiCallback<ContactsList> _callback) throws ApiException {
+    public okhttp3.Call listsByNamePutAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull ListUpdatePayload listUpdatePayload, final ApiCallback<ContactsList> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listsByNamePutValidateBeforeCall(name, listUpdatePayload, _callback);
         Type localVarReturnType = new TypeToken<ContactsList>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for listsGet
      * @param limit Maximum number of returned items. (optional)
@@ -888,7 +894,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsGetCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call listsGetCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -941,7 +947,7 @@ public class ListsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listsGetValidateBeforeCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listsGetValidateBeforeCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         return listsGetCall(limit, offset, _callback);
 
     }
@@ -960,7 +966,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<ContactsList> listsGet(Integer limit, Integer offset) throws ApiException {
+    public List<ContactsList> listsGet(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<ContactsList>> localVarResp = listsGetWithHttpInfo(limit, offset);
         return localVarResp.getData();
     }
@@ -979,7 +985,7 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<ContactsList>> listsGetWithHttpInfo(Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<ContactsList>> listsGetWithHttpInfo(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = listsGetValidateBeforeCall(limit, offset, null);
         Type localVarReturnType = new TypeToken<List<ContactsList>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1000,13 +1006,14 @@ public class ListsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsGetAsync(Integer limit, Integer offset, final ApiCallback<List<ContactsList>> _callback) throws ApiException {
+    public okhttp3.Call listsGetAsync(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<ContactsList>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listsGetValidateBeforeCall(limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<ContactsList>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for listsPost
      * @param listPayload  (required)
@@ -1020,7 +1027,7 @@ public class ListsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsPostCall(ListPayload listPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call listsPostCall(@javax.annotation.Nonnull ListPayload listPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1066,7 +1073,7 @@ public class ListsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listsPostValidateBeforeCall(ListPayload listPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listsPostValidateBeforeCall(@javax.annotation.Nonnull ListPayload listPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'listPayload' is set
         if (listPayload == null) {
             throw new ApiException("Missing the required parameter 'listPayload' when calling listsPost(Async)");
@@ -1089,7 +1096,7 @@ public class ListsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ContactsList listsPost(ListPayload listPayload) throws ApiException {
+    public ContactsList listsPost(@javax.annotation.Nonnull ListPayload listPayload) throws ApiException {
         ApiResponse<ContactsList> localVarResp = listsPostWithHttpInfo(listPayload);
         return localVarResp.getData();
     }
@@ -1107,7 +1114,7 @@ public class ListsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ContactsList> listsPostWithHttpInfo(ListPayload listPayload) throws ApiException {
+    public ApiResponse<ContactsList> listsPostWithHttpInfo(@javax.annotation.Nonnull ListPayload listPayload) throws ApiException {
         okhttp3.Call localVarCall = listsPostValidateBeforeCall(listPayload, null);
         Type localVarReturnType = new TypeToken<ContactsList>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1127,11 +1134,12 @@ public class ListsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listsPostAsync(ListPayload listPayload, final ApiCallback<ContactsList> _callback) throws ApiException {
+    public okhttp3.Call listsPostAsync(@javax.annotation.Nonnull ListPayload listPayload, final ApiCallback<ContactsList> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = listsPostValidateBeforeCall(listPayload, _callback);
         Type localVarReturnType = new TypeToken<ContactsList>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

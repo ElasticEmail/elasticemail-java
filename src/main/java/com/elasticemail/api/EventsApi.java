@@ -97,7 +97,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsByTransactionidGetCall(String transactionid, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call eventsByTransactionidGetCall(@javax.annotation.Nonnull String transactionid, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -163,7 +163,7 @@ public class EventsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call eventsByTransactionidGetValidateBeforeCall(String transactionid, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call eventsByTransactionidGetValidateBeforeCall(@javax.annotation.Nonnull String transactionid, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'transactionid' is set
         if (transactionid == null) {
             throw new ApiException("Missing the required parameter 'transactionid' when calling eventsByTransactionidGet(Async)");
@@ -191,7 +191,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<RecipientEvent> eventsByTransactionidGet(String transactionid, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset) throws ApiException {
+    public List<RecipientEvent> eventsByTransactionidGet(@javax.annotation.Nonnull String transactionid, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<RecipientEvent>> localVarResp = eventsByTransactionidGetWithHttpInfo(transactionid, from, to, orderBy, limit, offset);
         return localVarResp.getData();
     }
@@ -214,7 +214,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<RecipientEvent>> eventsByTransactionidGetWithHttpInfo(String transactionid, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<RecipientEvent>> eventsByTransactionidGetWithHttpInfo(@javax.annotation.Nonnull String transactionid, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = eventsByTransactionidGetValidateBeforeCall(transactionid, from, to, orderBy, limit, offset, null);
         Type localVarReturnType = new TypeToken<List<RecipientEvent>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -239,13 +239,14 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsByTransactionidGetAsync(String transactionid, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset, final ApiCallback<List<RecipientEvent>> _callback) throws ApiException {
+    public okhttp3.Call eventsByTransactionidGetAsync(@javax.annotation.Nonnull String transactionid, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<RecipientEvent>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = eventsByTransactionidGetValidateBeforeCall(transactionid, from, to, orderBy, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<RecipientEvent>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for eventsChannelsByNameExportPost
      * @param name Name of selected channel. (required)
@@ -265,7 +266,7 @@ public class EventsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsChannelsByNameExportPostCall(String name, List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, ExportFileFormats fileFormat, CompressionFormat compressionFormat, String fileName, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call eventsChannelsByNameExportPostCall(@javax.annotation.Nonnull String name, @javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable ExportFileFormats fileFormat, @javax.annotation.Nullable CompressionFormat compressionFormat, @javax.annotation.Nullable String fileName, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -335,7 +336,7 @@ public class EventsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call eventsChannelsByNameExportPostValidateBeforeCall(String name, List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, ExportFileFormats fileFormat, CompressionFormat compressionFormat, String fileName, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call eventsChannelsByNameExportPostValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable ExportFileFormats fileFormat, @javax.annotation.Nullable CompressionFormat compressionFormat, @javax.annotation.Nullable String fileName, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling eventsChannelsByNameExportPost(Async)");
@@ -364,7 +365,7 @@ public class EventsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public ExportLink eventsChannelsByNameExportPost(String name, List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, ExportFileFormats fileFormat, CompressionFormat compressionFormat, String fileName) throws ApiException {
+    public ExportLink eventsChannelsByNameExportPost(@javax.annotation.Nonnull String name, @javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable ExportFileFormats fileFormat, @javax.annotation.Nullable CompressionFormat compressionFormat, @javax.annotation.Nullable String fileName) throws ApiException {
         ApiResponse<ExportLink> localVarResp = eventsChannelsByNameExportPostWithHttpInfo(name, eventTypes, from, to, fileFormat, compressionFormat, fileName);
         return localVarResp.getData();
     }
@@ -388,7 +389,7 @@ public class EventsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ExportLink> eventsChannelsByNameExportPostWithHttpInfo(String name, List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, ExportFileFormats fileFormat, CompressionFormat compressionFormat, String fileName) throws ApiException {
+    public ApiResponse<ExportLink> eventsChannelsByNameExportPostWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable ExportFileFormats fileFormat, @javax.annotation.Nullable CompressionFormat compressionFormat, @javax.annotation.Nullable String fileName) throws ApiException {
         okhttp3.Call localVarCall = eventsChannelsByNameExportPostValidateBeforeCall(name, eventTypes, from, to, fileFormat, compressionFormat, fileName, null);
         Type localVarReturnType = new TypeToken<ExportLink>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -414,13 +415,14 @@ public class EventsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsChannelsByNameExportPostAsync(String name, List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, ExportFileFormats fileFormat, CompressionFormat compressionFormat, String fileName, final ApiCallback<ExportLink> _callback) throws ApiException {
+    public okhttp3.Call eventsChannelsByNameExportPostAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable ExportFileFormats fileFormat, @javax.annotation.Nullable CompressionFormat compressionFormat, @javax.annotation.Nullable String fileName, final ApiCallback<ExportLink> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = eventsChannelsByNameExportPostValidateBeforeCall(name, eventTypes, from, to, fileFormat, compressionFormat, fileName, _callback);
         Type localVarReturnType = new TypeToken<ExportLink>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for eventsChannelsByNameGet
      * @param name Name of selected channel. (required)
@@ -440,7 +442,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsChannelsByNameGetCall(String name, List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call eventsChannelsByNameGetCall(@javax.annotation.Nonnull String name, @javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -510,7 +512,7 @@ public class EventsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call eventsChannelsByNameGetValidateBeforeCall(String name, List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call eventsChannelsByNameGetValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling eventsChannelsByNameGet(Async)");
@@ -539,7 +541,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<RecipientEvent> eventsChannelsByNameGet(String name, List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset) throws ApiException {
+    public List<RecipientEvent> eventsChannelsByNameGet(@javax.annotation.Nonnull String name, @javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<RecipientEvent>> localVarResp = eventsChannelsByNameGetWithHttpInfo(name, eventTypes, from, to, orderBy, limit, offset);
         return localVarResp.getData();
     }
@@ -563,7 +565,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<RecipientEvent>> eventsChannelsByNameGetWithHttpInfo(String name, List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<RecipientEvent>> eventsChannelsByNameGetWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = eventsChannelsByNameGetValidateBeforeCall(name, eventTypes, from, to, orderBy, limit, offset, null);
         Type localVarReturnType = new TypeToken<List<RecipientEvent>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -589,13 +591,14 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsChannelsByNameGetAsync(String name, List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset, final ApiCallback<List<RecipientEvent>> _callback) throws ApiException {
+    public okhttp3.Call eventsChannelsByNameGetAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<RecipientEvent>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = eventsChannelsByNameGetValidateBeforeCall(name, eventTypes, from, to, orderBy, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<RecipientEvent>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for eventsChannelsExportByIdStatusGet
      * @param id ID of the exported file (required)
@@ -609,7 +612,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsChannelsExportByIdStatusGetCall(String id, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call eventsChannelsExportByIdStatusGetCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -655,7 +658,7 @@ public class EventsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call eventsChannelsExportByIdStatusGetValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call eventsChannelsExportByIdStatusGetValidateBeforeCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling eventsChannelsExportByIdStatusGet(Async)");
@@ -678,7 +681,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ExportStatus eventsChannelsExportByIdStatusGet(String id) throws ApiException {
+    public ExportStatus eventsChannelsExportByIdStatusGet(@javax.annotation.Nonnull String id) throws ApiException {
         ApiResponse<ExportStatus> localVarResp = eventsChannelsExportByIdStatusGetWithHttpInfo(id);
         return localVarResp.getData();
     }
@@ -696,7 +699,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ExportStatus> eventsChannelsExportByIdStatusGetWithHttpInfo(String id) throws ApiException {
+    public ApiResponse<ExportStatus> eventsChannelsExportByIdStatusGetWithHttpInfo(@javax.annotation.Nonnull String id) throws ApiException {
         okhttp3.Call localVarCall = eventsChannelsExportByIdStatusGetValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<ExportStatus>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -716,13 +719,14 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsChannelsExportByIdStatusGetAsync(String id, final ApiCallback<ExportStatus> _callback) throws ApiException {
+    public okhttp3.Call eventsChannelsExportByIdStatusGetAsync(@javax.annotation.Nonnull String id, final ApiCallback<ExportStatus> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = eventsChannelsExportByIdStatusGetValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<ExportStatus>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for eventsExportByIdStatusGet
      * @param id ID of the exported file (required)
@@ -736,7 +740,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsExportByIdStatusGetCall(String id, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call eventsExportByIdStatusGetCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -782,7 +786,7 @@ public class EventsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call eventsExportByIdStatusGetValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call eventsExportByIdStatusGetValidateBeforeCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling eventsExportByIdStatusGet(Async)");
@@ -805,7 +809,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ExportStatus eventsExportByIdStatusGet(String id) throws ApiException {
+    public ExportStatus eventsExportByIdStatusGet(@javax.annotation.Nonnull String id) throws ApiException {
         ApiResponse<ExportStatus> localVarResp = eventsExportByIdStatusGetWithHttpInfo(id);
         return localVarResp.getData();
     }
@@ -823,7 +827,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ExportStatus> eventsExportByIdStatusGetWithHttpInfo(String id) throws ApiException {
+    public ApiResponse<ExportStatus> eventsExportByIdStatusGetWithHttpInfo(@javax.annotation.Nonnull String id) throws ApiException {
         okhttp3.Call localVarCall = eventsExportByIdStatusGetValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<ExportStatus>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -843,13 +847,14 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsExportByIdStatusGetAsync(String id, final ApiCallback<ExportStatus> _callback) throws ApiException {
+    public okhttp3.Call eventsExportByIdStatusGetAsync(@javax.annotation.Nonnull String id, final ApiCallback<ExportStatus> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = eventsExportByIdStatusGetValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<ExportStatus>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for eventsExportPost
      * @param eventTypes Types of Events to return (optional)
@@ -868,7 +873,7 @@ public class EventsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsExportPostCall(List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, ExportFileFormats fileFormat, CompressionFormat compressionFormat, String fileName, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call eventsExportPostCall(@javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable ExportFileFormats fileFormat, @javax.annotation.Nullable CompressionFormat compressionFormat, @javax.annotation.Nullable String fileName, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -937,7 +942,7 @@ public class EventsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call eventsExportPostValidateBeforeCall(List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, ExportFileFormats fileFormat, CompressionFormat compressionFormat, String fileName, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call eventsExportPostValidateBeforeCall(@javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable ExportFileFormats fileFormat, @javax.annotation.Nullable CompressionFormat compressionFormat, @javax.annotation.Nullable String fileName, final ApiCallback _callback) throws ApiException {
         return eventsExportPostCall(eventTypes, from, to, fileFormat, compressionFormat, fileName, _callback);
 
     }
@@ -960,7 +965,7 @@ public class EventsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public ExportLink eventsExportPost(List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, ExportFileFormats fileFormat, CompressionFormat compressionFormat, String fileName) throws ApiException {
+    public ExportLink eventsExportPost(@javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable ExportFileFormats fileFormat, @javax.annotation.Nullable CompressionFormat compressionFormat, @javax.annotation.Nullable String fileName) throws ApiException {
         ApiResponse<ExportLink> localVarResp = eventsExportPostWithHttpInfo(eventTypes, from, to, fileFormat, compressionFormat, fileName);
         return localVarResp.getData();
     }
@@ -983,7 +988,7 @@ public class EventsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ExportLink> eventsExportPostWithHttpInfo(List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, ExportFileFormats fileFormat, CompressionFormat compressionFormat, String fileName) throws ApiException {
+    public ApiResponse<ExportLink> eventsExportPostWithHttpInfo(@javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable ExportFileFormats fileFormat, @javax.annotation.Nullable CompressionFormat compressionFormat, @javax.annotation.Nullable String fileName) throws ApiException {
         okhttp3.Call localVarCall = eventsExportPostValidateBeforeCall(eventTypes, from, to, fileFormat, compressionFormat, fileName, null);
         Type localVarReturnType = new TypeToken<ExportLink>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1008,13 +1013,14 @@ public class EventsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsExportPostAsync(List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, ExportFileFormats fileFormat, CompressionFormat compressionFormat, String fileName, final ApiCallback<ExportLink> _callback) throws ApiException {
+    public okhttp3.Call eventsExportPostAsync(@javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable ExportFileFormats fileFormat, @javax.annotation.Nullable CompressionFormat compressionFormat, @javax.annotation.Nullable String fileName, final ApiCallback<ExportLink> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = eventsExportPostValidateBeforeCall(eventTypes, from, to, fileFormat, compressionFormat, fileName, _callback);
         Type localVarReturnType = new TypeToken<ExportLink>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for eventsGet
      * @param eventTypes Types of Events to return (optional)
@@ -1033,7 +1039,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsGetCall(List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call eventsGetCall(@javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1102,7 +1108,7 @@ public class EventsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call eventsGetValidateBeforeCall(List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call eventsGetValidateBeforeCall(@javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         return eventsGetCall(eventTypes, from, to, orderBy, limit, offset, _callback);
 
     }
@@ -1125,7 +1131,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<RecipientEvent> eventsGet(List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset) throws ApiException {
+    public List<RecipientEvent> eventsGet(@javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<RecipientEvent>> localVarResp = eventsGetWithHttpInfo(eventTypes, from, to, orderBy, limit, offset);
         return localVarResp.getData();
     }
@@ -1148,7 +1154,7 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<RecipientEvent>> eventsGetWithHttpInfo(List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<RecipientEvent>> eventsGetWithHttpInfo(@javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = eventsGetValidateBeforeCall(eventTypes, from, to, orderBy, limit, offset, null);
         Type localVarReturnType = new TypeToken<List<RecipientEvent>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1173,11 +1179,12 @@ public class EventsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call eventsGetAsync(List<EventType> eventTypes, OffsetDateTime from, OffsetDateTime to, EventsOrderBy orderBy, Integer limit, Integer offset, final ApiCallback<List<RecipientEvent>> _callback) throws ApiException {
+    public okhttp3.Call eventsGetAsync(@javax.annotation.Nullable List<EventType> eventTypes, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, @javax.annotation.Nullable EventsOrderBy orderBy, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<RecipientEvent>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = eventsGetValidateBeforeCall(eventTypes, from, to, orderBy, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<RecipientEvent>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

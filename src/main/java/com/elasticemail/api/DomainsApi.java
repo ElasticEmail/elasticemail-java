@@ -88,7 +88,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsByDomainDeleteCall(String domain, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call domainsByDomainDeleteCall(@javax.annotation.Nonnull String domain, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -133,7 +133,7 @@ public class DomainsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call domainsByDomainDeleteValidateBeforeCall(String domain, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call domainsByDomainDeleteValidateBeforeCall(@javax.annotation.Nonnull String domain, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'domain' is set
         if (domain == null) {
             throw new ApiException("Missing the required parameter 'domain' when calling domainsByDomainDelete(Async)");
@@ -155,7 +155,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void domainsByDomainDelete(String domain) throws ApiException {
+    public void domainsByDomainDelete(@javax.annotation.Nonnull String domain) throws ApiException {
         domainsByDomainDeleteWithHttpInfo(domain);
     }
 
@@ -172,7 +172,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> domainsByDomainDeleteWithHttpInfo(String domain) throws ApiException {
+    public ApiResponse<Void> domainsByDomainDeleteWithHttpInfo(@javax.annotation.Nonnull String domain) throws ApiException {
         okhttp3.Call localVarCall = domainsByDomainDeleteValidateBeforeCall(domain, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -191,12 +191,13 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsByDomainDeleteAsync(String domain, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call domainsByDomainDeleteAsync(@javax.annotation.Nonnull String domain, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = domainsByDomainDeleteValidateBeforeCall(domain, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for domainsByDomainGet
      * @param domain Name of the given domain (required)
@@ -210,7 +211,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsByDomainGetCall(String domain, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call domainsByDomainGetCall(@javax.annotation.Nonnull String domain, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -256,7 +257,7 @@ public class DomainsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call domainsByDomainGetValidateBeforeCall(String domain, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call domainsByDomainGetValidateBeforeCall(@javax.annotation.Nonnull String domain, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'domain' is set
         if (domain == null) {
             throw new ApiException("Missing the required parameter 'domain' when calling domainsByDomainGet(Async)");
@@ -279,7 +280,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public DomainData domainsByDomainGet(String domain) throws ApiException {
+    public DomainData domainsByDomainGet(@javax.annotation.Nonnull String domain) throws ApiException {
         ApiResponse<DomainData> localVarResp = domainsByDomainGetWithHttpInfo(domain);
         return localVarResp.getData();
     }
@@ -297,7 +298,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<DomainData> domainsByDomainGetWithHttpInfo(String domain) throws ApiException {
+    public ApiResponse<DomainData> domainsByDomainGetWithHttpInfo(@javax.annotation.Nonnull String domain) throws ApiException {
         okhttp3.Call localVarCall = domainsByDomainGetValidateBeforeCall(domain, null);
         Type localVarReturnType = new TypeToken<DomainData>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -317,13 +318,14 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsByDomainGetAsync(String domain, final ApiCallback<DomainData> _callback) throws ApiException {
+    public okhttp3.Call domainsByDomainGetAsync(@javax.annotation.Nonnull String domain, final ApiCallback<DomainData> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = domainsByDomainGetValidateBeforeCall(domain, _callback);
         Type localVarReturnType = new TypeToken<DomainData>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for domainsByDomainPut
      * @param domain Name of the given domain (required)
@@ -338,7 +340,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsByDomainPutCall(String domain, DomainUpdatePayload domainUpdatePayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call domainsByDomainPutCall(@javax.annotation.Nonnull String domain, @javax.annotation.Nonnull DomainUpdatePayload domainUpdatePayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -385,7 +387,7 @@ public class DomainsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call domainsByDomainPutValidateBeforeCall(String domain, DomainUpdatePayload domainUpdatePayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call domainsByDomainPutValidateBeforeCall(@javax.annotation.Nonnull String domain, @javax.annotation.Nonnull DomainUpdatePayload domainUpdatePayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'domain' is set
         if (domain == null) {
             throw new ApiException("Missing the required parameter 'domain' when calling domainsByDomainPut(Async)");
@@ -414,7 +416,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public DomainDetail domainsByDomainPut(String domain, DomainUpdatePayload domainUpdatePayload) throws ApiException {
+    public DomainDetail domainsByDomainPut(@javax.annotation.Nonnull String domain, @javax.annotation.Nonnull DomainUpdatePayload domainUpdatePayload) throws ApiException {
         ApiResponse<DomainDetail> localVarResp = domainsByDomainPutWithHttpInfo(domain, domainUpdatePayload);
         return localVarResp.getData();
     }
@@ -433,7 +435,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<DomainDetail> domainsByDomainPutWithHttpInfo(String domain, DomainUpdatePayload domainUpdatePayload) throws ApiException {
+    public ApiResponse<DomainDetail> domainsByDomainPutWithHttpInfo(@javax.annotation.Nonnull String domain, @javax.annotation.Nonnull DomainUpdatePayload domainUpdatePayload) throws ApiException {
         okhttp3.Call localVarCall = domainsByDomainPutValidateBeforeCall(domain, domainUpdatePayload, null);
         Type localVarReturnType = new TypeToken<DomainDetail>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -454,13 +456,14 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsByDomainPutAsync(String domain, DomainUpdatePayload domainUpdatePayload, final ApiCallback<DomainDetail> _callback) throws ApiException {
+    public okhttp3.Call domainsByDomainPutAsync(@javax.annotation.Nonnull String domain, @javax.annotation.Nonnull DomainUpdatePayload domainUpdatePayload, final ApiCallback<DomainDetail> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = domainsByDomainPutValidateBeforeCall(domain, domainUpdatePayload, _callback);
         Type localVarReturnType = new TypeToken<DomainDetail>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for domainsByDomainRestrictedGet
      * @param domain Name of the given domain (required)
@@ -474,7 +477,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsByDomainRestrictedGetCall(String domain, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call domainsByDomainRestrictedGetCall(@javax.annotation.Nonnull String domain, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -520,7 +523,7 @@ public class DomainsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call domainsByDomainRestrictedGetValidateBeforeCall(String domain, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call domainsByDomainRestrictedGetValidateBeforeCall(@javax.annotation.Nonnull String domain, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'domain' is set
         if (domain == null) {
             throw new ApiException("Missing the required parameter 'domain' when calling domainsByDomainRestrictedGet(Async)");
@@ -543,7 +546,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public Boolean domainsByDomainRestrictedGet(String domain) throws ApiException {
+    public Boolean domainsByDomainRestrictedGet(@javax.annotation.Nonnull String domain) throws ApiException {
         ApiResponse<Boolean> localVarResp = domainsByDomainRestrictedGetWithHttpInfo(domain);
         return localVarResp.getData();
     }
@@ -561,7 +564,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Boolean> domainsByDomainRestrictedGetWithHttpInfo(String domain) throws ApiException {
+    public ApiResponse<Boolean> domainsByDomainRestrictedGetWithHttpInfo(@javax.annotation.Nonnull String domain) throws ApiException {
         okhttp3.Call localVarCall = domainsByDomainRestrictedGetValidateBeforeCall(domain, null);
         Type localVarReturnType = new TypeToken<Boolean>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -581,13 +584,14 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsByDomainRestrictedGetAsync(String domain, final ApiCallback<Boolean> _callback) throws ApiException {
+    public okhttp3.Call domainsByDomainRestrictedGetAsync(@javax.annotation.Nonnull String domain, final ApiCallback<Boolean> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = domainsByDomainRestrictedGetValidateBeforeCall(domain, _callback);
         Type localVarReturnType = new TypeToken<Boolean>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for domainsByDomainVerificationPut
      * @param domain Name of the given domain (required)
@@ -602,7 +606,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsByDomainVerificationPutCall(String domain, String body, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call domainsByDomainVerificationPutCall(@javax.annotation.Nonnull String domain, @javax.annotation.Nonnull String body, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -649,7 +653,7 @@ public class DomainsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call domainsByDomainVerificationPutValidateBeforeCall(String domain, String body, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call domainsByDomainVerificationPutValidateBeforeCall(@javax.annotation.Nonnull String domain, @javax.annotation.Nonnull String body, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'domain' is set
         if (domain == null) {
             throw new ApiException("Missing the required parameter 'domain' when calling domainsByDomainVerificationPut(Async)");
@@ -678,7 +682,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public DomainData domainsByDomainVerificationPut(String domain, String body) throws ApiException {
+    public DomainData domainsByDomainVerificationPut(@javax.annotation.Nonnull String domain, @javax.annotation.Nonnull String body) throws ApiException {
         ApiResponse<DomainData> localVarResp = domainsByDomainVerificationPutWithHttpInfo(domain, body);
         return localVarResp.getData();
     }
@@ -697,7 +701,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<DomainData> domainsByDomainVerificationPutWithHttpInfo(String domain, String body) throws ApiException {
+    public ApiResponse<DomainData> domainsByDomainVerificationPutWithHttpInfo(@javax.annotation.Nonnull String domain, @javax.annotation.Nonnull String body) throws ApiException {
         okhttp3.Call localVarCall = domainsByDomainVerificationPutValidateBeforeCall(domain, body, null);
         Type localVarReturnType = new TypeToken<DomainData>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -718,13 +722,14 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsByDomainVerificationPutAsync(String domain, String body, final ApiCallback<DomainData> _callback) throws ApiException {
+    public okhttp3.Call domainsByDomainVerificationPutAsync(@javax.annotation.Nonnull String domain, @javax.annotation.Nonnull String body, final ApiCallback<DomainData> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = domainsByDomainVerificationPutValidateBeforeCall(domain, body, _callback);
         Type localVarReturnType = new TypeToken<DomainData>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for domainsByEmailDefaultPatch
      * @param email Default email sender, example: mail@yourdomain.com (required)
@@ -738,7 +743,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsByEmailDefaultPatchCall(String email, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call domainsByEmailDefaultPatchCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -784,7 +789,7 @@ public class DomainsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call domainsByEmailDefaultPatchValidateBeforeCall(String email, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call domainsByEmailDefaultPatchValidateBeforeCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'email' is set
         if (email == null) {
             throw new ApiException("Missing the required parameter 'email' when calling domainsByEmailDefaultPatch(Async)");
@@ -807,7 +812,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public DomainDetail domainsByEmailDefaultPatch(String email) throws ApiException {
+    public DomainDetail domainsByEmailDefaultPatch(@javax.annotation.Nonnull String email) throws ApiException {
         ApiResponse<DomainDetail> localVarResp = domainsByEmailDefaultPatchWithHttpInfo(email);
         return localVarResp.getData();
     }
@@ -825,7 +830,7 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<DomainDetail> domainsByEmailDefaultPatchWithHttpInfo(String email) throws ApiException {
+    public ApiResponse<DomainDetail> domainsByEmailDefaultPatchWithHttpInfo(@javax.annotation.Nonnull String email) throws ApiException {
         okhttp3.Call localVarCall = domainsByEmailDefaultPatchValidateBeforeCall(email, null);
         Type localVarReturnType = new TypeToken<DomainDetail>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -845,13 +850,14 @@ public class DomainsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsByEmailDefaultPatchAsync(String email, final ApiCallback<DomainDetail> _callback) throws ApiException {
+    public okhttp3.Call domainsByEmailDefaultPatchAsync(@javax.annotation.Nonnull String email, final ApiCallback<DomainDetail> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = domainsByEmailDefaultPatchValidateBeforeCall(email, _callback);
         Type localVarReturnType = new TypeToken<DomainDetail>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for domainsGet
      * @param _callback Callback for upload/download progress
@@ -969,6 +975,7 @@ public class DomainsApi {
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for domainsPost
      * @param domainPayload Domain to add (required)
@@ -982,7 +989,7 @@ public class DomainsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsPostCall(DomainPayload domainPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call domainsPostCall(@javax.annotation.Nonnull DomainPayload domainPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1028,7 +1035,7 @@ public class DomainsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call domainsPostValidateBeforeCall(DomainPayload domainPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call domainsPostValidateBeforeCall(@javax.annotation.Nonnull DomainPayload domainPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'domainPayload' is set
         if (domainPayload == null) {
             throw new ApiException("Missing the required parameter 'domainPayload' when calling domainsPost(Async)");
@@ -1051,7 +1058,7 @@ public class DomainsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public DomainDetail domainsPost(DomainPayload domainPayload) throws ApiException {
+    public DomainDetail domainsPost(@javax.annotation.Nonnull DomainPayload domainPayload) throws ApiException {
         ApiResponse<DomainDetail> localVarResp = domainsPostWithHttpInfo(domainPayload);
         return localVarResp.getData();
     }
@@ -1069,7 +1076,7 @@ public class DomainsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<DomainDetail> domainsPostWithHttpInfo(DomainPayload domainPayload) throws ApiException {
+    public ApiResponse<DomainDetail> domainsPostWithHttpInfo(@javax.annotation.Nonnull DomainPayload domainPayload) throws ApiException {
         okhttp3.Call localVarCall = domainsPostValidateBeforeCall(domainPayload, null);
         Type localVarReturnType = new TypeToken<DomainDetail>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1089,11 +1096,12 @@ public class DomainsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call domainsPostAsync(DomainPayload domainPayload, final ApiCallback<DomainDetail> _callback) throws ApiException {
+    public okhttp3.Call domainsPostAsync(@javax.annotation.Nonnull DomainPayload domainPayload, final ApiCallback<DomainDetail> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = domainsPostValidateBeforeCall(domainPayload, _callback);
         Type localVarReturnType = new TypeToken<DomainDetail>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

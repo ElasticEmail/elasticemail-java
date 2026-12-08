@@ -35,6 +35,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -54,7 +55,7 @@ import com.elasticemail.client.JSON;
 /**
  * Detailed verification file result info
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-08-27T04:05:08.905783Z[Etc/UTC]", comments = "Generator version: 7.11.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class VerificationFileResultDetails {
   public static final String SERIALIZED_NAME_VERIFICATION_RESULT = "VerificationResult";
   @SerializedName(SERIALIZED_NAME_VERIFICATION_RESULT)
@@ -279,10 +280,7 @@ public class VerificationFileResultDetails {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -291,17 +289,10 @@ public class VerificationFileResultDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>();
-    openapiFields.add("VerificationResult");
-    openapiFields.add("VerificationID");
-    openapiFields.add("Filename");
-    openapiFields.add("VerificationStatus");
-    openapiFields.add("FileUploadResult");
-    openapiFields.add("DateAdded");
-    openapiFields.add("Source");
+    openapiFields = new HashSet<String>(Arrays.asList("VerificationResult", "VerificationID", "Filename", "VerificationStatus", "FileUploadResult", "DateAdded", "Source"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -313,7 +304,7 @@ public class VerificationFileResultDetails {
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
         if (!VerificationFileResultDetails.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in VerificationFileResultDetails is not found in the empty JSON string", VerificationFileResultDetails.openapiRequiredFields.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in VerificationFileResultDetails is not found in the empty JSON string", VerificationFileResultDetails.openapiRequiredFields.toString()));
         }
       }
 
@@ -321,7 +312,7 @@ public class VerificationFileResultDetails {
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!VerificationFileResultDetails.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `VerificationFileResultDetails` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `VerificationFileResultDetails` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
@@ -330,7 +321,7 @@ public class VerificationFileResultDetails {
         if (jsonArrayverificationResult != null) {
           // ensure the json data is an array
           if (!jsonObj.get("VerificationResult").isJsonArray()) {
-            throw new IllegalArgumentException(String.format("Expected the field `VerificationResult` to be an array in the JSON string but got `%s`", jsonObj.get("VerificationResult").toString()));
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `VerificationResult` to be an array in the JSON string but got `%s`", jsonObj.get("VerificationResult").toString()));
           }
 
           // validate the optional field `VerificationResult` (array)
@@ -340,10 +331,10 @@ public class VerificationFileResultDetails {
         }
       }
       if ((jsonObj.get("VerificationID") != null && !jsonObj.get("VerificationID").isJsonNull()) && !jsonObj.get("VerificationID").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `VerificationID` to be a primitive type in the JSON string but got `%s`", jsonObj.get("VerificationID").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `VerificationID` to be a primitive type in the JSON string but got `%s`", jsonObj.get("VerificationID").toString()));
       }
       if ((jsonObj.get("Filename") != null && !jsonObj.get("Filename").isJsonNull()) && !jsonObj.get("Filename").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Filename` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Filename").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Filename` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Filename").toString()));
       }
       // validate the optional field `VerificationStatus`
       if (jsonObj.get("VerificationStatus") != null && !jsonObj.get("VerificationStatus").isJsonNull()) {
@@ -354,7 +345,7 @@ public class VerificationFileResultDetails {
         FileUploadResult.validateJsonElement(jsonObj.get("FileUploadResult"));
       }
       if ((jsonObj.get("Source") != null && !jsonObj.get("Source").isJsonNull()) && !jsonObj.get("Source").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Source` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Source").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Source` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Source").toString()));
       }
   }
 

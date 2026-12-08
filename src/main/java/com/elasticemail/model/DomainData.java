@@ -36,6 +36,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -55,7 +56,7 @@ import com.elasticemail.client.JSON;
 /**
  * Domain data, with information about domain records.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-08-27T04:05:08.905783Z[Etc/UTC]", comments = "Generator version: 7.11.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class DomainData {
   public static final String SERIALIZED_NAME_VALIDATION_LOG = "ValidationLog";
   @SerializedName(SERIALIZED_NAME_VALIDATION_LOG)
@@ -673,10 +674,7 @@ public class DomainData {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -685,32 +683,10 @@ public class DomainData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>();
-    openapiFields.add("ValidationLog");
-    openapiFields.add("Domain");
-    openapiFields.add("DefaultDomain");
-    openapiFields.add("Spf");
-    openapiFields.add("Dkim");
-    openapiFields.add("MX");
-    openapiFields.add("DMARC");
-    openapiFields.add("IsRewriteDomainValid");
-    openapiFields.add("Verify");
-    openapiFields.add("Type");
-    openapiFields.add("TrackingStatus");
-    openapiFields.add("CertificateStatus");
-    openapiFields.add("CertificateExpiryDate");
-    openapiFields.add("CertificateValidationError");
-    openapiFields.add("TrackingTypeUserRequest");
-    openapiFields.add("VERP");
-    openapiFields.add("CustomBouncesDomain");
-    openapiFields.add("IsCustomBouncesDomainDefault");
-    openapiFields.add("WasEverVerified");
-    openapiFields.add("IsMarkedForDeletion");
-    openapiFields.add("Ownership");
-    openapiFields.add("DKIMRecord");
+    openapiFields = new HashSet<String>(Arrays.asList("ValidationLog", "Domain", "DefaultDomain", "Spf", "Dkim", "MX", "DMARC", "IsRewriteDomainValid", "Verify", "Type", "TrackingStatus", "CertificateStatus", "CertificateExpiryDate", "CertificateValidationError", "TrackingTypeUserRequest", "VERP", "CustomBouncesDomain", "IsCustomBouncesDomainDefault", "WasEverVerified", "IsMarkedForDeletion", "Ownership", "DKIMRecord"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -722,7 +698,7 @@ public class DomainData {
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
         if (!DomainData.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in DomainData is not found in the empty JSON string", DomainData.openapiRequiredFields.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in DomainData is not found in the empty JSON string", DomainData.openapiRequiredFields.toString()));
         }
       }
 
@@ -730,15 +706,15 @@ public class DomainData {
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!DomainData.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `DomainData` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `DomainData` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("ValidationLog") != null && !jsonObj.get("ValidationLog").isJsonNull()) && !jsonObj.get("ValidationLog").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `ValidationLog` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ValidationLog").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ValidationLog` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ValidationLog").toString()));
       }
       if ((jsonObj.get("Domain") != null && !jsonObj.get("Domain").isJsonNull()) && !jsonObj.get("Domain").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Domain` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Domain").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Domain` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Domain").toString()));
       }
       // validate the optional field `Type`
       if (jsonObj.get("Type") != null && !jsonObj.get("Type").isJsonNull()) {
@@ -753,14 +729,14 @@ public class DomainData {
         CertificateValidationStatus.validateJsonElement(jsonObj.get("CertificateStatus"));
       }
       if ((jsonObj.get("CertificateValidationError") != null && !jsonObj.get("CertificateValidationError").isJsonNull()) && !jsonObj.get("CertificateValidationError").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `CertificateValidationError` to be a primitive type in the JSON string but got `%s`", jsonObj.get("CertificateValidationError").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `CertificateValidationError` to be a primitive type in the JSON string but got `%s`", jsonObj.get("CertificateValidationError").toString()));
       }
       // validate the optional field `TrackingTypeUserRequest`
       if (jsonObj.get("TrackingTypeUserRequest") != null && !jsonObj.get("TrackingTypeUserRequest").isJsonNull()) {
         TrackingType.validateJsonElement(jsonObj.get("TrackingTypeUserRequest"));
       }
       if ((jsonObj.get("CustomBouncesDomain") != null && !jsonObj.get("CustomBouncesDomain").isJsonNull()) && !jsonObj.get("CustomBouncesDomain").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `CustomBouncesDomain` to be a primitive type in the JSON string but got `%s`", jsonObj.get("CustomBouncesDomain").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `CustomBouncesDomain` to be a primitive type in the JSON string but got `%s`", jsonObj.get("CustomBouncesDomain").toString()));
       }
       // validate the optional field `Ownership`
       if (jsonObj.get("Ownership") != null && !jsonObj.get("Ownership").isJsonNull()) {

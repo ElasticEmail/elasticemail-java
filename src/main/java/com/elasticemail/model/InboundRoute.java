@@ -31,6 +31,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -50,7 +51,7 @@ import com.elasticemail.client.JSON;
 /**
  * InboundRoute
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-08-27T04:05:08.905783Z[Etc/UTC]", comments = "Generator version: 7.11.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class InboundRoute {
   public static final String SERIALIZED_NAME_PUBLIC_ID = "PublicId";
   @SerializedName(SERIALIZED_NAME_PUBLIC_ID)
@@ -267,10 +268,7 @@ public class InboundRoute {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -279,17 +277,10 @@ public class InboundRoute {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>();
-    openapiFields.add("PublicId");
-    openapiFields.add("Name");
-    openapiFields.add("FilterType");
-    openapiFields.add("Filter");
-    openapiFields.add("ActionType");
-    openapiFields.add("ActionParameter");
-    openapiFields.add("SortOrder");
+    openapiFields = new HashSet<String>(Arrays.asList("PublicId", "Name", "FilterType", "Filter", "ActionType", "ActionParameter", "SortOrder"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -301,7 +292,7 @@ public class InboundRoute {
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
         if (!InboundRoute.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in InboundRoute is not found in the empty JSON string", InboundRoute.openapiRequiredFields.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in InboundRoute is not found in the empty JSON string", InboundRoute.openapiRequiredFields.toString()));
         }
       }
 
@@ -309,29 +300,29 @@ public class InboundRoute {
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!InboundRoute.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `InboundRoute` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `InboundRoute` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("PublicId") != null && !jsonObj.get("PublicId").isJsonNull()) && !jsonObj.get("PublicId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `PublicId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("PublicId").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `PublicId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("PublicId").toString()));
       }
       if ((jsonObj.get("Name") != null && !jsonObj.get("Name").isJsonNull()) && !jsonObj.get("Name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Name").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Name").toString()));
       }
       // validate the optional field `FilterType`
       if (jsonObj.get("FilterType") != null && !jsonObj.get("FilterType").isJsonNull()) {
         InboundRouteFilterType.validateJsonElement(jsonObj.get("FilterType"));
       }
       if ((jsonObj.get("Filter") != null && !jsonObj.get("Filter").isJsonNull()) && !jsonObj.get("Filter").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Filter` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Filter").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Filter` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Filter").toString()));
       }
       // validate the optional field `ActionType`
       if (jsonObj.get("ActionType") != null && !jsonObj.get("ActionType").isJsonNull()) {
         InboundRouteActionType.validateJsonElement(jsonObj.get("ActionType"));
       }
       if ((jsonObj.get("ActionParameter") != null && !jsonObj.get("ActionParameter").isJsonNull()) && !jsonObj.get("ActionParameter").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `ActionParameter` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ActionParameter").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ActionParameter` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ActionParameter").toString()));
       }
   }
 

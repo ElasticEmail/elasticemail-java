@@ -33,6 +33,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -52,7 +53,7 @@ import com.elasticemail.client.JSON;
 /**
  * EmailValidationResult
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-08-27T04:05:08.905783Z[Etc/UTC]", comments = "Generator version: 7.11.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class EmailValidationResult {
   public static final String SERIALIZED_NAME_ACCOUNT = "Account";
   @SerializedName(SERIALIZED_NAME_ACCOUNT)
@@ -373,10 +374,7 @@ public class EmailValidationResult {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -385,21 +383,10 @@ public class EmailValidationResult {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>();
-    openapiFields.add("Account");
-    openapiFields.add("Domain");
-    openapiFields.add("Email");
-    openapiFields.add("SuggestedSpelling");
-    openapiFields.add("Disposable");
-    openapiFields.add("Role");
-    openapiFields.add("Reason");
-    openapiFields.add("DateAdded");
-    openapiFields.add("Result");
-    openapiFields.add("PredictedScore");
-    openapiFields.add("PredictedStatus");
+    openapiFields = new HashSet<String>(Arrays.asList("Account", "Domain", "Email", "SuggestedSpelling", "Disposable", "Role", "Reason", "DateAdded", "Result", "PredictedScore", "PredictedStatus"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -411,7 +398,7 @@ public class EmailValidationResult {
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
         if (!EmailValidationResult.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in EmailValidationResult is not found in the empty JSON string", EmailValidationResult.openapiRequiredFields.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in EmailValidationResult is not found in the empty JSON string", EmailValidationResult.openapiRequiredFields.toString()));
         }
       }
 
@@ -419,24 +406,24 @@ public class EmailValidationResult {
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!EmailValidationResult.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `EmailValidationResult` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `EmailValidationResult` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("Account") != null && !jsonObj.get("Account").isJsonNull()) && !jsonObj.get("Account").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Account` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Account").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Account` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Account").toString()));
       }
       if ((jsonObj.get("Domain") != null && !jsonObj.get("Domain").isJsonNull()) && !jsonObj.get("Domain").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Domain` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Domain").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Domain` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Domain").toString()));
       }
       if ((jsonObj.get("Email") != null && !jsonObj.get("Email").isJsonNull()) && !jsonObj.get("Email").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Email` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Email").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Email` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Email").toString()));
       }
       if ((jsonObj.get("SuggestedSpelling") != null && !jsonObj.get("SuggestedSpelling").isJsonNull()) && !jsonObj.get("SuggestedSpelling").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `SuggestedSpelling` to be a primitive type in the JSON string but got `%s`", jsonObj.get("SuggestedSpelling").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `SuggestedSpelling` to be a primitive type in the JSON string but got `%s`", jsonObj.get("SuggestedSpelling").toString()));
       }
       if ((jsonObj.get("Reason") != null && !jsonObj.get("Reason").isJsonNull()) && !jsonObj.get("Reason").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Reason").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Reason").toString()));
       }
       // validate the optional field `Result`
       if (jsonObj.get("Result") != null && !jsonObj.get("Result").isJsonNull()) {

@@ -88,7 +88,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsBouncesGetCall(String search, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call suppressionsBouncesGetCall(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -145,7 +145,7 @@ public class SuppressionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call suppressionsBouncesGetValidateBeforeCall(String search, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call suppressionsBouncesGetValidateBeforeCall(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         return suppressionsBouncesGetCall(search, limit, offset, _callback);
 
     }
@@ -165,7 +165,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<Suppression> suppressionsBouncesGet(String search, Integer limit, Integer offset) throws ApiException {
+    public List<Suppression> suppressionsBouncesGet(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<Suppression>> localVarResp = suppressionsBouncesGetWithHttpInfo(search, limit, offset);
         return localVarResp.getData();
     }
@@ -185,7 +185,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<Suppression>> suppressionsBouncesGetWithHttpInfo(String search, Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<Suppression>> suppressionsBouncesGetWithHttpInfo(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = suppressionsBouncesGetValidateBeforeCall(search, limit, offset, null);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -207,13 +207,14 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsBouncesGetAsync(String search, Integer limit, Integer offset, final ApiCallback<List<Suppression>> _callback) throws ApiException {
+    public okhttp3.Call suppressionsBouncesGetAsync(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<Suppression>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = suppressionsBouncesGetValidateBeforeCall(search, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for suppressionsBouncesImportPost
      * @param _file  (optional)
@@ -227,7 +228,7 @@ public class SuppressionsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsBouncesImportPostCall(File _file, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call suppressionsBouncesImportPostCall(@javax.annotation.Nullable File _file, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -276,7 +277,7 @@ public class SuppressionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call suppressionsBouncesImportPostValidateBeforeCall(File _file, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call suppressionsBouncesImportPostValidateBeforeCall(@javax.annotation.Nullable File _file, final ApiCallback _callback) throws ApiException {
         return suppressionsBouncesImportPostCall(_file, _callback);
 
     }
@@ -293,7 +294,7 @@ public class SuppressionsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public void suppressionsBouncesImportPost(File _file) throws ApiException {
+    public void suppressionsBouncesImportPost(@javax.annotation.Nullable File _file) throws ApiException {
         suppressionsBouncesImportPostWithHttpInfo(_file);
     }
 
@@ -310,7 +311,7 @@ public class SuppressionsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> suppressionsBouncesImportPostWithHttpInfo(File _file) throws ApiException {
+    public ApiResponse<Void> suppressionsBouncesImportPostWithHttpInfo(@javax.annotation.Nullable File _file) throws ApiException {
         okhttp3.Call localVarCall = suppressionsBouncesImportPostValidateBeforeCall(_file, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -329,12 +330,13 @@ public class SuppressionsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsBouncesImportPostAsync(File _file, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call suppressionsBouncesImportPostAsync(@javax.annotation.Nullable File _file, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = suppressionsBouncesImportPostValidateBeforeCall(_file, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for suppressionsBouncesPost
      * @param requestBody Emails to add as bounces. Limited to 1000 per request (required)
@@ -348,7 +350,7 @@ public class SuppressionsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsBouncesPostCall(List<String> requestBody, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call suppressionsBouncesPostCall(@javax.annotation.Nonnull List<String> requestBody, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -394,7 +396,7 @@ public class SuppressionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call suppressionsBouncesPostValidateBeforeCall(List<String> requestBody, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call suppressionsBouncesPostValidateBeforeCall(@javax.annotation.Nonnull List<String> requestBody, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'requestBody' is set
         if (requestBody == null) {
             throw new ApiException("Missing the required parameter 'requestBody' when calling suppressionsBouncesPost(Async)");
@@ -417,7 +419,7 @@ public class SuppressionsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public List<Suppression> suppressionsBouncesPost(List<String> requestBody) throws ApiException {
+    public List<Suppression> suppressionsBouncesPost(@javax.annotation.Nonnull List<String> requestBody) throws ApiException {
         ApiResponse<List<Suppression>> localVarResp = suppressionsBouncesPostWithHttpInfo(requestBody);
         return localVarResp.getData();
     }
@@ -435,7 +437,7 @@ public class SuppressionsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<Suppression>> suppressionsBouncesPostWithHttpInfo(List<String> requestBody) throws ApiException {
+    public ApiResponse<List<Suppression>> suppressionsBouncesPostWithHttpInfo(@javax.annotation.Nonnull List<String> requestBody) throws ApiException {
         okhttp3.Call localVarCall = suppressionsBouncesPostValidateBeforeCall(requestBody, null);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -455,13 +457,14 @@ public class SuppressionsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsBouncesPostAsync(List<String> requestBody, final ApiCallback<List<Suppression>> _callback) throws ApiException {
+    public okhttp3.Call suppressionsBouncesPostAsync(@javax.annotation.Nonnull List<String> requestBody, final ApiCallback<List<Suppression>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = suppressionsBouncesPostValidateBeforeCall(requestBody, _callback);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for suppressionsByEmailDelete
      * @param email Proper email address. (required)
@@ -475,7 +478,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsByEmailDeleteCall(String email, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call suppressionsByEmailDeleteCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -520,7 +523,7 @@ public class SuppressionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call suppressionsByEmailDeleteValidateBeforeCall(String email, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call suppressionsByEmailDeleteValidateBeforeCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'email' is set
         if (email == null) {
             throw new ApiException("Missing the required parameter 'email' when calling suppressionsByEmailDelete(Async)");
@@ -542,7 +545,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void suppressionsByEmailDelete(String email) throws ApiException {
+    public void suppressionsByEmailDelete(@javax.annotation.Nonnull String email) throws ApiException {
         suppressionsByEmailDeleteWithHttpInfo(email);
     }
 
@@ -559,7 +562,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> suppressionsByEmailDeleteWithHttpInfo(String email) throws ApiException {
+    public ApiResponse<Void> suppressionsByEmailDeleteWithHttpInfo(@javax.annotation.Nonnull String email) throws ApiException {
         okhttp3.Call localVarCall = suppressionsByEmailDeleteValidateBeforeCall(email, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -578,12 +581,13 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsByEmailDeleteAsync(String email, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call suppressionsByEmailDeleteAsync(@javax.annotation.Nonnull String email, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = suppressionsByEmailDeleteValidateBeforeCall(email, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for suppressionsByEmailGet
      * @param email Proper email address. (required)
@@ -597,7 +601,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsByEmailGetCall(String email, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call suppressionsByEmailGetCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -643,7 +647,7 @@ public class SuppressionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call suppressionsByEmailGetValidateBeforeCall(String email, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call suppressionsByEmailGetValidateBeforeCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'email' is set
         if (email == null) {
             throw new ApiException("Missing the required parameter 'email' when calling suppressionsByEmailGet(Async)");
@@ -666,7 +670,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public Suppression suppressionsByEmailGet(String email) throws ApiException {
+    public Suppression suppressionsByEmailGet(@javax.annotation.Nonnull String email) throws ApiException {
         ApiResponse<Suppression> localVarResp = suppressionsByEmailGetWithHttpInfo(email);
         return localVarResp.getData();
     }
@@ -684,7 +688,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Suppression> suppressionsByEmailGetWithHttpInfo(String email) throws ApiException {
+    public ApiResponse<Suppression> suppressionsByEmailGetWithHttpInfo(@javax.annotation.Nonnull String email) throws ApiException {
         okhttp3.Call localVarCall = suppressionsByEmailGetValidateBeforeCall(email, null);
         Type localVarReturnType = new TypeToken<Suppression>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -704,13 +708,14 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsByEmailGetAsync(String email, final ApiCallback<Suppression> _callback) throws ApiException {
+    public okhttp3.Call suppressionsByEmailGetAsync(@javax.annotation.Nonnull String email, final ApiCallback<Suppression> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = suppressionsByEmailGetValidateBeforeCall(email, _callback);
         Type localVarReturnType = new TypeToken<Suppression>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for suppressionsComplaintsGet
      * @param search Text fragment used for searching. (optional)
@@ -726,7 +731,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsComplaintsGetCall(String search, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call suppressionsComplaintsGetCall(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -783,7 +788,7 @@ public class SuppressionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call suppressionsComplaintsGetValidateBeforeCall(String search, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call suppressionsComplaintsGetValidateBeforeCall(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         return suppressionsComplaintsGetCall(search, limit, offset, _callback);
 
     }
@@ -803,7 +808,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<Suppression> suppressionsComplaintsGet(String search, Integer limit, Integer offset) throws ApiException {
+    public List<Suppression> suppressionsComplaintsGet(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<Suppression>> localVarResp = suppressionsComplaintsGetWithHttpInfo(search, limit, offset);
         return localVarResp.getData();
     }
@@ -823,7 +828,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<Suppression>> suppressionsComplaintsGetWithHttpInfo(String search, Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<Suppression>> suppressionsComplaintsGetWithHttpInfo(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = suppressionsComplaintsGetValidateBeforeCall(search, limit, offset, null);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -845,13 +850,14 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsComplaintsGetAsync(String search, Integer limit, Integer offset, final ApiCallback<List<Suppression>> _callback) throws ApiException {
+    public okhttp3.Call suppressionsComplaintsGetAsync(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<Suppression>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = suppressionsComplaintsGetValidateBeforeCall(search, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for suppressionsComplaintsImportPost
      * @param _file  (optional)
@@ -865,7 +871,7 @@ public class SuppressionsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsComplaintsImportPostCall(File _file, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call suppressionsComplaintsImportPostCall(@javax.annotation.Nullable File _file, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -914,7 +920,7 @@ public class SuppressionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call suppressionsComplaintsImportPostValidateBeforeCall(File _file, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call suppressionsComplaintsImportPostValidateBeforeCall(@javax.annotation.Nullable File _file, final ApiCallback _callback) throws ApiException {
         return suppressionsComplaintsImportPostCall(_file, _callback);
 
     }
@@ -931,7 +937,7 @@ public class SuppressionsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public void suppressionsComplaintsImportPost(File _file) throws ApiException {
+    public void suppressionsComplaintsImportPost(@javax.annotation.Nullable File _file) throws ApiException {
         suppressionsComplaintsImportPostWithHttpInfo(_file);
     }
 
@@ -948,7 +954,7 @@ public class SuppressionsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> suppressionsComplaintsImportPostWithHttpInfo(File _file) throws ApiException {
+    public ApiResponse<Void> suppressionsComplaintsImportPostWithHttpInfo(@javax.annotation.Nullable File _file) throws ApiException {
         okhttp3.Call localVarCall = suppressionsComplaintsImportPostValidateBeforeCall(_file, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -967,12 +973,13 @@ public class SuppressionsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsComplaintsImportPostAsync(File _file, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call suppressionsComplaintsImportPostAsync(@javax.annotation.Nullable File _file, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = suppressionsComplaintsImportPostValidateBeforeCall(_file, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for suppressionsComplaintsPost
      * @param requestBody Emails to add as complaints. Limited to 1000 per request (required)
@@ -986,7 +993,7 @@ public class SuppressionsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsComplaintsPostCall(List<String> requestBody, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call suppressionsComplaintsPostCall(@javax.annotation.Nonnull List<String> requestBody, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1032,7 +1039,7 @@ public class SuppressionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call suppressionsComplaintsPostValidateBeforeCall(List<String> requestBody, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call suppressionsComplaintsPostValidateBeforeCall(@javax.annotation.Nonnull List<String> requestBody, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'requestBody' is set
         if (requestBody == null) {
             throw new ApiException("Missing the required parameter 'requestBody' when calling suppressionsComplaintsPost(Async)");
@@ -1055,7 +1062,7 @@ public class SuppressionsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public List<Suppression> suppressionsComplaintsPost(List<String> requestBody) throws ApiException {
+    public List<Suppression> suppressionsComplaintsPost(@javax.annotation.Nonnull List<String> requestBody) throws ApiException {
         ApiResponse<List<Suppression>> localVarResp = suppressionsComplaintsPostWithHttpInfo(requestBody);
         return localVarResp.getData();
     }
@@ -1073,7 +1080,7 @@ public class SuppressionsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<Suppression>> suppressionsComplaintsPostWithHttpInfo(List<String> requestBody) throws ApiException {
+    public ApiResponse<List<Suppression>> suppressionsComplaintsPostWithHttpInfo(@javax.annotation.Nonnull List<String> requestBody) throws ApiException {
         okhttp3.Call localVarCall = suppressionsComplaintsPostValidateBeforeCall(requestBody, null);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1093,13 +1100,14 @@ public class SuppressionsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsComplaintsPostAsync(List<String> requestBody, final ApiCallback<List<Suppression>> _callback) throws ApiException {
+    public okhttp3.Call suppressionsComplaintsPostAsync(@javax.annotation.Nonnull List<String> requestBody, final ApiCallback<List<Suppression>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = suppressionsComplaintsPostValidateBeforeCall(requestBody, _callback);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for suppressionsGet
      * @param limit Maximum number of returned items. (optional)
@@ -1114,7 +1122,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsGetCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call suppressionsGetCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1167,7 +1175,7 @@ public class SuppressionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call suppressionsGetValidateBeforeCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call suppressionsGetValidateBeforeCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         return suppressionsGetCall(limit, offset, _callback);
 
     }
@@ -1186,7 +1194,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<Suppression> suppressionsGet(Integer limit, Integer offset) throws ApiException {
+    public List<Suppression> suppressionsGet(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<Suppression>> localVarResp = suppressionsGetWithHttpInfo(limit, offset);
         return localVarResp.getData();
     }
@@ -1205,7 +1213,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<Suppression>> suppressionsGetWithHttpInfo(Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<Suppression>> suppressionsGetWithHttpInfo(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = suppressionsGetValidateBeforeCall(limit, offset, null);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1226,13 +1234,14 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsGetAsync(Integer limit, Integer offset, final ApiCallback<List<Suppression>> _callback) throws ApiException {
+    public okhttp3.Call suppressionsGetAsync(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<Suppression>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = suppressionsGetValidateBeforeCall(limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for suppressionsUnsubscribesGet
      * @param search Text fragment used for searching. (optional)
@@ -1248,7 +1257,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsUnsubscribesGetCall(String search, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call suppressionsUnsubscribesGetCall(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1305,7 +1314,7 @@ public class SuppressionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call suppressionsUnsubscribesGetValidateBeforeCall(String search, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call suppressionsUnsubscribesGetValidateBeforeCall(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         return suppressionsUnsubscribesGetCall(search, limit, offset, _callback);
 
     }
@@ -1325,7 +1334,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<Suppression> suppressionsUnsubscribesGet(String search, Integer limit, Integer offset) throws ApiException {
+    public List<Suppression> suppressionsUnsubscribesGet(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<Suppression>> localVarResp = suppressionsUnsubscribesGetWithHttpInfo(search, limit, offset);
         return localVarResp.getData();
     }
@@ -1345,7 +1354,7 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<Suppression>> suppressionsUnsubscribesGetWithHttpInfo(String search, Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<Suppression>> suppressionsUnsubscribesGetWithHttpInfo(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = suppressionsUnsubscribesGetValidateBeforeCall(search, limit, offset, null);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1367,13 +1376,14 @@ public class SuppressionsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsUnsubscribesGetAsync(String search, Integer limit, Integer offset, final ApiCallback<List<Suppression>> _callback) throws ApiException {
+    public okhttp3.Call suppressionsUnsubscribesGetAsync(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<Suppression>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = suppressionsUnsubscribesGetValidateBeforeCall(search, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for suppressionsUnsubscribesImportPost
      * @param _file  (optional)
@@ -1387,7 +1397,7 @@ public class SuppressionsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsUnsubscribesImportPostCall(File _file, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call suppressionsUnsubscribesImportPostCall(@javax.annotation.Nullable File _file, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1436,7 +1446,7 @@ public class SuppressionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call suppressionsUnsubscribesImportPostValidateBeforeCall(File _file, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call suppressionsUnsubscribesImportPostValidateBeforeCall(@javax.annotation.Nullable File _file, final ApiCallback _callback) throws ApiException {
         return suppressionsUnsubscribesImportPostCall(_file, _callback);
 
     }
@@ -1453,7 +1463,7 @@ public class SuppressionsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public void suppressionsUnsubscribesImportPost(File _file) throws ApiException {
+    public void suppressionsUnsubscribesImportPost(@javax.annotation.Nullable File _file) throws ApiException {
         suppressionsUnsubscribesImportPostWithHttpInfo(_file);
     }
 
@@ -1470,7 +1480,7 @@ public class SuppressionsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> suppressionsUnsubscribesImportPostWithHttpInfo(File _file) throws ApiException {
+    public ApiResponse<Void> suppressionsUnsubscribesImportPostWithHttpInfo(@javax.annotation.Nullable File _file) throws ApiException {
         okhttp3.Call localVarCall = suppressionsUnsubscribesImportPostValidateBeforeCall(_file, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -1489,12 +1499,13 @@ public class SuppressionsApi {
         <tr><td> 202 </td><td> Accepted </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsUnsubscribesImportPostAsync(File _file, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call suppressionsUnsubscribesImportPostAsync(@javax.annotation.Nullable File _file, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = suppressionsUnsubscribesImportPostValidateBeforeCall(_file, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for suppressionsUnsubscribesPost
      * @param requestBody Emails to add as unsubscribes. Limited to 1000 per request (required)
@@ -1508,7 +1519,7 @@ public class SuppressionsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsUnsubscribesPostCall(List<String> requestBody, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call suppressionsUnsubscribesPostCall(@javax.annotation.Nonnull List<String> requestBody, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1554,7 +1565,7 @@ public class SuppressionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call suppressionsUnsubscribesPostValidateBeforeCall(List<String> requestBody, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call suppressionsUnsubscribesPostValidateBeforeCall(@javax.annotation.Nonnull List<String> requestBody, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'requestBody' is set
         if (requestBody == null) {
             throw new ApiException("Missing the required parameter 'requestBody' when calling suppressionsUnsubscribesPost(Async)");
@@ -1577,7 +1588,7 @@ public class SuppressionsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public List<Suppression> suppressionsUnsubscribesPost(List<String> requestBody) throws ApiException {
+    public List<Suppression> suppressionsUnsubscribesPost(@javax.annotation.Nonnull List<String> requestBody) throws ApiException {
         ApiResponse<List<Suppression>> localVarResp = suppressionsUnsubscribesPostWithHttpInfo(requestBody);
         return localVarResp.getData();
     }
@@ -1595,7 +1606,7 @@ public class SuppressionsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<Suppression>> suppressionsUnsubscribesPostWithHttpInfo(List<String> requestBody) throws ApiException {
+    public ApiResponse<List<Suppression>> suppressionsUnsubscribesPostWithHttpInfo(@javax.annotation.Nonnull List<String> requestBody) throws ApiException {
         okhttp3.Call localVarCall = suppressionsUnsubscribesPostValidateBeforeCall(requestBody, null);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1615,11 +1626,12 @@ public class SuppressionsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call suppressionsUnsubscribesPostAsync(List<String> requestBody, final ApiCallback<List<Suppression>> _callback) throws ApiException {
+    public okhttp3.Call suppressionsUnsubscribesPostAsync(@javax.annotation.Nonnull List<String> requestBody, final ApiCallback<List<Suppression>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = suppressionsUnsubscribesPostValidateBeforeCall(requestBody, _callback);
         Type localVarReturnType = new TypeToken<List<Suppression>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

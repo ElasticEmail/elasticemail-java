@@ -90,7 +90,7 @@ public class EmailsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call emailsByMsgidViewGetCall(String msgid, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call emailsByMsgidViewGetCall(@javax.annotation.Nonnull String msgid, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -136,7 +136,7 @@ public class EmailsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call emailsByMsgidViewGetValidateBeforeCall(String msgid, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call emailsByMsgidViewGetValidateBeforeCall(@javax.annotation.Nonnull String msgid, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'msgid' is set
         if (msgid == null) {
             throw new ApiException("Missing the required parameter 'msgid' when calling emailsByMsgidViewGet(Async)");
@@ -159,7 +159,7 @@ public class EmailsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public EmailData emailsByMsgidViewGet(String msgid) throws ApiException {
+    public EmailData emailsByMsgidViewGet(@javax.annotation.Nonnull String msgid) throws ApiException {
         ApiResponse<EmailData> localVarResp = emailsByMsgidViewGetWithHttpInfo(msgid);
         return localVarResp.getData();
     }
@@ -177,7 +177,7 @@ public class EmailsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<EmailData> emailsByMsgidViewGetWithHttpInfo(String msgid) throws ApiException {
+    public ApiResponse<EmailData> emailsByMsgidViewGetWithHttpInfo(@javax.annotation.Nonnull String msgid) throws ApiException {
         okhttp3.Call localVarCall = emailsByMsgidViewGetValidateBeforeCall(msgid, null);
         Type localVarReturnType = new TypeToken<EmailData>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -197,13 +197,14 @@ public class EmailsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call emailsByMsgidViewGetAsync(String msgid, final ApiCallback<EmailData> _callback) throws ApiException {
+    public okhttp3.Call emailsByMsgidViewGetAsync(@javax.annotation.Nonnull String msgid, final ApiCallback<EmailData> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = emailsByMsgidViewGetValidateBeforeCall(msgid, _callback);
         Type localVarReturnType = new TypeToken<EmailData>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for emailsByTransactionidStatusGet
      * @param transactionid Transaction identifier (required)
@@ -227,7 +228,7 @@ public class EmailsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call emailsByTransactionidStatusGetCall(String transactionid, Boolean showFailed, Boolean showSent, Boolean showDelivered, Boolean showPending, Boolean showOpened, Boolean showClicked, Boolean showAbuse, Boolean showUnsubscribed, Boolean showErrors, Boolean showMessageIDs, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call emailsByTransactionidStatusGetCall(@javax.annotation.Nonnull String transactionid, @javax.annotation.Nullable Boolean showFailed, @javax.annotation.Nullable Boolean showSent, @javax.annotation.Nullable Boolean showDelivered, @javax.annotation.Nullable Boolean showPending, @javax.annotation.Nullable Boolean showOpened, @javax.annotation.Nullable Boolean showClicked, @javax.annotation.Nullable Boolean showAbuse, @javax.annotation.Nullable Boolean showUnsubscribed, @javax.annotation.Nullable Boolean showErrors, @javax.annotation.Nullable Boolean showMessageIDs, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -313,7 +314,7 @@ public class EmailsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call emailsByTransactionidStatusGetValidateBeforeCall(String transactionid, Boolean showFailed, Boolean showSent, Boolean showDelivered, Boolean showPending, Boolean showOpened, Boolean showClicked, Boolean showAbuse, Boolean showUnsubscribed, Boolean showErrors, Boolean showMessageIDs, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call emailsByTransactionidStatusGetValidateBeforeCall(@javax.annotation.Nonnull String transactionid, @javax.annotation.Nullable Boolean showFailed, @javax.annotation.Nullable Boolean showSent, @javax.annotation.Nullable Boolean showDelivered, @javax.annotation.Nullable Boolean showPending, @javax.annotation.Nullable Boolean showOpened, @javax.annotation.Nullable Boolean showClicked, @javax.annotation.Nullable Boolean showAbuse, @javax.annotation.Nullable Boolean showUnsubscribed, @javax.annotation.Nullable Boolean showErrors, @javax.annotation.Nullable Boolean showMessageIDs, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'transactionid' is set
         if (transactionid == null) {
             throw new ApiException("Missing the required parameter 'transactionid' when calling emailsByTransactionidStatusGet(Async)");
@@ -346,7 +347,7 @@ public class EmailsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public EmailJobStatus emailsByTransactionidStatusGet(String transactionid, Boolean showFailed, Boolean showSent, Boolean showDelivered, Boolean showPending, Boolean showOpened, Boolean showClicked, Boolean showAbuse, Boolean showUnsubscribed, Boolean showErrors, Boolean showMessageIDs) throws ApiException {
+    public EmailJobStatus emailsByTransactionidStatusGet(@javax.annotation.Nonnull String transactionid, @javax.annotation.Nullable Boolean showFailed, @javax.annotation.Nullable Boolean showSent, @javax.annotation.Nullable Boolean showDelivered, @javax.annotation.Nullable Boolean showPending, @javax.annotation.Nullable Boolean showOpened, @javax.annotation.Nullable Boolean showClicked, @javax.annotation.Nullable Boolean showAbuse, @javax.annotation.Nullable Boolean showUnsubscribed, @javax.annotation.Nullable Boolean showErrors, @javax.annotation.Nullable Boolean showMessageIDs) throws ApiException {
         ApiResponse<EmailJobStatus> localVarResp = emailsByTransactionidStatusGetWithHttpInfo(transactionid, showFailed, showSent, showDelivered, showPending, showOpened, showClicked, showAbuse, showUnsubscribed, showErrors, showMessageIDs);
         return localVarResp.getData();
     }
@@ -374,7 +375,7 @@ public class EmailsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<EmailJobStatus> emailsByTransactionidStatusGetWithHttpInfo(String transactionid, Boolean showFailed, Boolean showSent, Boolean showDelivered, Boolean showPending, Boolean showOpened, Boolean showClicked, Boolean showAbuse, Boolean showUnsubscribed, Boolean showErrors, Boolean showMessageIDs) throws ApiException {
+    public ApiResponse<EmailJobStatus> emailsByTransactionidStatusGetWithHttpInfo(@javax.annotation.Nonnull String transactionid, @javax.annotation.Nullable Boolean showFailed, @javax.annotation.Nullable Boolean showSent, @javax.annotation.Nullable Boolean showDelivered, @javax.annotation.Nullable Boolean showPending, @javax.annotation.Nullable Boolean showOpened, @javax.annotation.Nullable Boolean showClicked, @javax.annotation.Nullable Boolean showAbuse, @javax.annotation.Nullable Boolean showUnsubscribed, @javax.annotation.Nullable Boolean showErrors, @javax.annotation.Nullable Boolean showMessageIDs) throws ApiException {
         okhttp3.Call localVarCall = emailsByTransactionidStatusGetValidateBeforeCall(transactionid, showFailed, showSent, showDelivered, showPending, showOpened, showClicked, showAbuse, showUnsubscribed, showErrors, showMessageIDs, null);
         Type localVarReturnType = new TypeToken<EmailJobStatus>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -404,13 +405,14 @@ public class EmailsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call emailsByTransactionidStatusGetAsync(String transactionid, Boolean showFailed, Boolean showSent, Boolean showDelivered, Boolean showPending, Boolean showOpened, Boolean showClicked, Boolean showAbuse, Boolean showUnsubscribed, Boolean showErrors, Boolean showMessageIDs, final ApiCallback<EmailJobStatus> _callback) throws ApiException {
+    public okhttp3.Call emailsByTransactionidStatusGetAsync(@javax.annotation.Nonnull String transactionid, @javax.annotation.Nullable Boolean showFailed, @javax.annotation.Nullable Boolean showSent, @javax.annotation.Nullable Boolean showDelivered, @javax.annotation.Nullable Boolean showPending, @javax.annotation.Nullable Boolean showOpened, @javax.annotation.Nullable Boolean showClicked, @javax.annotation.Nullable Boolean showAbuse, @javax.annotation.Nullable Boolean showUnsubscribed, @javax.annotation.Nullable Boolean showErrors, @javax.annotation.Nullable Boolean showMessageIDs, final ApiCallback<EmailJobStatus> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = emailsByTransactionidStatusGetValidateBeforeCall(transactionid, showFailed, showSent, showDelivered, showPending, showOpened, showClicked, showAbuse, showUnsubscribed, showErrors, showMessageIDs, _callback);
         Type localVarReturnType = new TypeToken<EmailJobStatus>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for emailsMergefilePost
      * @param mergeEmailPayload Email data (required)
@@ -429,7 +431,7 @@ public class EmailsApi {
         <tr><td> 503 </td><td> The Idempotency-Key could not be confirmed, so the request was not executed. Retry after the time given in Retry-After. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call emailsMergefilePostCall(MergeEmailPayload mergeEmailPayload, String idempotencyKey, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call emailsMergefilePostCall(@javax.annotation.Nonnull MergeEmailPayload mergeEmailPayload, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -480,7 +482,7 @@ public class EmailsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call emailsMergefilePostValidateBeforeCall(MergeEmailPayload mergeEmailPayload, String idempotencyKey, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call emailsMergefilePostValidateBeforeCall(@javax.annotation.Nonnull MergeEmailPayload mergeEmailPayload, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'mergeEmailPayload' is set
         if (mergeEmailPayload == null) {
             throw new ApiException("Missing the required parameter 'mergeEmailPayload' when calling emailsMergefilePost(Async)");
@@ -508,7 +510,7 @@ public class EmailsApi {
         <tr><td> 503 </td><td> The Idempotency-Key could not be confirmed, so the request was not executed. Retry after the time given in Retry-After. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
      </table>
      */
-    public EmailSend emailsMergefilePost(MergeEmailPayload mergeEmailPayload, String idempotencyKey) throws ApiException {
+    public EmailSend emailsMergefilePost(@javax.annotation.Nonnull MergeEmailPayload mergeEmailPayload, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
         ApiResponse<EmailSend> localVarResp = emailsMergefilePostWithHttpInfo(mergeEmailPayload, idempotencyKey);
         return localVarResp.getData();
     }
@@ -531,7 +533,7 @@ public class EmailsApi {
         <tr><td> 503 </td><td> The Idempotency-Key could not be confirmed, so the request was not executed. Retry after the time given in Retry-After. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<EmailSend> emailsMergefilePostWithHttpInfo(MergeEmailPayload mergeEmailPayload, String idempotencyKey) throws ApiException {
+    public ApiResponse<EmailSend> emailsMergefilePostWithHttpInfo(@javax.annotation.Nonnull MergeEmailPayload mergeEmailPayload, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
         okhttp3.Call localVarCall = emailsMergefilePostValidateBeforeCall(mergeEmailPayload, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<EmailSend>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -556,13 +558,43 @@ public class EmailsApi {
         <tr><td> 503 </td><td> The Idempotency-Key could not be confirmed, so the request was not executed. Retry after the time given in Retry-After. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call emailsMergefilePostAsync(MergeEmailPayload mergeEmailPayload, String idempotencyKey, final ApiCallback<EmailSend> _callback) throws ApiException {
+    public okhttp3.Call emailsMergefilePostAsync(@javax.annotation.Nonnull MergeEmailPayload mergeEmailPayload, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<EmailSend> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = emailsMergefilePostValidateBeforeCall(mergeEmailPayload, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<EmailSend>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
+    /**
+     * Build call for emailsMergefilePost without the optional header parameters (signature from SDK 4.3.0 and earlier).
+     * @see #emailsMergefilePostCall(MergeEmailPayload, String, ApiCallback)
+     */
+    public okhttp3.Call emailsMergefilePostCall(MergeEmailPayload mergeEmailPayload, final ApiCallback _callback) throws ApiException {
+        return emailsMergefilePostCall(mergeEmailPayload, null, _callback);
+    }
+
+    /**
+     * Same as {@link #emailsMergefilePost(MergeEmailPayload, String)} without the optional header parameters (signature from SDK 4.3.0 and earlier).
+     */
+    public EmailSend emailsMergefilePost(MergeEmailPayload mergeEmailPayload) throws ApiException {
+        return emailsMergefilePost(mergeEmailPayload, null);
+    }
+
+    /**
+     * Same as {@link #emailsMergefilePostWithHttpInfo(MergeEmailPayload, String)} without the optional header parameters (signature from SDK 4.3.0 and earlier).
+     */
+    public ApiResponse<EmailSend> emailsMergefilePostWithHttpInfo(MergeEmailPayload mergeEmailPayload) throws ApiException {
+        return emailsMergefilePostWithHttpInfo(mergeEmailPayload, null);
+    }
+
+    /**
+     * Same as {@link #emailsMergefilePostAsync(MergeEmailPayload, String, ApiCallback)} without the optional header parameters (signature from SDK 4.3.0 and earlier).
+     */
+    public okhttp3.Call emailsMergefilePostAsync(MergeEmailPayload mergeEmailPayload, final ApiCallback<EmailSend> _callback) throws ApiException {
+        return emailsMergefilePostAsync(mergeEmailPayload, null, _callback);
+    }
+    
     /**
      * Build call for emailsPost
      * @param emailMessageData Email data (required)
@@ -581,7 +613,7 @@ public class EmailsApi {
         <tr><td> 503 </td><td> The Idempotency-Key could not be confirmed, so the request was not executed. Retry after the time given in Retry-After. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call emailsPostCall(EmailMessageData emailMessageData, String idempotencyKey, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call emailsPostCall(@javax.annotation.Nonnull EmailMessageData emailMessageData, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -632,7 +664,7 @@ public class EmailsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call emailsPostValidateBeforeCall(EmailMessageData emailMessageData, String idempotencyKey, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call emailsPostValidateBeforeCall(@javax.annotation.Nonnull EmailMessageData emailMessageData, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'emailMessageData' is set
         if (emailMessageData == null) {
             throw new ApiException("Missing the required parameter 'emailMessageData' when calling emailsPost(Async)");
@@ -660,7 +692,7 @@ public class EmailsApi {
         <tr><td> 503 </td><td> The Idempotency-Key could not be confirmed, so the request was not executed. Retry after the time given in Retry-After. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
      </table>
      */
-    public EmailSend emailsPost(EmailMessageData emailMessageData, String idempotencyKey) throws ApiException {
+    public EmailSend emailsPost(@javax.annotation.Nonnull EmailMessageData emailMessageData, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
         ApiResponse<EmailSend> localVarResp = emailsPostWithHttpInfo(emailMessageData, idempotencyKey);
         return localVarResp.getData();
     }
@@ -683,7 +715,7 @@ public class EmailsApi {
         <tr><td> 503 </td><td> The Idempotency-Key could not be confirmed, so the request was not executed. Retry after the time given in Retry-After. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<EmailSend> emailsPostWithHttpInfo(EmailMessageData emailMessageData, String idempotencyKey) throws ApiException {
+    public ApiResponse<EmailSend> emailsPostWithHttpInfo(@javax.annotation.Nonnull EmailMessageData emailMessageData, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
         okhttp3.Call localVarCall = emailsPostValidateBeforeCall(emailMessageData, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<EmailSend>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -708,13 +740,43 @@ public class EmailsApi {
         <tr><td> 503 </td><td> The Idempotency-Key could not be confirmed, so the request was not executed. Retry after the time given in Retry-After. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call emailsPostAsync(EmailMessageData emailMessageData, String idempotencyKey, final ApiCallback<EmailSend> _callback) throws ApiException {
+    public okhttp3.Call emailsPostAsync(@javax.annotation.Nonnull EmailMessageData emailMessageData, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<EmailSend> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = emailsPostValidateBeforeCall(emailMessageData, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<EmailSend>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
+    /**
+     * Build call for emailsPost without the optional header parameters (signature from SDK 4.3.0 and earlier).
+     * @see #emailsPostCall(EmailMessageData, String, ApiCallback)
+     */
+    public okhttp3.Call emailsPostCall(EmailMessageData emailMessageData, final ApiCallback _callback) throws ApiException {
+        return emailsPostCall(emailMessageData, null, _callback);
+    }
+
+    /**
+     * Same as {@link #emailsPost(EmailMessageData, String)} without the optional header parameters (signature from SDK 4.3.0 and earlier).
+     */
+    public EmailSend emailsPost(EmailMessageData emailMessageData) throws ApiException {
+        return emailsPost(emailMessageData, null);
+    }
+
+    /**
+     * Same as {@link #emailsPostWithHttpInfo(EmailMessageData, String)} without the optional header parameters (signature from SDK 4.3.0 and earlier).
+     */
+    public ApiResponse<EmailSend> emailsPostWithHttpInfo(EmailMessageData emailMessageData) throws ApiException {
+        return emailsPostWithHttpInfo(emailMessageData, null);
+    }
+
+    /**
+     * Same as {@link #emailsPostAsync(EmailMessageData, String, ApiCallback)} without the optional header parameters (signature from SDK 4.3.0 and earlier).
+     */
+    public okhttp3.Call emailsPostAsync(EmailMessageData emailMessageData, final ApiCallback<EmailSend> _callback) throws ApiException {
+        return emailsPostAsync(emailMessageData, null, _callback);
+    }
+    
     /**
      * Build call for emailsTransactionalPost
      * @param emailTransactionalMessageData Email data (required)
@@ -733,7 +795,7 @@ public class EmailsApi {
         <tr><td> 503 </td><td> The Idempotency-Key could not be confirmed, so the request was not executed. Retry after the time given in Retry-After. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call emailsTransactionalPostCall(EmailTransactionalMessageData emailTransactionalMessageData, String idempotencyKey, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call emailsTransactionalPostCall(@javax.annotation.Nonnull EmailTransactionalMessageData emailTransactionalMessageData, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -784,7 +846,7 @@ public class EmailsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call emailsTransactionalPostValidateBeforeCall(EmailTransactionalMessageData emailTransactionalMessageData, String idempotencyKey, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call emailsTransactionalPostValidateBeforeCall(@javax.annotation.Nonnull EmailTransactionalMessageData emailTransactionalMessageData, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'emailTransactionalMessageData' is set
         if (emailTransactionalMessageData == null) {
             throw new ApiException("Missing the required parameter 'emailTransactionalMessageData' when calling emailsTransactionalPost(Async)");
@@ -812,7 +874,7 @@ public class EmailsApi {
         <tr><td> 503 </td><td> The Idempotency-Key could not be confirmed, so the request was not executed. Retry after the time given in Retry-After. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
      </table>
      */
-    public EmailSend emailsTransactionalPost(EmailTransactionalMessageData emailTransactionalMessageData, String idempotencyKey) throws ApiException {
+    public EmailSend emailsTransactionalPost(@javax.annotation.Nonnull EmailTransactionalMessageData emailTransactionalMessageData, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
         ApiResponse<EmailSend> localVarResp = emailsTransactionalPostWithHttpInfo(emailTransactionalMessageData, idempotencyKey);
         return localVarResp.getData();
     }
@@ -835,7 +897,7 @@ public class EmailsApi {
         <tr><td> 503 </td><td> The Idempotency-Key could not be confirmed, so the request was not executed. Retry after the time given in Retry-After. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<EmailSend> emailsTransactionalPostWithHttpInfo(EmailTransactionalMessageData emailTransactionalMessageData, String idempotencyKey) throws ApiException {
+    public ApiResponse<EmailSend> emailsTransactionalPostWithHttpInfo(@javax.annotation.Nonnull EmailTransactionalMessageData emailTransactionalMessageData, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
         okhttp3.Call localVarCall = emailsTransactionalPostValidateBeforeCall(emailTransactionalMessageData, idempotencyKey, null);
         Type localVarReturnType = new TypeToken<EmailSend>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -860,116 +922,16 @@ public class EmailsApi {
         <tr><td> 503 </td><td> The Idempotency-Key could not be confirmed, so the request was not executed. Retry after the time given in Retry-After. </td><td>  * Retry-After - Seconds to wait before retrying. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call emailsTransactionalPostAsync(EmailTransactionalMessageData emailTransactionalMessageData, String idempotencyKey, final ApiCallback<EmailSend> _callback) throws ApiException {
+    public okhttp3.Call emailsTransactionalPostAsync(@javax.annotation.Nonnull EmailTransactionalMessageData emailTransactionalMessageData, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<EmailSend> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = emailsTransactionalPostValidateBeforeCall(emailTransactionalMessageData, idempotencyKey, _callback);
         Type localVarReturnType = new TypeToken<EmailSend>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
-
-    // ---------------------------------------------------------------------------------------------
-    // BEGIN HAND-WRITTEN: backward-compatible overloads (not generated by OpenAPI Generator).
-    //
-    // SDK 4.4.0 added the optional Idempotency-Key header to emailsPost, emailsTransactionalPost and
-    // emailsMergefilePost. OpenAPI Generator turns it into an extra positional String parameter,
-    // which would break code written against 4.3.0 and earlier. These overloads keep the old
-    // signatures and send no Idempotency-Key header. When you regenerate this file, copy this
-    // block back in unchanged (everything between BEGIN HAND-WRITTEN and END HAND-WRITTEN).
-    // ---------------------------------------------------------------------------------------------
-
+    
     /**
-     * Build call for emailsMergefilePost without an Idempotency-Key (signature from SDK 4.3.0 and earlier).
-     * @param mergeEmailPayload  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @see #emailsMergefilePostCall(MergeEmailPayload, String, ApiCallback)
-     */
-    public okhttp3.Call emailsMergefilePostCall(MergeEmailPayload mergeEmailPayload, final ApiCallback _callback) throws ApiException {
-        return emailsMergefilePostCall(mergeEmailPayload, null, _callback);
-    }
-
-    /**
-     * Same as {@link #emailsMergefilePost(MergeEmailPayload, String)} without an Idempotency-Key (signature from SDK 4.3.0 and earlier).
-     * @param mergeEmailPayload  (required)
-     * @return EmailSend
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     */
-    public EmailSend emailsMergefilePost(MergeEmailPayload mergeEmailPayload) throws ApiException {
-        return emailsMergefilePost(mergeEmailPayload, null);
-    }
-
-    /**
-     * Same as {@link #emailsMergefilePostWithHttpInfo(MergeEmailPayload, String)} without an Idempotency-Key (signature from SDK 4.3.0 and earlier).
-     * @param mergeEmailPayload  (required)
-     * @return ApiResponse&lt;EmailSend&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     */
-    public ApiResponse<EmailSend> emailsMergefilePostWithHttpInfo(MergeEmailPayload mergeEmailPayload) throws ApiException {
-        return emailsMergefilePostWithHttpInfo(mergeEmailPayload, null);
-    }
-
-    /**
-     * Same as {@link #emailsMergefilePostAsync(MergeEmailPayload, String, ApiCallback)} without an Idempotency-Key (signature from SDK 4.3.0 and earlier).
-     * @param mergeEmailPayload  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     */
-    public okhttp3.Call emailsMergefilePostAsync(MergeEmailPayload mergeEmailPayload, final ApiCallback<EmailSend> _callback) throws ApiException {
-        return emailsMergefilePostAsync(mergeEmailPayload, null, _callback);
-    }
-
-    /**
-     * Build call for emailsPost without an Idempotency-Key (signature from SDK 4.3.0 and earlier).
-     * @param emailMessageData  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @see #emailsPostCall(EmailMessageData, String, ApiCallback)
-     */
-    public okhttp3.Call emailsPostCall(EmailMessageData emailMessageData, final ApiCallback _callback) throws ApiException {
-        return emailsPostCall(emailMessageData, null, _callback);
-    }
-
-    /**
-     * Same as {@link #emailsPost(EmailMessageData, String)} without an Idempotency-Key (signature from SDK 4.3.0 and earlier).
-     * @param emailMessageData  (required)
-     * @return EmailSend
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     */
-    public EmailSend emailsPost(EmailMessageData emailMessageData) throws ApiException {
-        return emailsPost(emailMessageData, null);
-    }
-
-    /**
-     * Same as {@link #emailsPostWithHttpInfo(EmailMessageData, String)} without an Idempotency-Key (signature from SDK 4.3.0 and earlier).
-     * @param emailMessageData  (required)
-     * @return ApiResponse&lt;EmailSend&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     */
-    public ApiResponse<EmailSend> emailsPostWithHttpInfo(EmailMessageData emailMessageData) throws ApiException {
-        return emailsPostWithHttpInfo(emailMessageData, null);
-    }
-
-    /**
-     * Same as {@link #emailsPostAsync(EmailMessageData, String, ApiCallback)} without an Idempotency-Key (signature from SDK 4.3.0 and earlier).
-     * @param emailMessageData  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     */
-    public okhttp3.Call emailsPostAsync(EmailMessageData emailMessageData, final ApiCallback<EmailSend> _callback) throws ApiException {
-        return emailsPostAsync(emailMessageData, null, _callback);
-    }
-
-    /**
-     * Build call for emailsTransactionalPost without an Idempotency-Key (signature from SDK 4.3.0 and earlier).
-     * @param emailTransactionalMessageData  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
+     * Build call for emailsTransactionalPost without the optional header parameters (signature from SDK 4.3.0 and earlier).
      * @see #emailsTransactionalPostCall(EmailTransactionalMessageData, String, ApiCallback)
      */
     public okhttp3.Call emailsTransactionalPostCall(EmailTransactionalMessageData emailTransactionalMessageData, final ApiCallback _callback) throws ApiException {
@@ -977,35 +939,24 @@ public class EmailsApi {
     }
 
     /**
-     * Same as {@link #emailsTransactionalPost(EmailTransactionalMessageData, String)} without an Idempotency-Key (signature from SDK 4.3.0 and earlier).
-     * @param emailTransactionalMessageData  (required)
-     * @return EmailSend
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * Same as {@link #emailsTransactionalPost(EmailTransactionalMessageData, String)} without the optional header parameters (signature from SDK 4.3.0 and earlier).
      */
     public EmailSend emailsTransactionalPost(EmailTransactionalMessageData emailTransactionalMessageData) throws ApiException {
         return emailsTransactionalPost(emailTransactionalMessageData, null);
     }
 
     /**
-     * Same as {@link #emailsTransactionalPostWithHttpInfo(EmailTransactionalMessageData, String)} without an Idempotency-Key (signature from SDK 4.3.0 and earlier).
-     * @param emailTransactionalMessageData  (required)
-     * @return ApiResponse&lt;EmailSend&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * Same as {@link #emailsTransactionalPostWithHttpInfo(EmailTransactionalMessageData, String)} without the optional header parameters (signature from SDK 4.3.0 and earlier).
      */
     public ApiResponse<EmailSend> emailsTransactionalPostWithHttpInfo(EmailTransactionalMessageData emailTransactionalMessageData) throws ApiException {
         return emailsTransactionalPostWithHttpInfo(emailTransactionalMessageData, null);
     }
 
     /**
-     * Same as {@link #emailsTransactionalPostAsync(EmailTransactionalMessageData, String, ApiCallback)} without an Idempotency-Key (signature from SDK 4.3.0 and earlier).
-     * @param emailTransactionalMessageData  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * Same as {@link #emailsTransactionalPostAsync(EmailTransactionalMessageData, String, ApiCallback)} without the optional header parameters (signature from SDK 4.3.0 and earlier).
      */
     public okhttp3.Call emailsTransactionalPostAsync(EmailTransactionalMessageData emailTransactionalMessageData, final ApiCallback<EmailSend> _callback) throws ApiException {
         return emailsTransactionalPostAsync(emailTransactionalMessageData, null, _callback);
     }
-
-    // END HAND-WRITTEN: backward-compatible overloads
+    
 }

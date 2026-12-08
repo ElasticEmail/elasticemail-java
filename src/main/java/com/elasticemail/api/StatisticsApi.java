@@ -87,7 +87,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call statisticsCampaignsByNameGetCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call statisticsCampaignsByNameGetCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -133,7 +133,7 @@ public class StatisticsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call statisticsCampaignsByNameGetValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call statisticsCampaignsByNameGetValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling statisticsCampaignsByNameGet(Async)");
@@ -156,7 +156,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ChannelLogStatusSummary statisticsCampaignsByNameGet(String name) throws ApiException {
+    public ChannelLogStatusSummary statisticsCampaignsByNameGet(@javax.annotation.Nonnull String name) throws ApiException {
         ApiResponse<ChannelLogStatusSummary> localVarResp = statisticsCampaignsByNameGetWithHttpInfo(name);
         return localVarResp.getData();
     }
@@ -174,7 +174,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ChannelLogStatusSummary> statisticsCampaignsByNameGetWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<ChannelLogStatusSummary> statisticsCampaignsByNameGetWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = statisticsCampaignsByNameGetValidateBeforeCall(name, null);
         Type localVarReturnType = new TypeToken<ChannelLogStatusSummary>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -194,13 +194,14 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call statisticsCampaignsByNameGetAsync(String name, final ApiCallback<ChannelLogStatusSummary> _callback) throws ApiException {
+    public okhttp3.Call statisticsCampaignsByNameGetAsync(@javax.annotation.Nonnull String name, final ApiCallback<ChannelLogStatusSummary> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = statisticsCampaignsByNameGetValidateBeforeCall(name, _callback);
         Type localVarReturnType = new TypeToken<ChannelLogStatusSummary>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for statisticsCampaignsGet
      * @param limit Maximum number of returned items. (optional)
@@ -215,7 +216,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call statisticsCampaignsGetCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call statisticsCampaignsGetCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -268,7 +269,7 @@ public class StatisticsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call statisticsCampaignsGetValidateBeforeCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call statisticsCampaignsGetValidateBeforeCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         return statisticsCampaignsGetCall(limit, offset, _callback);
 
     }
@@ -287,7 +288,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<ChannelLogStatusSummary> statisticsCampaignsGet(Integer limit, Integer offset) throws ApiException {
+    public List<ChannelLogStatusSummary> statisticsCampaignsGet(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<ChannelLogStatusSummary>> localVarResp = statisticsCampaignsGetWithHttpInfo(limit, offset);
         return localVarResp.getData();
     }
@@ -306,7 +307,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<ChannelLogStatusSummary>> statisticsCampaignsGetWithHttpInfo(Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<ChannelLogStatusSummary>> statisticsCampaignsGetWithHttpInfo(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = statisticsCampaignsGetValidateBeforeCall(limit, offset, null);
         Type localVarReturnType = new TypeToken<List<ChannelLogStatusSummary>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -327,13 +328,14 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call statisticsCampaignsGetAsync(Integer limit, Integer offset, final ApiCallback<List<ChannelLogStatusSummary>> _callback) throws ApiException {
+    public okhttp3.Call statisticsCampaignsGetAsync(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<ChannelLogStatusSummary>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = statisticsCampaignsGetValidateBeforeCall(limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<ChannelLogStatusSummary>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for statisticsChannelsByNameGet
      * @param name The name of the channel to get. (required)
@@ -347,7 +349,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call statisticsChannelsByNameGetCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call statisticsChannelsByNameGetCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -393,7 +395,7 @@ public class StatisticsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call statisticsChannelsByNameGetValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call statisticsChannelsByNameGetValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling statisticsChannelsByNameGet(Async)");
@@ -416,7 +418,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ChannelLogStatusSummary statisticsChannelsByNameGet(String name) throws ApiException {
+    public ChannelLogStatusSummary statisticsChannelsByNameGet(@javax.annotation.Nonnull String name) throws ApiException {
         ApiResponse<ChannelLogStatusSummary> localVarResp = statisticsChannelsByNameGetWithHttpInfo(name);
         return localVarResp.getData();
     }
@@ -434,7 +436,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ChannelLogStatusSummary> statisticsChannelsByNameGetWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<ChannelLogStatusSummary> statisticsChannelsByNameGetWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = statisticsChannelsByNameGetValidateBeforeCall(name, null);
         Type localVarReturnType = new TypeToken<ChannelLogStatusSummary>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -454,13 +456,14 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call statisticsChannelsByNameGetAsync(String name, final ApiCallback<ChannelLogStatusSummary> _callback) throws ApiException {
+    public okhttp3.Call statisticsChannelsByNameGetAsync(@javax.annotation.Nonnull String name, final ApiCallback<ChannelLogStatusSummary> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = statisticsChannelsByNameGetValidateBeforeCall(name, _callback);
         Type localVarReturnType = new TypeToken<ChannelLogStatusSummary>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for statisticsChannelsGet
      * @param limit Maximum number of returned items. (optional)
@@ -475,7 +478,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call statisticsChannelsGetCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call statisticsChannelsGetCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -528,7 +531,7 @@ public class StatisticsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call statisticsChannelsGetValidateBeforeCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call statisticsChannelsGetValidateBeforeCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         return statisticsChannelsGetCall(limit, offset, _callback);
 
     }
@@ -547,7 +550,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<ChannelLogStatusSummary> statisticsChannelsGet(Integer limit, Integer offset) throws ApiException {
+    public List<ChannelLogStatusSummary> statisticsChannelsGet(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<ChannelLogStatusSummary>> localVarResp = statisticsChannelsGetWithHttpInfo(limit, offset);
         return localVarResp.getData();
     }
@@ -566,7 +569,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<ChannelLogStatusSummary>> statisticsChannelsGetWithHttpInfo(Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<ChannelLogStatusSummary>> statisticsChannelsGetWithHttpInfo(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = statisticsChannelsGetValidateBeforeCall(limit, offset, null);
         Type localVarReturnType = new TypeToken<List<ChannelLogStatusSummary>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -587,13 +590,14 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call statisticsChannelsGetAsync(Integer limit, Integer offset, final ApiCallback<List<ChannelLogStatusSummary>> _callback) throws ApiException {
+    public okhttp3.Call statisticsChannelsGetAsync(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<ChannelLogStatusSummary>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = statisticsChannelsGetValidateBeforeCall(limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<ChannelLogStatusSummary>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for statisticsGet
      * @param from Starting date for search in YYYY-MM-DDThh:mm:ss format. (required)
@@ -608,7 +612,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call statisticsGetCall(OffsetDateTime from, OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call statisticsGetCall(@javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -661,7 +665,7 @@ public class StatisticsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call statisticsGetValidateBeforeCall(OffsetDateTime from, OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call statisticsGetValidateBeforeCall(@javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'from' is set
         if (from == null) {
             throw new ApiException("Missing the required parameter 'from' when calling statisticsGet(Async)");
@@ -685,7 +689,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public LogStatusSummary statisticsGet(OffsetDateTime from, OffsetDateTime to) throws ApiException {
+    public LogStatusSummary statisticsGet(@javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
         ApiResponse<LogStatusSummary> localVarResp = statisticsGetWithHttpInfo(from, to);
         return localVarResp.getData();
     }
@@ -704,7 +708,7 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<LogStatusSummary> statisticsGetWithHttpInfo(OffsetDateTime from, OffsetDateTime to) throws ApiException {
+    public ApiResponse<LogStatusSummary> statisticsGetWithHttpInfo(@javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
         okhttp3.Call localVarCall = statisticsGetValidateBeforeCall(from, to, null);
         Type localVarReturnType = new TypeToken<LogStatusSummary>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -725,11 +729,12 @@ public class StatisticsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call statisticsGetAsync(OffsetDateTime from, OffsetDateTime to, final ApiCallback<LogStatusSummary> _callback) throws ApiException {
+    public okhttp3.Call statisticsGetAsync(@javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback<LogStatusSummary> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = statisticsGetValidateBeforeCall(from, to, _callback);
         Type localVarReturnType = new TypeToken<LogStatusSummary>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

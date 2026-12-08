@@ -87,7 +87,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call webhookByPublicidDeleteCall(String publicid, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call webhookByPublicidDeleteCall(@javax.annotation.Nonnull String publicid, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -132,7 +132,7 @@ public class WebhookApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call webhookByPublicidDeleteValidateBeforeCall(String publicid, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call webhookByPublicidDeleteValidateBeforeCall(@javax.annotation.Nonnull String publicid, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'publicid' is set
         if (publicid == null) {
             throw new ApiException("Missing the required parameter 'publicid' when calling webhookByPublicidDelete(Async)");
@@ -154,7 +154,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void webhookByPublicidDelete(String publicid) throws ApiException {
+    public void webhookByPublicidDelete(@javax.annotation.Nonnull String publicid) throws ApiException {
         webhookByPublicidDeleteWithHttpInfo(publicid);
     }
 
@@ -171,7 +171,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> webhookByPublicidDeleteWithHttpInfo(String publicid) throws ApiException {
+    public ApiResponse<Void> webhookByPublicidDeleteWithHttpInfo(@javax.annotation.Nonnull String publicid) throws ApiException {
         okhttp3.Call localVarCall = webhookByPublicidDeleteValidateBeforeCall(publicid, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -190,12 +190,13 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call webhookByPublicidDeleteAsync(String publicid, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call webhookByPublicidDeleteAsync(@javax.annotation.Nonnull String publicid, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = webhookByPublicidDeleteValidateBeforeCall(publicid, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for webhookByPublicidGet
      * @param publicid  (required)
@@ -209,7 +210,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call webhookByPublicidGetCall(String publicid, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call webhookByPublicidGetCall(@javax.annotation.Nonnull String publicid, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -255,7 +256,7 @@ public class WebhookApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call webhookByPublicidGetValidateBeforeCall(String publicid, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call webhookByPublicidGetValidateBeforeCall(@javax.annotation.Nonnull String publicid, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'publicid' is set
         if (publicid == null) {
             throw new ApiException("Missing the required parameter 'publicid' when calling webhookByPublicidGet(Async)");
@@ -278,7 +279,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public Webhook webhookByPublicidGet(String publicid) throws ApiException {
+    public Webhook webhookByPublicidGet(@javax.annotation.Nonnull String publicid) throws ApiException {
         ApiResponse<Webhook> localVarResp = webhookByPublicidGetWithHttpInfo(publicid);
         return localVarResp.getData();
     }
@@ -296,7 +297,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Webhook> webhookByPublicidGetWithHttpInfo(String publicid) throws ApiException {
+    public ApiResponse<Webhook> webhookByPublicidGetWithHttpInfo(@javax.annotation.Nonnull String publicid) throws ApiException {
         okhttp3.Call localVarCall = webhookByPublicidGetValidateBeforeCall(publicid, null);
         Type localVarReturnType = new TypeToken<Webhook>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -316,13 +317,14 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call webhookByPublicidGetAsync(String publicid, final ApiCallback<Webhook> _callback) throws ApiException {
+    public okhttp3.Call webhookByPublicidGetAsync(@javax.annotation.Nonnull String publicid, final ApiCallback<Webhook> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = webhookByPublicidGetValidateBeforeCall(publicid, _callback);
         Type localVarReturnType = new TypeToken<Webhook>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for webhookByPublicidPut
      * @param publicid  (required)
@@ -337,7 +339,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call webhookByPublicidPutCall(String publicid, WebhookUpdatePayload webhookUpdatePayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call webhookByPublicidPutCall(@javax.annotation.Nonnull String publicid, @javax.annotation.Nonnull WebhookUpdatePayload webhookUpdatePayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -384,7 +386,7 @@ public class WebhookApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call webhookByPublicidPutValidateBeforeCall(String publicid, WebhookUpdatePayload webhookUpdatePayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call webhookByPublicidPutValidateBeforeCall(@javax.annotation.Nonnull String publicid, @javax.annotation.Nonnull WebhookUpdatePayload webhookUpdatePayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'publicid' is set
         if (publicid == null) {
             throw new ApiException("Missing the required parameter 'publicid' when calling webhookByPublicidPut(Async)");
@@ -413,7 +415,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public Webhook webhookByPublicidPut(String publicid, WebhookUpdatePayload webhookUpdatePayload) throws ApiException {
+    public Webhook webhookByPublicidPut(@javax.annotation.Nonnull String publicid, @javax.annotation.Nonnull WebhookUpdatePayload webhookUpdatePayload) throws ApiException {
         ApiResponse<Webhook> localVarResp = webhookByPublicidPutWithHttpInfo(publicid, webhookUpdatePayload);
         return localVarResp.getData();
     }
@@ -432,7 +434,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Webhook> webhookByPublicidPutWithHttpInfo(String publicid, WebhookUpdatePayload webhookUpdatePayload) throws ApiException {
+    public ApiResponse<Webhook> webhookByPublicidPutWithHttpInfo(@javax.annotation.Nonnull String publicid, @javax.annotation.Nonnull WebhookUpdatePayload webhookUpdatePayload) throws ApiException {
         okhttp3.Call localVarCall = webhookByPublicidPutValidateBeforeCall(publicid, webhookUpdatePayload, null);
         Type localVarReturnType = new TypeToken<Webhook>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -453,13 +455,14 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call webhookByPublicidPutAsync(String publicid, WebhookUpdatePayload webhookUpdatePayload, final ApiCallback<Webhook> _callback) throws ApiException {
+    public okhttp3.Call webhookByPublicidPutAsync(@javax.annotation.Nonnull String publicid, @javax.annotation.Nonnull WebhookUpdatePayload webhookUpdatePayload, final ApiCallback<Webhook> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = webhookByPublicidPutValidateBeforeCall(publicid, webhookUpdatePayload, _callback);
         Type localVarReturnType = new TypeToken<Webhook>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for webhookByPublicidSecretRotatePost
      * @param publicid  (required)
@@ -473,7 +476,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call webhookByPublicidSecretRotatePostCall(String publicid, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call webhookByPublicidSecretRotatePostCall(@javax.annotation.Nonnull String publicid, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -519,7 +522,7 @@ public class WebhookApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call webhookByPublicidSecretRotatePostValidateBeforeCall(String publicid, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call webhookByPublicidSecretRotatePostValidateBeforeCall(@javax.annotation.Nonnull String publicid, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'publicid' is set
         if (publicid == null) {
             throw new ApiException("Missing the required parameter 'publicid' when calling webhookByPublicidSecretRotatePost(Async)");
@@ -542,7 +545,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public Webhook webhookByPublicidSecretRotatePost(String publicid) throws ApiException {
+    public Webhook webhookByPublicidSecretRotatePost(@javax.annotation.Nonnull String publicid) throws ApiException {
         ApiResponse<Webhook> localVarResp = webhookByPublicidSecretRotatePostWithHttpInfo(publicid);
         return localVarResp.getData();
     }
@@ -560,7 +563,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Webhook> webhookByPublicidSecretRotatePostWithHttpInfo(String publicid) throws ApiException {
+    public ApiResponse<Webhook> webhookByPublicidSecretRotatePostWithHttpInfo(@javax.annotation.Nonnull String publicid) throws ApiException {
         okhttp3.Call localVarCall = webhookByPublicidSecretRotatePostValidateBeforeCall(publicid, null);
         Type localVarReturnType = new TypeToken<Webhook>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -580,13 +583,14 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call webhookByPublicidSecretRotatePostAsync(String publicid, final ApiCallback<Webhook> _callback) throws ApiException {
+    public okhttp3.Call webhookByPublicidSecretRotatePostAsync(@javax.annotation.Nonnull String publicid, final ApiCallback<Webhook> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = webhookByPublicidSecretRotatePostValidateBeforeCall(publicid, _callback);
         Type localVarReturnType = new TypeToken<Webhook>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for webhookGet
      * @param limit Maximum number of returned items. (optional)
@@ -601,7 +605,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call webhookGetCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call webhookGetCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -654,7 +658,7 @@ public class WebhookApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call webhookGetValidateBeforeCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call webhookGetValidateBeforeCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         return webhookGetCall(limit, offset, _callback);
 
     }
@@ -673,7 +677,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<Webhook> webhookGet(Integer limit, Integer offset) throws ApiException {
+    public List<Webhook> webhookGet(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<Webhook>> localVarResp = webhookGetWithHttpInfo(limit, offset);
         return localVarResp.getData();
     }
@@ -692,7 +696,7 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<Webhook>> webhookGetWithHttpInfo(Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<Webhook>> webhookGetWithHttpInfo(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = webhookGetValidateBeforeCall(limit, offset, null);
         Type localVarReturnType = new TypeToken<List<Webhook>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -713,13 +717,14 @@ public class WebhookApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call webhookGetAsync(Integer limit, Integer offset, final ApiCallback<List<Webhook>> _callback) throws ApiException {
+    public okhttp3.Call webhookGetAsync(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<Webhook>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = webhookGetValidateBeforeCall(limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<Webhook>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for webhookPost
      * @param webhookCreatePayload  (required)
@@ -733,7 +738,7 @@ public class WebhookApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call webhookPostCall(WebhookCreatePayload webhookCreatePayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call webhookPostCall(@javax.annotation.Nonnull WebhookCreatePayload webhookCreatePayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -779,7 +784,7 @@ public class WebhookApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call webhookPostValidateBeforeCall(WebhookCreatePayload webhookCreatePayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call webhookPostValidateBeforeCall(@javax.annotation.Nonnull WebhookCreatePayload webhookCreatePayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'webhookCreatePayload' is set
         if (webhookCreatePayload == null) {
             throw new ApiException("Missing the required parameter 'webhookCreatePayload' when calling webhookPost(Async)");
@@ -802,7 +807,7 @@ public class WebhookApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public Webhook webhookPost(WebhookCreatePayload webhookCreatePayload) throws ApiException {
+    public Webhook webhookPost(@javax.annotation.Nonnull WebhookCreatePayload webhookCreatePayload) throws ApiException {
         ApiResponse<Webhook> localVarResp = webhookPostWithHttpInfo(webhookCreatePayload);
         return localVarResp.getData();
     }
@@ -820,7 +825,7 @@ public class WebhookApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Webhook> webhookPostWithHttpInfo(WebhookCreatePayload webhookCreatePayload) throws ApiException {
+    public ApiResponse<Webhook> webhookPostWithHttpInfo(@javax.annotation.Nonnull WebhookCreatePayload webhookCreatePayload) throws ApiException {
         okhttp3.Call localVarCall = webhookPostValidateBeforeCall(webhookCreatePayload, null);
         Type localVarReturnType = new TypeToken<Webhook>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -840,11 +845,12 @@ public class WebhookApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call webhookPostAsync(WebhookCreatePayload webhookCreatePayload, final ApiCallback<Webhook> _callback) throws ApiException {
+    public okhttp3.Call webhookPostAsync(@javax.annotation.Nonnull WebhookCreatePayload webhookCreatePayload, final ApiCallback<Webhook> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = webhookPostValidateBeforeCall(webhookCreatePayload, _callback);
         Type localVarReturnType = new TypeToken<Webhook>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

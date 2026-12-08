@@ -32,6 +32,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -51,7 +52,7 @@ import com.elasticemail.client.JSON;
 /**
  * Notification webhook setting
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-08-27T04:05:08.905783Z[Etc/UTC]", comments = "Generator version: 7.11.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class Webhook {
   public static final String SERIALIZED_NAME_WEBHOOK_I_D = "WebhookID";
   @SerializedName(SERIALIZED_NAME_WEBHOOK_I_D)
@@ -513,10 +514,7 @@ public class Webhook {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -525,26 +523,10 @@ public class Webhook {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>();
-    openapiFields.add("WebhookID");
-    openapiFields.add("Name");
-    openapiFields.add("DateCreated");
-    openapiFields.add("DateUpdated");
-    openapiFields.add("URL");
-    openapiFields.add("NotifyOncePerEmail");
-    openapiFields.add("NotificationForSent");
-    openapiFields.add("NotificationForOpened");
-    openapiFields.add("NotificationForClicked");
-    openapiFields.add("NotificationForUnsubscribed");
-    openapiFields.add("NotificationForAbuseReport");
-    openapiFields.add("NotificationForError");
-    openapiFields.add("IsEnabled");
-    openapiFields.add("SigningEnabled");
-    openapiFields.add("DeliveryMethod");
-    openapiFields.add("SigningSecret");
+    openapiFields = new HashSet<String>(Arrays.asList("WebhookID", "Name", "DateCreated", "DateUpdated", "URL", "NotifyOncePerEmail", "NotificationForSent", "NotificationForOpened", "NotificationForClicked", "NotificationForUnsubscribed", "NotificationForAbuseReport", "NotificationForError", "IsEnabled", "SigningEnabled", "DeliveryMethod", "SigningSecret"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -556,7 +538,7 @@ public class Webhook {
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
         if (!Webhook.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in Webhook is not found in the empty JSON string", Webhook.openapiRequiredFields.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in Webhook is not found in the empty JSON string", Webhook.openapiRequiredFields.toString()));
         }
       }
 
@@ -564,25 +546,25 @@ public class Webhook {
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!Webhook.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `Webhook` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `Webhook` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("WebhookID") != null && !jsonObj.get("WebhookID").isJsonNull()) && !jsonObj.get("WebhookID").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `WebhookID` to be a primitive type in the JSON string but got `%s`", jsonObj.get("WebhookID").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `WebhookID` to be a primitive type in the JSON string but got `%s`", jsonObj.get("WebhookID").toString()));
       }
       if ((jsonObj.get("Name") != null && !jsonObj.get("Name").isJsonNull()) && !jsonObj.get("Name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Name").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Name").toString()));
       }
       if ((jsonObj.get("URL") != null && !jsonObj.get("URL").isJsonNull()) && !jsonObj.get("URL").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `URL` to be a primitive type in the JSON string but got `%s`", jsonObj.get("URL").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `URL` to be a primitive type in the JSON string but got `%s`", jsonObj.get("URL").toString()));
       }
       // validate the optional field `DeliveryMethod`
       if (jsonObj.get("DeliveryMethod") != null && !jsonObj.get("DeliveryMethod").isJsonNull()) {
         WebhookDeliveryMethod.validateJsonElement(jsonObj.get("DeliveryMethod"));
       }
       if ((jsonObj.get("SigningSecret") != null && !jsonObj.get("SigningSecret").isJsonNull()) && !jsonObj.get("SigningSecret").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `SigningSecret` to be a primitive type in the JSON string but got `%s`", jsonObj.get("SigningSecret").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `SigningSecret` to be a primitive type in the JSON string but got `%s`", jsonObj.get("SigningSecret").toString()));
       }
   }
 
