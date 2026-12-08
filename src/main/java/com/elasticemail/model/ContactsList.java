@@ -31,6 +31,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -50,7 +51,7 @@ import com.elasticemail.client.JSON;
 /**
  * List of Lists, with detailed data about its contents.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-08-27T04:05:08.905783Z[Etc/UTC]", comments = "Generator version: 7.11.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class ContactsList {
   public static final String SERIALIZED_NAME_LIST_NAME = "ListName";
   @SerializedName(SERIALIZED_NAME_LIST_NAME)
@@ -200,10 +201,7 @@ public class ContactsList {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -212,14 +210,10 @@ public class ContactsList {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>();
-    openapiFields.add("ListName");
-    openapiFields.add("PublicListID");
-    openapiFields.add("DateAdded");
-    openapiFields.add("AllowUnsubscribe");
+    openapiFields = new HashSet<String>(Arrays.asList("ListName", "PublicListID", "DateAdded", "AllowUnsubscribe"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -231,7 +225,7 @@ public class ContactsList {
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
         if (!ContactsList.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in ContactsList is not found in the empty JSON string", ContactsList.openapiRequiredFields.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in ContactsList is not found in the empty JSON string", ContactsList.openapiRequiredFields.toString()));
         }
       }
 
@@ -239,15 +233,15 @@ public class ContactsList {
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!ContactsList.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `ContactsList` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `ContactsList` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("ListName") != null && !jsonObj.get("ListName").isJsonNull()) && !jsonObj.get("ListName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `ListName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ListName").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ListName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ListName").toString()));
       }
       if ((jsonObj.get("PublicListID") != null && !jsonObj.get("PublicListID").isJsonNull()) && !jsonObj.get("PublicListID").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `PublicListID` to be a primitive type in the JSON string but got `%s`", jsonObj.get("PublicListID").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `PublicListID` to be a primitive type in the JSON string but got `%s`", jsonObj.get("PublicListID").toString()));
       }
   }
 

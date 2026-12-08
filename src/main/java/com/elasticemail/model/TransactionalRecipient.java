@@ -31,6 +31,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -50,7 +51,7 @@ import com.elasticemail.client.JSON;
 /**
  * List of transactional recipients
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-08-27T04:05:08.905783Z[Etc/UTC]", comments = "Generator version: 7.11.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class TransactionalRecipient {
   public static final String SERIALIZED_NAME_TO = "To";
   @SerializedName(SERIALIZED_NAME_TO)
@@ -187,10 +188,7 @@ public class TransactionalRecipient {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -199,14 +197,10 @@ public class TransactionalRecipient {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>();
-    openapiFields.add("To");
-    openapiFields.add("CC");
-    openapiFields.add("BCC");
+    openapiFields = new HashSet<String>(Arrays.asList("To", "CC", "BCC"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("To");
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("To"));
   }
 
   /**
@@ -218,7 +212,7 @@ public class TransactionalRecipient {
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
         if (!TransactionalRecipient.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in TransactionalRecipient is not found in the empty JSON string", TransactionalRecipient.openapiRequiredFields.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in TransactionalRecipient is not found in the empty JSON string", TransactionalRecipient.openapiRequiredFields.toString()));
         }
       }
 
@@ -226,14 +220,14 @@ public class TransactionalRecipient {
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!TransactionalRecipient.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `TransactionalRecipient` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `TransactionalRecipient` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : TransactionalRecipient.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
@@ -241,15 +235,15 @@ public class TransactionalRecipient {
       if (jsonObj.get("To") == null) {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
       } else if (!jsonObj.get("To").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `To` to be an array in the JSON string but got `%s`", jsonObj.get("To").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `To` to be an array in the JSON string but got `%s`", jsonObj.get("To").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("CC") != null && !jsonObj.get("CC").isJsonNull() && !jsonObj.get("CC").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `CC` to be an array in the JSON string but got `%s`", jsonObj.get("CC").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `CC` to be an array in the JSON string but got `%s`", jsonObj.get("CC").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("BCC") != null && !jsonObj.get("BCC").isJsonNull() && !jsonObj.get("BCC").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `BCC` to be an array in the JSON string but got `%s`", jsonObj.get("BCC").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `BCC` to be an array in the JSON string but got `%s`", jsonObj.get("BCC").toString()));
       }
   }
 

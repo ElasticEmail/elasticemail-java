@@ -91,7 +91,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securityApikeysByNameDeleteCall(String name, String subaccount, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call securityApikeysByNameDeleteCall(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -140,7 +140,7 @@ public class SecurityApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call securityApikeysByNameDeleteValidateBeforeCall(String name, String subaccount, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call securityApikeysByNameDeleteValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling securityApikeysByNameDelete(Async)");
@@ -163,7 +163,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void securityApikeysByNameDelete(String name, String subaccount) throws ApiException {
+    public void securityApikeysByNameDelete(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount) throws ApiException {
         securityApikeysByNameDeleteWithHttpInfo(name, subaccount);
     }
 
@@ -181,7 +181,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> securityApikeysByNameDeleteWithHttpInfo(String name, String subaccount) throws ApiException {
+    public ApiResponse<Void> securityApikeysByNameDeleteWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount) throws ApiException {
         okhttp3.Call localVarCall = securityApikeysByNameDeleteValidateBeforeCall(name, subaccount, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -201,12 +201,13 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securityApikeysByNameDeleteAsync(String name, String subaccount, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call securityApikeysByNameDeleteAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = securityApikeysByNameDeleteValidateBeforeCall(name, subaccount, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for securityApikeysByNameGet
      * @param name Name of the ApiKey (required)
@@ -221,7 +222,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securityApikeysByNameGetCall(String name, String subaccount, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call securityApikeysByNameGetCall(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -271,7 +272,7 @@ public class SecurityApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call securityApikeysByNameGetValidateBeforeCall(String name, String subaccount, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call securityApikeysByNameGetValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling securityApikeysByNameGet(Async)");
@@ -295,7 +296,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiKey securityApikeysByNameGet(String name, String subaccount) throws ApiException {
+    public ApiKey securityApikeysByNameGet(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount) throws ApiException {
         ApiResponse<ApiKey> localVarResp = securityApikeysByNameGetWithHttpInfo(name, subaccount);
         return localVarResp.getData();
     }
@@ -314,7 +315,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ApiKey> securityApikeysByNameGetWithHttpInfo(String name, String subaccount) throws ApiException {
+    public ApiResponse<ApiKey> securityApikeysByNameGetWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount) throws ApiException {
         okhttp3.Call localVarCall = securityApikeysByNameGetValidateBeforeCall(name, subaccount, null);
         Type localVarReturnType = new TypeToken<ApiKey>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -335,13 +336,14 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securityApikeysByNameGetAsync(String name, String subaccount, final ApiCallback<ApiKey> _callback) throws ApiException {
+    public okhttp3.Call securityApikeysByNameGetAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount, final ApiCallback<ApiKey> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = securityApikeysByNameGetValidateBeforeCall(name, subaccount, _callback);
         Type localVarReturnType = new TypeToken<ApiKey>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for securityApikeysByNamePut
      * @param name Name of the ApiKey (required)
@@ -356,7 +358,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securityApikeysByNamePutCall(String name, ApiKeyPayload apiKeyPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call securityApikeysByNamePutCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull ApiKeyPayload apiKeyPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -403,7 +405,7 @@ public class SecurityApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call securityApikeysByNamePutValidateBeforeCall(String name, ApiKeyPayload apiKeyPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call securityApikeysByNamePutValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull ApiKeyPayload apiKeyPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling securityApikeysByNamePut(Async)");
@@ -432,7 +434,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiKey securityApikeysByNamePut(String name, ApiKeyPayload apiKeyPayload) throws ApiException {
+    public ApiKey securityApikeysByNamePut(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull ApiKeyPayload apiKeyPayload) throws ApiException {
         ApiResponse<ApiKey> localVarResp = securityApikeysByNamePutWithHttpInfo(name, apiKeyPayload);
         return localVarResp.getData();
     }
@@ -451,7 +453,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ApiKey> securityApikeysByNamePutWithHttpInfo(String name, ApiKeyPayload apiKeyPayload) throws ApiException {
+    public ApiResponse<ApiKey> securityApikeysByNamePutWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull ApiKeyPayload apiKeyPayload) throws ApiException {
         okhttp3.Call localVarCall = securityApikeysByNamePutValidateBeforeCall(name, apiKeyPayload, null);
         Type localVarReturnType = new TypeToken<ApiKey>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -472,13 +474,14 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securityApikeysByNamePutAsync(String name, ApiKeyPayload apiKeyPayload, final ApiCallback<ApiKey> _callback) throws ApiException {
+    public okhttp3.Call securityApikeysByNamePutAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull ApiKeyPayload apiKeyPayload, final ApiCallback<ApiKey> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = securityApikeysByNamePutValidateBeforeCall(name, apiKeyPayload, _callback);
         Type localVarReturnType = new TypeToken<ApiKey>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for securityApikeysGet
      * @param subaccount Email of the subaccount of which ApiKeys should be loaded. The default API key created for the subaccount has a 48-hour expiration period. (optional)
@@ -492,7 +495,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securityApikeysGetCall(String subaccount, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call securityApikeysGetCall(@javax.annotation.Nullable String subaccount, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -541,7 +544,7 @@ public class SecurityApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call securityApikeysGetValidateBeforeCall(String subaccount, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call securityApikeysGetValidateBeforeCall(@javax.annotation.Nullable String subaccount, final ApiCallback _callback) throws ApiException {
         return securityApikeysGetCall(subaccount, _callback);
 
     }
@@ -559,7 +562,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<ApiKey> securityApikeysGet(String subaccount) throws ApiException {
+    public List<ApiKey> securityApikeysGet(@javax.annotation.Nullable String subaccount) throws ApiException {
         ApiResponse<List<ApiKey>> localVarResp = securityApikeysGetWithHttpInfo(subaccount);
         return localVarResp.getData();
     }
@@ -577,7 +580,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<ApiKey>> securityApikeysGetWithHttpInfo(String subaccount) throws ApiException {
+    public ApiResponse<List<ApiKey>> securityApikeysGetWithHttpInfo(@javax.annotation.Nullable String subaccount) throws ApiException {
         okhttp3.Call localVarCall = securityApikeysGetValidateBeforeCall(subaccount, null);
         Type localVarReturnType = new TypeToken<List<ApiKey>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -597,13 +600,14 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securityApikeysGetAsync(String subaccount, final ApiCallback<List<ApiKey>> _callback) throws ApiException {
+    public okhttp3.Call securityApikeysGetAsync(@javax.annotation.Nullable String subaccount, final ApiCallback<List<ApiKey>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = securityApikeysGetValidateBeforeCall(subaccount, _callback);
         Type localVarReturnType = new TypeToken<List<ApiKey>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for securityApikeysPost
      * @param apiKeyPayload  (required)
@@ -617,7 +621,7 @@ public class SecurityApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securityApikeysPostCall(ApiKeyPayload apiKeyPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call securityApikeysPostCall(@javax.annotation.Nonnull ApiKeyPayload apiKeyPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -663,7 +667,7 @@ public class SecurityApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call securityApikeysPostValidateBeforeCall(ApiKeyPayload apiKeyPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call securityApikeysPostValidateBeforeCall(@javax.annotation.Nonnull ApiKeyPayload apiKeyPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'apiKeyPayload' is set
         if (apiKeyPayload == null) {
             throw new ApiException("Missing the required parameter 'apiKeyPayload' when calling securityApikeysPost(Async)");
@@ -686,7 +690,7 @@ public class SecurityApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public NewApiKey securityApikeysPost(ApiKeyPayload apiKeyPayload) throws ApiException {
+    public NewApiKey securityApikeysPost(@javax.annotation.Nonnull ApiKeyPayload apiKeyPayload) throws ApiException {
         ApiResponse<NewApiKey> localVarResp = securityApikeysPostWithHttpInfo(apiKeyPayload);
         return localVarResp.getData();
     }
@@ -704,7 +708,7 @@ public class SecurityApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<NewApiKey> securityApikeysPostWithHttpInfo(ApiKeyPayload apiKeyPayload) throws ApiException {
+    public ApiResponse<NewApiKey> securityApikeysPostWithHttpInfo(@javax.annotation.Nonnull ApiKeyPayload apiKeyPayload) throws ApiException {
         okhttp3.Call localVarCall = securityApikeysPostValidateBeforeCall(apiKeyPayload, null);
         Type localVarReturnType = new TypeToken<NewApiKey>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -724,13 +728,14 @@ public class SecurityApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securityApikeysPostAsync(ApiKeyPayload apiKeyPayload, final ApiCallback<NewApiKey> _callback) throws ApiException {
+    public okhttp3.Call securityApikeysPostAsync(@javax.annotation.Nonnull ApiKeyPayload apiKeyPayload, final ApiCallback<NewApiKey> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = securityApikeysPostValidateBeforeCall(apiKeyPayload, _callback);
         Type localVarReturnType = new TypeToken<NewApiKey>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for securitySmtpByNameDelete
      * @param name Name of the SMTP Credential (required)
@@ -745,7 +750,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securitySmtpByNameDeleteCall(String name, String subaccount, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call securitySmtpByNameDeleteCall(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -794,7 +799,7 @@ public class SecurityApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call securitySmtpByNameDeleteValidateBeforeCall(String name, String subaccount, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call securitySmtpByNameDeleteValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling securitySmtpByNameDelete(Async)");
@@ -817,7 +822,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void securitySmtpByNameDelete(String name, String subaccount) throws ApiException {
+    public void securitySmtpByNameDelete(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount) throws ApiException {
         securitySmtpByNameDeleteWithHttpInfo(name, subaccount);
     }
 
@@ -835,7 +840,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> securitySmtpByNameDeleteWithHttpInfo(String name, String subaccount) throws ApiException {
+    public ApiResponse<Void> securitySmtpByNameDeleteWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount) throws ApiException {
         okhttp3.Call localVarCall = securitySmtpByNameDeleteValidateBeforeCall(name, subaccount, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -855,12 +860,13 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securitySmtpByNameDeleteAsync(String name, String subaccount, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call securitySmtpByNameDeleteAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = securitySmtpByNameDeleteValidateBeforeCall(name, subaccount, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for securitySmtpByNameGet
      * @param name Name of the SMTP Credential (required)
@@ -875,7 +881,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securitySmtpByNameGetCall(String name, String subaccount, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call securitySmtpByNameGetCall(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -925,7 +931,7 @@ public class SecurityApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call securitySmtpByNameGetValidateBeforeCall(String name, String subaccount, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call securitySmtpByNameGetValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling securitySmtpByNameGet(Async)");
@@ -949,7 +955,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public SmtpCredentials securitySmtpByNameGet(String name, String subaccount) throws ApiException {
+    public SmtpCredentials securitySmtpByNameGet(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount) throws ApiException {
         ApiResponse<SmtpCredentials> localVarResp = securitySmtpByNameGetWithHttpInfo(name, subaccount);
         return localVarResp.getData();
     }
@@ -968,7 +974,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<SmtpCredentials> securitySmtpByNameGetWithHttpInfo(String name, String subaccount) throws ApiException {
+    public ApiResponse<SmtpCredentials> securitySmtpByNameGetWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount) throws ApiException {
         okhttp3.Call localVarCall = securitySmtpByNameGetValidateBeforeCall(name, subaccount, null);
         Type localVarReturnType = new TypeToken<SmtpCredentials>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -989,13 +995,14 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securitySmtpByNameGetAsync(String name, String subaccount, final ApiCallback<SmtpCredentials> _callback) throws ApiException {
+    public okhttp3.Call securitySmtpByNameGetAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nullable String subaccount, final ApiCallback<SmtpCredentials> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = securitySmtpByNameGetValidateBeforeCall(name, subaccount, _callback);
         Type localVarReturnType = new TypeToken<SmtpCredentials>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for securitySmtpByNamePut
      * @param name Name of the SMTP Credential (required)
@@ -1010,7 +1017,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securitySmtpByNamePutCall(String name, SmtpCredentialsPayload smtpCredentialsPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call securitySmtpByNamePutCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull SmtpCredentialsPayload smtpCredentialsPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1057,7 +1064,7 @@ public class SecurityApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call securitySmtpByNamePutValidateBeforeCall(String name, SmtpCredentialsPayload smtpCredentialsPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call securitySmtpByNamePutValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull SmtpCredentialsPayload smtpCredentialsPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling securitySmtpByNamePut(Async)");
@@ -1086,7 +1093,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public SmtpCredentials securitySmtpByNamePut(String name, SmtpCredentialsPayload smtpCredentialsPayload) throws ApiException {
+    public SmtpCredentials securitySmtpByNamePut(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull SmtpCredentialsPayload smtpCredentialsPayload) throws ApiException {
         ApiResponse<SmtpCredentials> localVarResp = securitySmtpByNamePutWithHttpInfo(name, smtpCredentialsPayload);
         return localVarResp.getData();
     }
@@ -1105,7 +1112,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<SmtpCredentials> securitySmtpByNamePutWithHttpInfo(String name, SmtpCredentialsPayload smtpCredentialsPayload) throws ApiException {
+    public ApiResponse<SmtpCredentials> securitySmtpByNamePutWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull SmtpCredentialsPayload smtpCredentialsPayload) throws ApiException {
         okhttp3.Call localVarCall = securitySmtpByNamePutValidateBeforeCall(name, smtpCredentialsPayload, null);
         Type localVarReturnType = new TypeToken<SmtpCredentials>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1126,13 +1133,14 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securitySmtpByNamePutAsync(String name, SmtpCredentialsPayload smtpCredentialsPayload, final ApiCallback<SmtpCredentials> _callback) throws ApiException {
+    public okhttp3.Call securitySmtpByNamePutAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull SmtpCredentialsPayload smtpCredentialsPayload, final ApiCallback<SmtpCredentials> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = securitySmtpByNamePutValidateBeforeCall(name, smtpCredentialsPayload, _callback);
         Type localVarReturnType = new TypeToken<SmtpCredentials>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for securitySmtpGet
      * @param subaccount Email of the subaccount of which credentials should be listed (optional)
@@ -1146,7 +1154,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securitySmtpGetCall(String subaccount, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call securitySmtpGetCall(@javax.annotation.Nullable String subaccount, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1195,7 +1203,7 @@ public class SecurityApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call securitySmtpGetValidateBeforeCall(String subaccount, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call securitySmtpGetValidateBeforeCall(@javax.annotation.Nullable String subaccount, final ApiCallback _callback) throws ApiException {
         return securitySmtpGetCall(subaccount, _callback);
 
     }
@@ -1213,7 +1221,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<SmtpCredentials> securitySmtpGet(String subaccount) throws ApiException {
+    public List<SmtpCredentials> securitySmtpGet(@javax.annotation.Nullable String subaccount) throws ApiException {
         ApiResponse<List<SmtpCredentials>> localVarResp = securitySmtpGetWithHttpInfo(subaccount);
         return localVarResp.getData();
     }
@@ -1231,7 +1239,7 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<SmtpCredentials>> securitySmtpGetWithHttpInfo(String subaccount) throws ApiException {
+    public ApiResponse<List<SmtpCredentials>> securitySmtpGetWithHttpInfo(@javax.annotation.Nullable String subaccount) throws ApiException {
         okhttp3.Call localVarCall = securitySmtpGetValidateBeforeCall(subaccount, null);
         Type localVarReturnType = new TypeToken<List<SmtpCredentials>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1251,13 +1259,14 @@ public class SecurityApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securitySmtpGetAsync(String subaccount, final ApiCallback<List<SmtpCredentials>> _callback) throws ApiException {
+    public okhttp3.Call securitySmtpGetAsync(@javax.annotation.Nullable String subaccount, final ApiCallback<List<SmtpCredentials>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = securitySmtpGetValidateBeforeCall(subaccount, _callback);
         Type localVarReturnType = new TypeToken<List<SmtpCredentials>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for securitySmtpPost
      * @param smtpCredentialsPayload  (required)
@@ -1271,7 +1280,7 @@ public class SecurityApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securitySmtpPostCall(SmtpCredentialsPayload smtpCredentialsPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call securitySmtpPostCall(@javax.annotation.Nonnull SmtpCredentialsPayload smtpCredentialsPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1317,7 +1326,7 @@ public class SecurityApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call securitySmtpPostValidateBeforeCall(SmtpCredentialsPayload smtpCredentialsPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call securitySmtpPostValidateBeforeCall(@javax.annotation.Nonnull SmtpCredentialsPayload smtpCredentialsPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'smtpCredentialsPayload' is set
         if (smtpCredentialsPayload == null) {
             throw new ApiException("Missing the required parameter 'smtpCredentialsPayload' when calling securitySmtpPost(Async)");
@@ -1340,7 +1349,7 @@ public class SecurityApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public NewSmtpCredentials securitySmtpPost(SmtpCredentialsPayload smtpCredentialsPayload) throws ApiException {
+    public NewSmtpCredentials securitySmtpPost(@javax.annotation.Nonnull SmtpCredentialsPayload smtpCredentialsPayload) throws ApiException {
         ApiResponse<NewSmtpCredentials> localVarResp = securitySmtpPostWithHttpInfo(smtpCredentialsPayload);
         return localVarResp.getData();
     }
@@ -1358,7 +1367,7 @@ public class SecurityApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<NewSmtpCredentials> securitySmtpPostWithHttpInfo(SmtpCredentialsPayload smtpCredentialsPayload) throws ApiException {
+    public ApiResponse<NewSmtpCredentials> securitySmtpPostWithHttpInfo(@javax.annotation.Nonnull SmtpCredentialsPayload smtpCredentialsPayload) throws ApiException {
         okhttp3.Call localVarCall = securitySmtpPostValidateBeforeCall(smtpCredentialsPayload, null);
         Type localVarReturnType = new TypeToken<NewSmtpCredentials>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1378,11 +1387,12 @@ public class SecurityApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call securitySmtpPostAsync(SmtpCredentialsPayload smtpCredentialsPayload, final ApiCallback<NewSmtpCredentials> _callback) throws ApiException {
+    public okhttp3.Call securitySmtpPostAsync(@javax.annotation.Nonnull SmtpCredentialsPayload smtpCredentialsPayload, final ApiCallback<NewSmtpCredentials> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = securitySmtpPostValidateBeforeCall(smtpCredentialsPayload, _callback);
         Type localVarReturnType = new TypeToken<NewSmtpCredentials>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

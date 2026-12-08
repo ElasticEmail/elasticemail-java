@@ -86,7 +86,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsAutomationByNameTriggerPostCall(String name, String contactEmail, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call campaignsAutomationByNameTriggerPostCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull String contactEmail, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -135,7 +135,7 @@ public class CampaignsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call campaignsAutomationByNameTriggerPostValidateBeforeCall(String name, String contactEmail, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call campaignsAutomationByNameTriggerPostValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull String contactEmail, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling campaignsAutomationByNameTriggerPost(Async)");
@@ -163,7 +163,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void campaignsAutomationByNameTriggerPost(String name, String contactEmail) throws ApiException {
+    public void campaignsAutomationByNameTriggerPost(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull String contactEmail) throws ApiException {
         campaignsAutomationByNameTriggerPostWithHttpInfo(name, contactEmail);
     }
 
@@ -181,7 +181,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> campaignsAutomationByNameTriggerPostWithHttpInfo(String name, String contactEmail) throws ApiException {
+    public ApiResponse<Void> campaignsAutomationByNameTriggerPostWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull String contactEmail) throws ApiException {
         okhttp3.Call localVarCall = campaignsAutomationByNameTriggerPostValidateBeforeCall(name, contactEmail, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -201,12 +201,13 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsAutomationByNameTriggerPostAsync(String name, String contactEmail, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call campaignsAutomationByNameTriggerPostAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull String contactEmail, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = campaignsAutomationByNameTriggerPostValidateBeforeCall(name, contactEmail, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for campaignsByNameDelete
      * @param name Name of Campaign to delete (required)
@@ -220,7 +221,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsByNameDeleteCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call campaignsByNameDeleteCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -265,7 +266,7 @@ public class CampaignsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call campaignsByNameDeleteValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call campaignsByNameDeleteValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling campaignsByNameDelete(Async)");
@@ -287,7 +288,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void campaignsByNameDelete(String name) throws ApiException {
+    public void campaignsByNameDelete(@javax.annotation.Nonnull String name) throws ApiException {
         campaignsByNameDeleteWithHttpInfo(name);
     }
 
@@ -304,7 +305,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> campaignsByNameDeleteWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<Void> campaignsByNameDeleteWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = campaignsByNameDeleteValidateBeforeCall(name, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -323,12 +324,13 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsByNameDeleteAsync(String name, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call campaignsByNameDeleteAsync(@javax.annotation.Nonnull String name, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = campaignsByNameDeleteValidateBeforeCall(name, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for campaignsByNameGet
      * @param name Name of Campaign to get (required)
@@ -342,7 +344,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsByNameGetCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call campaignsByNameGetCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -388,7 +390,7 @@ public class CampaignsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call campaignsByNameGetValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call campaignsByNameGetValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling campaignsByNameGet(Async)");
@@ -411,7 +413,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public Campaign campaignsByNameGet(String name) throws ApiException {
+    public Campaign campaignsByNameGet(@javax.annotation.Nonnull String name) throws ApiException {
         ApiResponse<Campaign> localVarResp = campaignsByNameGetWithHttpInfo(name);
         return localVarResp.getData();
     }
@@ -429,7 +431,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Campaign> campaignsByNameGetWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<Campaign> campaignsByNameGetWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = campaignsByNameGetValidateBeforeCall(name, null);
         Type localVarReturnType = new TypeToken<Campaign>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -449,13 +451,14 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsByNameGetAsync(String name, final ApiCallback<Campaign> _callback) throws ApiException {
+    public okhttp3.Call campaignsByNameGetAsync(@javax.annotation.Nonnull String name, final ApiCallback<Campaign> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = campaignsByNameGetValidateBeforeCall(name, _callback);
         Type localVarReturnType = new TypeToken<Campaign>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for campaignsByNamePausePut
      * @param name Name of Campaign to pause (required)
@@ -469,7 +472,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsByNamePausePutCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call campaignsByNamePausePutCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -514,7 +517,7 @@ public class CampaignsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call campaignsByNamePausePutValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call campaignsByNamePausePutValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling campaignsByNamePausePut(Async)");
@@ -536,7 +539,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void campaignsByNamePausePut(String name) throws ApiException {
+    public void campaignsByNamePausePut(@javax.annotation.Nonnull String name) throws ApiException {
         campaignsByNamePausePutWithHttpInfo(name);
     }
 
@@ -553,7 +556,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> campaignsByNamePausePutWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<Void> campaignsByNamePausePutWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = campaignsByNamePausePutValidateBeforeCall(name, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -572,12 +575,13 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsByNamePausePutAsync(String name, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call campaignsByNamePausePutAsync(@javax.annotation.Nonnull String name, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = campaignsByNamePausePutValidateBeforeCall(name, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for campaignsByNamePut
      * @param name Name of Campaign to update (required)
@@ -592,7 +596,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsByNamePutCall(String name, Campaign campaign, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call campaignsByNamePutCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull Campaign campaign, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -639,7 +643,7 @@ public class CampaignsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call campaignsByNamePutValidateBeforeCall(String name, Campaign campaign, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call campaignsByNamePutValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull Campaign campaign, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling campaignsByNamePut(Async)");
@@ -668,7 +672,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public Campaign campaignsByNamePut(String name, Campaign campaign) throws ApiException {
+    public Campaign campaignsByNamePut(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull Campaign campaign) throws ApiException {
         ApiResponse<Campaign> localVarResp = campaignsByNamePutWithHttpInfo(name, campaign);
         return localVarResp.getData();
     }
@@ -687,7 +691,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Campaign> campaignsByNamePutWithHttpInfo(String name, Campaign campaign) throws ApiException {
+    public ApiResponse<Campaign> campaignsByNamePutWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull Campaign campaign) throws ApiException {
         okhttp3.Call localVarCall = campaignsByNamePutValidateBeforeCall(name, campaign, null);
         Type localVarReturnType = new TypeToken<Campaign>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -708,13 +712,14 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsByNamePutAsync(String name, Campaign campaign, final ApiCallback<Campaign> _callback) throws ApiException {
+    public okhttp3.Call campaignsByNamePutAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull Campaign campaign, final ApiCallback<Campaign> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = campaignsByNamePutValidateBeforeCall(name, campaign, _callback);
         Type localVarReturnType = new TypeToken<Campaign>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for campaignsGet
      * @param search Text fragment used for searching in Campaign name (using the &#39;contains&#39; rule) (optional)
@@ -730,7 +735,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsGetCall(String search, Integer offset, Integer limit, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call campaignsGetCall(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -787,7 +792,7 @@ public class CampaignsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call campaignsGetValidateBeforeCall(String search, Integer offset, Integer limit, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call campaignsGetValidateBeforeCall(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
         return campaignsGetCall(search, offset, limit, _callback);
 
     }
@@ -807,7 +812,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<Campaign> campaignsGet(String search, Integer offset, Integer limit) throws ApiException {
+    public List<Campaign> campaignsGet(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable Integer limit) throws ApiException {
         ApiResponse<List<Campaign>> localVarResp = campaignsGetWithHttpInfo(search, offset, limit);
         return localVarResp.getData();
     }
@@ -827,7 +832,7 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<Campaign>> campaignsGetWithHttpInfo(String search, Integer offset, Integer limit) throws ApiException {
+    public ApiResponse<List<Campaign>> campaignsGetWithHttpInfo(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable Integer limit) throws ApiException {
         okhttp3.Call localVarCall = campaignsGetValidateBeforeCall(search, offset, limit, null);
         Type localVarReturnType = new TypeToken<List<Campaign>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -849,13 +854,14 @@ public class CampaignsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsGetAsync(String search, Integer offset, Integer limit, final ApiCallback<List<Campaign>> _callback) throws ApiException {
+    public okhttp3.Call campaignsGetAsync(@javax.annotation.Nullable String search, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable Integer limit, final ApiCallback<List<Campaign>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = campaignsGetValidateBeforeCall(search, offset, limit, _callback);
         Type localVarReturnType = new TypeToken<List<Campaign>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for campaignsPost
      * @param campaign JSON representation of a campaign (required)
@@ -869,7 +875,7 @@ public class CampaignsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsPostCall(Campaign campaign, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call campaignsPostCall(@javax.annotation.Nonnull Campaign campaign, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -915,7 +921,7 @@ public class CampaignsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call campaignsPostValidateBeforeCall(Campaign campaign, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call campaignsPostValidateBeforeCall(@javax.annotation.Nonnull Campaign campaign, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'campaign' is set
         if (campaign == null) {
             throw new ApiException("Missing the required parameter 'campaign' when calling campaignsPost(Async)");
@@ -938,7 +944,7 @@ public class CampaignsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public Campaign campaignsPost(Campaign campaign) throws ApiException {
+    public Campaign campaignsPost(@javax.annotation.Nonnull Campaign campaign) throws ApiException {
         ApiResponse<Campaign> localVarResp = campaignsPostWithHttpInfo(campaign);
         return localVarResp.getData();
     }
@@ -956,7 +962,7 @@ public class CampaignsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Campaign> campaignsPostWithHttpInfo(Campaign campaign) throws ApiException {
+    public ApiResponse<Campaign> campaignsPostWithHttpInfo(@javax.annotation.Nonnull Campaign campaign) throws ApiException {
         okhttp3.Call localVarCall = campaignsPostValidateBeforeCall(campaign, null);
         Type localVarReturnType = new TypeToken<Campaign>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -976,11 +982,12 @@ public class CampaignsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call campaignsPostAsync(Campaign campaign, final ApiCallback<Campaign> _callback) throws ApiException {
+    public okhttp3.Call campaignsPostAsync(@javax.annotation.Nonnull Campaign campaign, final ApiCallback<Campaign> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = campaignsPostValidateBeforeCall(campaign, _callback);
         Type localVarReturnType = new TypeToken<Campaign>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

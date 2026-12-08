@@ -88,7 +88,7 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call templatesByNameDeleteCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call templatesByNameDeleteCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -133,7 +133,7 @@ public class TemplatesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call templatesByNameDeleteValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call templatesByNameDeleteValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling templatesByNameDelete(Async)");
@@ -155,7 +155,7 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void templatesByNameDelete(String name) throws ApiException {
+    public void templatesByNameDelete(@javax.annotation.Nonnull String name) throws ApiException {
         templatesByNameDeleteWithHttpInfo(name);
     }
 
@@ -172,7 +172,7 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> templatesByNameDeleteWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<Void> templatesByNameDeleteWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = templatesByNameDeleteValidateBeforeCall(name, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -191,12 +191,13 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call templatesByNameDeleteAsync(String name, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call templatesByNameDeleteAsync(@javax.annotation.Nonnull String name, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = templatesByNameDeleteValidateBeforeCall(name, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for templatesByNameGet
      * @param name Name of template. (required)
@@ -210,7 +211,7 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> Serialized template </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call templatesByNameGetCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call templatesByNameGetCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -256,7 +257,7 @@ public class TemplatesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call templatesByNameGetValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call templatesByNameGetValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling templatesByNameGet(Async)");
@@ -279,7 +280,7 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> Serialized template </td><td>  -  </td></tr>
      </table>
      */
-    public Template templatesByNameGet(String name) throws ApiException {
+    public Template templatesByNameGet(@javax.annotation.Nonnull String name) throws ApiException {
         ApiResponse<Template> localVarResp = templatesByNameGetWithHttpInfo(name);
         return localVarResp.getData();
     }
@@ -297,7 +298,7 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> Serialized template </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Template> templatesByNameGetWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<Template> templatesByNameGetWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = templatesByNameGetValidateBeforeCall(name, null);
         Type localVarReturnType = new TypeToken<Template>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -317,13 +318,14 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> Serialized template </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call templatesByNameGetAsync(String name, final ApiCallback<Template> _callback) throws ApiException {
+    public okhttp3.Call templatesByNameGetAsync(@javax.annotation.Nonnull String name, final ApiCallback<Template> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = templatesByNameGetValidateBeforeCall(name, _callback);
         Type localVarReturnType = new TypeToken<Template>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for templatesByNamePut
      * @param name Name of template. (required)
@@ -338,7 +340,7 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call templatesByNamePutCall(String name, TemplatePayload templatePayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call templatesByNamePutCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull TemplatePayload templatePayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -385,7 +387,7 @@ public class TemplatesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call templatesByNamePutValidateBeforeCall(String name, TemplatePayload templatePayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call templatesByNamePutValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull TemplatePayload templatePayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling templatesByNamePut(Async)");
@@ -414,7 +416,7 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public Template templatesByNamePut(String name, TemplatePayload templatePayload) throws ApiException {
+    public Template templatesByNamePut(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull TemplatePayload templatePayload) throws ApiException {
         ApiResponse<Template> localVarResp = templatesByNamePutWithHttpInfo(name, templatePayload);
         return localVarResp.getData();
     }
@@ -433,7 +435,7 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Template> templatesByNamePutWithHttpInfo(String name, TemplatePayload templatePayload) throws ApiException {
+    public ApiResponse<Template> templatesByNamePutWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull TemplatePayload templatePayload) throws ApiException {
         okhttp3.Call localVarCall = templatesByNamePutValidateBeforeCall(name, templatePayload, null);
         Type localVarReturnType = new TypeToken<Template>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -454,13 +456,14 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call templatesByNamePutAsync(String name, TemplatePayload templatePayload, final ApiCallback<Template> _callback) throws ApiException {
+    public okhttp3.Call templatesByNamePutAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull TemplatePayload templatePayload, final ApiCallback<Template> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = templatesByNamePutValidateBeforeCall(name, templatePayload, _callback);
         Type localVarReturnType = new TypeToken<Template>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for templatesGet
      * @param scopeType Return templates with specified scope only (required)
@@ -477,7 +480,7 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call templatesGetCall(List<TemplateScope> scopeType, List<TemplateType> templateTypes, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call templatesGetCall(@javax.annotation.Nonnull List<TemplateScope> scopeType, @javax.annotation.Nullable List<TemplateType> templateTypes, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -538,7 +541,7 @@ public class TemplatesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call templatesGetValidateBeforeCall(List<TemplateScope> scopeType, List<TemplateType> templateTypes, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call templatesGetValidateBeforeCall(@javax.annotation.Nonnull List<TemplateScope> scopeType, @javax.annotation.Nullable List<TemplateType> templateTypes, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'scopeType' is set
         if (scopeType == null) {
             throw new ApiException("Missing the required parameter 'scopeType' when calling templatesGet(Async)");
@@ -564,7 +567,7 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<Template> templatesGet(List<TemplateScope> scopeType, List<TemplateType> templateTypes, Integer limit, Integer offset) throws ApiException {
+    public List<Template> templatesGet(@javax.annotation.Nonnull List<TemplateScope> scopeType, @javax.annotation.Nullable List<TemplateType> templateTypes, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<Template>> localVarResp = templatesGetWithHttpInfo(scopeType, templateTypes, limit, offset);
         return localVarResp.getData();
     }
@@ -585,7 +588,7 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<Template>> templatesGetWithHttpInfo(List<TemplateScope> scopeType, List<TemplateType> templateTypes, Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<Template>> templatesGetWithHttpInfo(@javax.annotation.Nonnull List<TemplateScope> scopeType, @javax.annotation.Nullable List<TemplateType> templateTypes, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = templatesGetValidateBeforeCall(scopeType, templateTypes, limit, offset, null);
         Type localVarReturnType = new TypeToken<List<Template>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -608,13 +611,14 @@ public class TemplatesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call templatesGetAsync(List<TemplateScope> scopeType, List<TemplateType> templateTypes, Integer limit, Integer offset, final ApiCallback<List<Template>> _callback) throws ApiException {
+    public okhttp3.Call templatesGetAsync(@javax.annotation.Nonnull List<TemplateScope> scopeType, @javax.annotation.Nullable List<TemplateType> templateTypes, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<Template>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = templatesGetValidateBeforeCall(scopeType, templateTypes, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<Template>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for templatesPost
      * @param templatePayload  (required)
@@ -628,7 +632,7 @@ public class TemplatesApi {
         <tr><td> 201 </td><td> Template </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call templatesPostCall(TemplatePayload templatePayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call templatesPostCall(@javax.annotation.Nonnull TemplatePayload templatePayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -674,7 +678,7 @@ public class TemplatesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call templatesPostValidateBeforeCall(TemplatePayload templatePayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call templatesPostValidateBeforeCall(@javax.annotation.Nonnull TemplatePayload templatePayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'templatePayload' is set
         if (templatePayload == null) {
             throw new ApiException("Missing the required parameter 'templatePayload' when calling templatesPost(Async)");
@@ -697,7 +701,7 @@ public class TemplatesApi {
         <tr><td> 201 </td><td> Template </td><td>  -  </td></tr>
      </table>
      */
-    public Template templatesPost(TemplatePayload templatePayload) throws ApiException {
+    public Template templatesPost(@javax.annotation.Nonnull TemplatePayload templatePayload) throws ApiException {
         ApiResponse<Template> localVarResp = templatesPostWithHttpInfo(templatePayload);
         return localVarResp.getData();
     }
@@ -715,7 +719,7 @@ public class TemplatesApi {
         <tr><td> 201 </td><td> Template </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Template> templatesPostWithHttpInfo(TemplatePayload templatePayload) throws ApiException {
+    public ApiResponse<Template> templatesPostWithHttpInfo(@javax.annotation.Nonnull TemplatePayload templatePayload) throws ApiException {
         okhttp3.Call localVarCall = templatesPostValidateBeforeCall(templatePayload, null);
         Type localVarReturnType = new TypeToken<Template>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -735,11 +739,12 @@ public class TemplatesApi {
         <tr><td> 201 </td><td> Template </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call templatesPostAsync(TemplatePayload templatePayload, final ApiCallback<Template> _callback) throws ApiException {
+    public okhttp3.Call templatesPostAsync(@javax.annotation.Nonnull TemplatePayload templatePayload, final ApiCallback<Template> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = templatesPostValidateBeforeCall(templatePayload, _callback);
         Type localVarReturnType = new TypeToken<Template>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

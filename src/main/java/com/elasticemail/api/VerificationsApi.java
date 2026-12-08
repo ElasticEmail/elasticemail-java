@@ -88,7 +88,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsByEmailDeleteCall(String email, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call verificationsByEmailDeleteCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -133,7 +133,7 @@ public class VerificationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call verificationsByEmailDeleteValidateBeforeCall(String email, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call verificationsByEmailDeleteValidateBeforeCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'email' is set
         if (email == null) {
             throw new ApiException("Missing the required parameter 'email' when calling verificationsByEmailDelete(Async)");
@@ -155,7 +155,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void verificationsByEmailDelete(String email) throws ApiException {
+    public void verificationsByEmailDelete(@javax.annotation.Nonnull String email) throws ApiException {
         verificationsByEmailDeleteWithHttpInfo(email);
     }
 
@@ -172,7 +172,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> verificationsByEmailDeleteWithHttpInfo(String email) throws ApiException {
+    public ApiResponse<Void> verificationsByEmailDeleteWithHttpInfo(@javax.annotation.Nonnull String email) throws ApiException {
         okhttp3.Call localVarCall = verificationsByEmailDeleteValidateBeforeCall(email, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -191,12 +191,13 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsByEmailDeleteAsync(String email, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call verificationsByEmailDeleteAsync(@javax.annotation.Nonnull String email, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = verificationsByEmailDeleteValidateBeforeCall(email, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for verificationsByEmailGet
      * @param email Email address to view verification result of (required)
@@ -210,7 +211,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsByEmailGetCall(String email, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call verificationsByEmailGetCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -256,7 +257,7 @@ public class VerificationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call verificationsByEmailGetValidateBeforeCall(String email, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call verificationsByEmailGetValidateBeforeCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'email' is set
         if (email == null) {
             throw new ApiException("Missing the required parameter 'email' when calling verificationsByEmailGet(Async)");
@@ -279,7 +280,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public EmailValidationResult verificationsByEmailGet(String email) throws ApiException {
+    public EmailValidationResult verificationsByEmailGet(@javax.annotation.Nonnull String email) throws ApiException {
         ApiResponse<EmailValidationResult> localVarResp = verificationsByEmailGetWithHttpInfo(email);
         return localVarResp.getData();
     }
@@ -297,7 +298,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<EmailValidationResult> verificationsByEmailGetWithHttpInfo(String email) throws ApiException {
+    public ApiResponse<EmailValidationResult> verificationsByEmailGetWithHttpInfo(@javax.annotation.Nonnull String email) throws ApiException {
         okhttp3.Call localVarCall = verificationsByEmailGetValidateBeforeCall(email, null);
         Type localVarReturnType = new TypeToken<EmailValidationResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -317,13 +318,14 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsByEmailGetAsync(String email, final ApiCallback<EmailValidationResult> _callback) throws ApiException {
+    public okhttp3.Call verificationsByEmailGetAsync(@javax.annotation.Nonnull String email, final ApiCallback<EmailValidationResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = verificationsByEmailGetValidateBeforeCall(email, _callback);
         Type localVarReturnType = new TypeToken<EmailValidationResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for verificationsByEmailPost
      * @param email Email address to verify (required)
@@ -337,7 +339,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsByEmailPostCall(String email, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call verificationsByEmailPostCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -383,7 +385,7 @@ public class VerificationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call verificationsByEmailPostValidateBeforeCall(String email, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call verificationsByEmailPostValidateBeforeCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'email' is set
         if (email == null) {
             throw new ApiException("Missing the required parameter 'email' when calling verificationsByEmailPost(Async)");
@@ -406,7 +408,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public EmailValidationResult verificationsByEmailPost(String email) throws ApiException {
+    public EmailValidationResult verificationsByEmailPost(@javax.annotation.Nonnull String email) throws ApiException {
         ApiResponse<EmailValidationResult> localVarResp = verificationsByEmailPostWithHttpInfo(email);
         return localVarResp.getData();
     }
@@ -424,7 +426,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<EmailValidationResult> verificationsByEmailPostWithHttpInfo(String email) throws ApiException {
+    public ApiResponse<EmailValidationResult> verificationsByEmailPostWithHttpInfo(@javax.annotation.Nonnull String email) throws ApiException {
         okhttp3.Call localVarCall = verificationsByEmailPostValidateBeforeCall(email, null);
         Type localVarReturnType = new TypeToken<EmailValidationResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -444,13 +446,14 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsByEmailPostAsync(String email, final ApiCallback<EmailValidationResult> _callback) throws ApiException {
+    public okhttp3.Call verificationsByEmailPostAsync(@javax.annotation.Nonnull String email, final ApiCallback<EmailValidationResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = verificationsByEmailPostValidateBeforeCall(email, _callback);
         Type localVarReturnType = new TypeToken<EmailValidationResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for verificationsFilesByIdDelete
      * @param id ID of the exported file (required)
@@ -464,7 +467,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsFilesByIdDeleteCall(String id, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call verificationsFilesByIdDeleteCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -509,7 +512,7 @@ public class VerificationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call verificationsFilesByIdDeleteValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call verificationsFilesByIdDeleteValidateBeforeCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling verificationsFilesByIdDelete(Async)");
@@ -531,7 +534,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void verificationsFilesByIdDelete(String id) throws ApiException {
+    public void verificationsFilesByIdDelete(@javax.annotation.Nonnull String id) throws ApiException {
         verificationsFilesByIdDeleteWithHttpInfo(id);
     }
 
@@ -548,7 +551,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> verificationsFilesByIdDeleteWithHttpInfo(String id) throws ApiException {
+    public ApiResponse<Void> verificationsFilesByIdDeleteWithHttpInfo(@javax.annotation.Nonnull String id) throws ApiException {
         okhttp3.Call localVarCall = verificationsFilesByIdDeleteValidateBeforeCall(id, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -567,12 +570,13 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsFilesByIdDeleteAsync(String id, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call verificationsFilesByIdDeleteAsync(@javax.annotation.Nonnull String id, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = verificationsFilesByIdDeleteValidateBeforeCall(id, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for verificationsFilesByIdResultDownloadGet
      * @param id Verification ID to download (required)
@@ -586,7 +590,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> A ZIP file with verification details </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsFilesByIdResultDownloadGetCall(String id, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call verificationsFilesByIdResultDownloadGetCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -632,7 +636,7 @@ public class VerificationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call verificationsFilesByIdResultDownloadGetValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call verificationsFilesByIdResultDownloadGetValidateBeforeCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling verificationsFilesByIdResultDownloadGet(Async)");
@@ -655,7 +659,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> A ZIP file with verification details </td><td>  -  </td></tr>
      </table>
      */
-    public File verificationsFilesByIdResultDownloadGet(String id) throws ApiException {
+    public File verificationsFilesByIdResultDownloadGet(@javax.annotation.Nonnull String id) throws ApiException {
         ApiResponse<File> localVarResp = verificationsFilesByIdResultDownloadGetWithHttpInfo(id);
         return localVarResp.getData();
     }
@@ -673,7 +677,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> A ZIP file with verification details </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<File> verificationsFilesByIdResultDownloadGetWithHttpInfo(String id) throws ApiException {
+    public ApiResponse<File> verificationsFilesByIdResultDownloadGetWithHttpInfo(@javax.annotation.Nonnull String id) throws ApiException {
         okhttp3.Call localVarCall = verificationsFilesByIdResultDownloadGetValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -693,13 +697,14 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> A ZIP file with verification details </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsFilesByIdResultDownloadGetAsync(String id, final ApiCallback<File> _callback) throws ApiException {
+    public okhttp3.Call verificationsFilesByIdResultDownloadGetAsync(@javax.annotation.Nonnull String id, final ApiCallback<File> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = verificationsFilesByIdResultDownloadGetValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for verificationsFilesByIdResultGet
      * @param id ID of the Verification to display status of (required)
@@ -715,7 +720,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsFilesByIdResultGetCall(String id, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call verificationsFilesByIdResultGetCall(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -769,7 +774,7 @@ public class VerificationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call verificationsFilesByIdResultGetValidateBeforeCall(String id, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call verificationsFilesByIdResultGetValidateBeforeCall(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling verificationsFilesByIdResultGet(Async)");
@@ -794,7 +799,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public VerificationFileResultDetails verificationsFilesByIdResultGet(String id, Integer limit, Integer offset) throws ApiException {
+    public VerificationFileResultDetails verificationsFilesByIdResultGet(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<VerificationFileResultDetails> localVarResp = verificationsFilesByIdResultGetWithHttpInfo(id, limit, offset);
         return localVarResp.getData();
     }
@@ -814,7 +819,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<VerificationFileResultDetails> verificationsFilesByIdResultGetWithHttpInfo(String id, Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<VerificationFileResultDetails> verificationsFilesByIdResultGetWithHttpInfo(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = verificationsFilesByIdResultGetValidateBeforeCall(id, limit, offset, null);
         Type localVarReturnType = new TypeToken<VerificationFileResultDetails>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -836,13 +841,14 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsFilesByIdResultGetAsync(String id, Integer limit, Integer offset, final ApiCallback<VerificationFileResultDetails> _callback) throws ApiException {
+    public okhttp3.Call verificationsFilesByIdResultGetAsync(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<VerificationFileResultDetails> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = verificationsFilesByIdResultGetValidateBeforeCall(id, limit, offset, _callback);
         Type localVarReturnType = new TypeToken<VerificationFileResultDetails>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for verificationsFilesByIdVerificationPost
      * @param id File ID to start verification (required)
@@ -856,7 +862,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsFilesByIdVerificationPostCall(String id, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call verificationsFilesByIdVerificationPostCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -901,7 +907,7 @@ public class VerificationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call verificationsFilesByIdVerificationPostValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call verificationsFilesByIdVerificationPostValidateBeforeCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling verificationsFilesByIdVerificationPost(Async)");
@@ -923,7 +929,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void verificationsFilesByIdVerificationPost(String id) throws ApiException {
+    public void verificationsFilesByIdVerificationPost(@javax.annotation.Nonnull String id) throws ApiException {
         verificationsFilesByIdVerificationPostWithHttpInfo(id);
     }
 
@@ -940,7 +946,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> verificationsFilesByIdVerificationPostWithHttpInfo(String id) throws ApiException {
+    public ApiResponse<Void> verificationsFilesByIdVerificationPostWithHttpInfo(@javax.annotation.Nonnull String id) throws ApiException {
         okhttp3.Call localVarCall = verificationsFilesByIdVerificationPostValidateBeforeCall(id, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -959,12 +965,13 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsFilesByIdVerificationPostAsync(String id, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call verificationsFilesByIdVerificationPostAsync(@javax.annotation.Nonnull String id, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = verificationsFilesByIdVerificationPostValidateBeforeCall(id, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for verificationsFilesPost
      * @param _file  (optional)
@@ -978,7 +985,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsFilesPostCall(File _file, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call verificationsFilesPostCall(@javax.annotation.Nullable File _file, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1028,7 +1035,7 @@ public class VerificationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call verificationsFilesPostValidateBeforeCall(File _file, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call verificationsFilesPostValidateBeforeCall(@javax.annotation.Nullable File _file, final ApiCallback _callback) throws ApiException {
         return verificationsFilesPostCall(_file, _callback);
 
     }
@@ -1046,7 +1053,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public VerificationFileResult verificationsFilesPost(File _file) throws ApiException {
+    public VerificationFileResult verificationsFilesPost(@javax.annotation.Nullable File _file) throws ApiException {
         ApiResponse<VerificationFileResult> localVarResp = verificationsFilesPostWithHttpInfo(_file);
         return localVarResp.getData();
     }
@@ -1064,7 +1071,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<VerificationFileResult> verificationsFilesPostWithHttpInfo(File _file) throws ApiException {
+    public ApiResponse<VerificationFileResult> verificationsFilesPostWithHttpInfo(@javax.annotation.Nullable File _file) throws ApiException {
         okhttp3.Call localVarCall = verificationsFilesPostValidateBeforeCall(_file, null);
         Type localVarReturnType = new TypeToken<VerificationFileResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1084,13 +1091,14 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsFilesPostAsync(File _file, final ApiCallback<VerificationFileResult> _callback) throws ApiException {
+    public okhttp3.Call verificationsFilesPostAsync(@javax.annotation.Nullable File _file, final ApiCallback<VerificationFileResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = verificationsFilesPostValidateBeforeCall(_file, _callback);
         Type localVarReturnType = new TypeToken<VerificationFileResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for verificationsFilesResultGet
      * @param _callback Callback for upload/download progress
@@ -1208,6 +1216,7 @@ public class VerificationsApi {
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for verificationsGet
      * @param limit Maximum number of returned items. (optional)
@@ -1222,7 +1231,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsGetCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call verificationsGetCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1275,7 +1284,7 @@ public class VerificationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call verificationsGetValidateBeforeCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call verificationsGetValidateBeforeCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         return verificationsGetCall(limit, offset, _callback);
 
     }
@@ -1294,7 +1303,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<EmailValidationResult> verificationsGet(Integer limit, Integer offset) throws ApiException {
+    public List<EmailValidationResult> verificationsGet(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<EmailValidationResult>> localVarResp = verificationsGetWithHttpInfo(limit, offset);
         return localVarResp.getData();
     }
@@ -1313,7 +1322,7 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<EmailValidationResult>> verificationsGetWithHttpInfo(Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<EmailValidationResult>> verificationsGetWithHttpInfo(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = verificationsGetValidateBeforeCall(limit, offset, null);
         Type localVarReturnType = new TypeToken<List<EmailValidationResult>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1334,11 +1343,12 @@ public class VerificationsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call verificationsGetAsync(Integer limit, Integer offset, final ApiCallback<List<EmailValidationResult>> _callback) throws ApiException {
+    public okhttp3.Call verificationsGetAsync(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<EmailValidationResult>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = verificationsGetValidateBeforeCall(limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<EmailValidationResult>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

@@ -87,7 +87,7 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call filesByNameDeleteCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call filesByNameDeleteCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -132,7 +132,7 @@ public class FilesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call filesByNameDeleteValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call filesByNameDeleteValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling filesByNameDelete(Async)");
@@ -154,7 +154,7 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void filesByNameDelete(String name) throws ApiException {
+    public void filesByNameDelete(@javax.annotation.Nonnull String name) throws ApiException {
         filesByNameDeleteWithHttpInfo(name);
     }
 
@@ -171,7 +171,7 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> filesByNameDeleteWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<Void> filesByNameDeleteWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = filesByNameDeleteValidateBeforeCall(name, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -190,12 +190,13 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call filesByNameDeleteAsync(String name, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call filesByNameDeleteAsync(@javax.annotation.Nonnull String name, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = filesByNameDeleteValidateBeforeCall(name, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for filesByNameGet
      * @param name Name of your file including extension. (required)
@@ -209,7 +210,7 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call filesByNameGetCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call filesByNameGetCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -255,7 +256,7 @@ public class FilesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call filesByNameGetValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call filesByNameGetValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling filesByNameGet(Async)");
@@ -278,7 +279,7 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public File filesByNameGet(String name) throws ApiException {
+    public File filesByNameGet(@javax.annotation.Nonnull String name) throws ApiException {
         ApiResponse<File> localVarResp = filesByNameGetWithHttpInfo(name);
         return localVarResp.getData();
     }
@@ -296,7 +297,7 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<File> filesByNameGetWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<File> filesByNameGetWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = filesByNameGetValidateBeforeCall(name, null);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -316,13 +317,14 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call filesByNameGetAsync(String name, final ApiCallback<File> _callback) throws ApiException {
+    public okhttp3.Call filesByNameGetAsync(@javax.annotation.Nonnull String name, final ApiCallback<File> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = filesByNameGetValidateBeforeCall(name, _callback);
         Type localVarReturnType = new TypeToken<File>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for filesByNameInfoGet
      * @param name Name of your file including extension. (required)
@@ -336,7 +338,7 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call filesByNameInfoGetCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call filesByNameInfoGetCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -382,7 +384,7 @@ public class FilesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call filesByNameInfoGetValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call filesByNameInfoGetValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling filesByNameInfoGet(Async)");
@@ -405,7 +407,7 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public FileInfo filesByNameInfoGet(String name) throws ApiException {
+    public FileInfo filesByNameInfoGet(@javax.annotation.Nonnull String name) throws ApiException {
         ApiResponse<FileInfo> localVarResp = filesByNameInfoGetWithHttpInfo(name);
         return localVarResp.getData();
     }
@@ -423,7 +425,7 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<FileInfo> filesByNameInfoGetWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<FileInfo> filesByNameInfoGetWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = filesByNameInfoGetValidateBeforeCall(name, null);
         Type localVarReturnType = new TypeToken<FileInfo>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -443,13 +445,14 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call filesByNameInfoGetAsync(String name, final ApiCallback<FileInfo> _callback) throws ApiException {
+    public okhttp3.Call filesByNameInfoGetAsync(@javax.annotation.Nonnull String name, final ApiCallback<FileInfo> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = filesByNameInfoGetValidateBeforeCall(name, _callback);
         Type localVarReturnType = new TypeToken<FileInfo>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for filesGet
      * @param limit Maximum number of returned items. (optional)
@@ -464,7 +467,7 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call filesGetCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call filesGetCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -517,7 +520,7 @@ public class FilesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call filesGetValidateBeforeCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call filesGetValidateBeforeCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         return filesGetCall(limit, offset, _callback);
 
     }
@@ -536,7 +539,7 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<FileInfo> filesGet(Integer limit, Integer offset) throws ApiException {
+    public List<FileInfo> filesGet(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<FileInfo>> localVarResp = filesGetWithHttpInfo(limit, offset);
         return localVarResp.getData();
     }
@@ -555,7 +558,7 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<FileInfo>> filesGetWithHttpInfo(Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<FileInfo>> filesGetWithHttpInfo(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = filesGetValidateBeforeCall(limit, offset, null);
         Type localVarReturnType = new TypeToken<List<FileInfo>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -576,13 +579,14 @@ public class FilesApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call filesGetAsync(Integer limit, Integer offset, final ApiCallback<List<FileInfo>> _callback) throws ApiException {
+    public okhttp3.Call filesGetAsync(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<FileInfo>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = filesGetValidateBeforeCall(limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<FileInfo>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for filesPost
      * @param filePayload  (required)
@@ -597,7 +601,7 @@ public class FilesApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call filesPostCall(FilePayload filePayload, Integer expiresAfterDays, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call filesPostCall(@javax.annotation.Nonnull FilePayload filePayload, @javax.annotation.Nullable Integer expiresAfterDays, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -647,7 +651,7 @@ public class FilesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call filesPostValidateBeforeCall(FilePayload filePayload, Integer expiresAfterDays, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call filesPostValidateBeforeCall(@javax.annotation.Nonnull FilePayload filePayload, @javax.annotation.Nullable Integer expiresAfterDays, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'filePayload' is set
         if (filePayload == null) {
             throw new ApiException("Missing the required parameter 'filePayload' when calling filesPost(Async)");
@@ -671,7 +675,7 @@ public class FilesApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public FileInfo filesPost(FilePayload filePayload, Integer expiresAfterDays) throws ApiException {
+    public FileInfo filesPost(@javax.annotation.Nonnull FilePayload filePayload, @javax.annotation.Nullable Integer expiresAfterDays) throws ApiException {
         ApiResponse<FileInfo> localVarResp = filesPostWithHttpInfo(filePayload, expiresAfterDays);
         return localVarResp.getData();
     }
@@ -690,7 +694,7 @@ public class FilesApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<FileInfo> filesPostWithHttpInfo(FilePayload filePayload, Integer expiresAfterDays) throws ApiException {
+    public ApiResponse<FileInfo> filesPostWithHttpInfo(@javax.annotation.Nonnull FilePayload filePayload, @javax.annotation.Nullable Integer expiresAfterDays) throws ApiException {
         okhttp3.Call localVarCall = filesPostValidateBeforeCall(filePayload, expiresAfterDays, null);
         Type localVarReturnType = new TypeToken<FileInfo>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -711,11 +715,12 @@ public class FilesApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call filesPostAsync(FilePayload filePayload, Integer expiresAfterDays, final ApiCallback<FileInfo> _callback) throws ApiException {
+    public okhttp3.Call filesPostAsync(@javax.annotation.Nonnull FilePayload filePayload, @javax.annotation.Nullable Integer expiresAfterDays, final ApiCallback<FileInfo> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = filesPostValidateBeforeCall(filePayload, expiresAfterDays, _callback);
         Type localVarReturnType = new TypeToken<FileInfo>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

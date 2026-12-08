@@ -88,7 +88,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsByEmailApikeyGetCall(String email, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call subaccountsByEmailApikeyGetCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -134,7 +134,7 @@ public class SubAccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call subaccountsByEmailApikeyGetValidateBeforeCall(String email, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call subaccountsByEmailApikeyGetValidateBeforeCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'email' is set
         if (email == null) {
             throw new ApiException("Missing the required parameter 'email' when calling subaccountsByEmailApikeyGet(Async)");
@@ -157,7 +157,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public String subaccountsByEmailApikeyGet(String email) throws ApiException {
+    public String subaccountsByEmailApikeyGet(@javax.annotation.Nonnull String email) throws ApiException {
         ApiResponse<String> localVarResp = subaccountsByEmailApikeyGetWithHttpInfo(email);
         return localVarResp.getData();
     }
@@ -175,7 +175,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<String> subaccountsByEmailApikeyGetWithHttpInfo(String email) throws ApiException {
+    public ApiResponse<String> subaccountsByEmailApikeyGetWithHttpInfo(@javax.annotation.Nonnull String email) throws ApiException {
         okhttp3.Call localVarCall = subaccountsByEmailApikeyGetValidateBeforeCall(email, null);
         Type localVarReturnType = new TypeToken<String>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -195,13 +195,14 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsByEmailApikeyGetAsync(String email, final ApiCallback<String> _callback) throws ApiException {
+    public okhttp3.Call subaccountsByEmailApikeyGetAsync(@javax.annotation.Nonnull String email, final ApiCallback<String> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = subaccountsByEmailApikeyGetValidateBeforeCall(email, _callback);
         Type localVarReturnType = new TypeToken<String>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for subaccountsByEmailCreditsPatch
      * @param email Email address of Sub-Account (required)
@@ -216,7 +217,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsByEmailCreditsPatchCall(String email, SubaccountEmailCreditsPayload subaccountEmailCreditsPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call subaccountsByEmailCreditsPatchCall(@javax.annotation.Nonnull String email, @javax.annotation.Nonnull SubaccountEmailCreditsPayload subaccountEmailCreditsPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -262,7 +263,7 @@ public class SubAccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call subaccountsByEmailCreditsPatchValidateBeforeCall(String email, SubaccountEmailCreditsPayload subaccountEmailCreditsPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call subaccountsByEmailCreditsPatchValidateBeforeCall(@javax.annotation.Nonnull String email, @javax.annotation.Nonnull SubaccountEmailCreditsPayload subaccountEmailCreditsPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'email' is set
         if (email == null) {
             throw new ApiException("Missing the required parameter 'email' when calling subaccountsByEmailCreditsPatch(Async)");
@@ -290,7 +291,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void subaccountsByEmailCreditsPatch(String email, SubaccountEmailCreditsPayload subaccountEmailCreditsPayload) throws ApiException {
+    public void subaccountsByEmailCreditsPatch(@javax.annotation.Nonnull String email, @javax.annotation.Nonnull SubaccountEmailCreditsPayload subaccountEmailCreditsPayload) throws ApiException {
         subaccountsByEmailCreditsPatchWithHttpInfo(email, subaccountEmailCreditsPayload);
     }
 
@@ -308,7 +309,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> subaccountsByEmailCreditsPatchWithHttpInfo(String email, SubaccountEmailCreditsPayload subaccountEmailCreditsPayload) throws ApiException {
+    public ApiResponse<Void> subaccountsByEmailCreditsPatchWithHttpInfo(@javax.annotation.Nonnull String email, @javax.annotation.Nonnull SubaccountEmailCreditsPayload subaccountEmailCreditsPayload) throws ApiException {
         okhttp3.Call localVarCall = subaccountsByEmailCreditsPatchValidateBeforeCall(email, subaccountEmailCreditsPayload, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -328,12 +329,13 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsByEmailCreditsPatchAsync(String email, SubaccountEmailCreditsPayload subaccountEmailCreditsPayload, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call subaccountsByEmailCreditsPatchAsync(@javax.annotation.Nonnull String email, @javax.annotation.Nonnull SubaccountEmailCreditsPayload subaccountEmailCreditsPayload, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = subaccountsByEmailCreditsPatchValidateBeforeCall(email, subaccountEmailCreditsPayload, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for subaccountsByEmailDelete
      * @param email Email address of Sub-Account (required)
@@ -347,7 +349,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsByEmailDeleteCall(String email, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call subaccountsByEmailDeleteCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -392,7 +394,7 @@ public class SubAccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call subaccountsByEmailDeleteValidateBeforeCall(String email, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call subaccountsByEmailDeleteValidateBeforeCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'email' is set
         if (email == null) {
             throw new ApiException("Missing the required parameter 'email' when calling subaccountsByEmailDelete(Async)");
@@ -414,7 +416,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void subaccountsByEmailDelete(String email) throws ApiException {
+    public void subaccountsByEmailDelete(@javax.annotation.Nonnull String email) throws ApiException {
         subaccountsByEmailDeleteWithHttpInfo(email);
     }
 
@@ -431,7 +433,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> subaccountsByEmailDeleteWithHttpInfo(String email) throws ApiException {
+    public ApiResponse<Void> subaccountsByEmailDeleteWithHttpInfo(@javax.annotation.Nonnull String email) throws ApiException {
         okhttp3.Call localVarCall = subaccountsByEmailDeleteValidateBeforeCall(email, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -450,12 +452,13 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsByEmailDeleteAsync(String email, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call subaccountsByEmailDeleteAsync(@javax.annotation.Nonnull String email, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = subaccountsByEmailDeleteValidateBeforeCall(email, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for subaccountsByEmailGet
      * @param email Email address of Sub-Account (required)
@@ -469,7 +472,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsByEmailGetCall(String email, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call subaccountsByEmailGetCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -515,7 +518,7 @@ public class SubAccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call subaccountsByEmailGetValidateBeforeCall(String email, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call subaccountsByEmailGetValidateBeforeCall(@javax.annotation.Nonnull String email, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'email' is set
         if (email == null) {
             throw new ApiException("Missing the required parameter 'email' when calling subaccountsByEmailGet(Async)");
@@ -538,7 +541,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public SubAccountInfo subaccountsByEmailGet(String email) throws ApiException {
+    public SubAccountInfo subaccountsByEmailGet(@javax.annotation.Nonnull String email) throws ApiException {
         ApiResponse<SubAccountInfo> localVarResp = subaccountsByEmailGetWithHttpInfo(email);
         return localVarResp.getData();
     }
@@ -556,7 +559,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<SubAccountInfo> subaccountsByEmailGetWithHttpInfo(String email) throws ApiException {
+    public ApiResponse<SubAccountInfo> subaccountsByEmailGetWithHttpInfo(@javax.annotation.Nonnull String email) throws ApiException {
         okhttp3.Call localVarCall = subaccountsByEmailGetValidateBeforeCall(email, null);
         Type localVarReturnType = new TypeToken<SubAccountInfo>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -576,13 +579,14 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsByEmailGetAsync(String email, final ApiCallback<SubAccountInfo> _callback) throws ApiException {
+    public okhttp3.Call subaccountsByEmailGetAsync(@javax.annotation.Nonnull String email, final ApiCallback<SubAccountInfo> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = subaccountsByEmailGetValidateBeforeCall(email, _callback);
         Type localVarReturnType = new TypeToken<SubAccountInfo>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for subaccountsByEmailSettingsEmailPut
      * @param email  (required)
@@ -597,7 +601,7 @@ public class SubAccountsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsByEmailSettingsEmailPutCall(String email, SubaccountEmailSettings subaccountEmailSettings, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call subaccountsByEmailSettingsEmailPutCall(@javax.annotation.Nonnull String email, @javax.annotation.Nonnull SubaccountEmailSettings subaccountEmailSettings, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -644,7 +648,7 @@ public class SubAccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call subaccountsByEmailSettingsEmailPutValidateBeforeCall(String email, SubaccountEmailSettings subaccountEmailSettings, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call subaccountsByEmailSettingsEmailPutValidateBeforeCall(@javax.annotation.Nonnull String email, @javax.annotation.Nonnull SubaccountEmailSettings subaccountEmailSettings, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'email' is set
         if (email == null) {
             throw new ApiException("Missing the required parameter 'email' when calling subaccountsByEmailSettingsEmailPut(Async)");
@@ -673,7 +677,7 @@ public class SubAccountsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public SubaccountEmailSettings subaccountsByEmailSettingsEmailPut(String email, SubaccountEmailSettings subaccountEmailSettings) throws ApiException {
+    public SubaccountEmailSettings subaccountsByEmailSettingsEmailPut(@javax.annotation.Nonnull String email, @javax.annotation.Nonnull SubaccountEmailSettings subaccountEmailSettings) throws ApiException {
         ApiResponse<SubaccountEmailSettings> localVarResp = subaccountsByEmailSettingsEmailPutWithHttpInfo(email, subaccountEmailSettings);
         return localVarResp.getData();
     }
@@ -692,7 +696,7 @@ public class SubAccountsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<SubaccountEmailSettings> subaccountsByEmailSettingsEmailPutWithHttpInfo(String email, SubaccountEmailSettings subaccountEmailSettings) throws ApiException {
+    public ApiResponse<SubaccountEmailSettings> subaccountsByEmailSettingsEmailPutWithHttpInfo(@javax.annotation.Nonnull String email, @javax.annotation.Nonnull SubaccountEmailSettings subaccountEmailSettings) throws ApiException {
         okhttp3.Call localVarCall = subaccountsByEmailSettingsEmailPutValidateBeforeCall(email, subaccountEmailSettings, null);
         Type localVarReturnType = new TypeToken<SubaccountEmailSettings>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -713,13 +717,14 @@ public class SubAccountsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsByEmailSettingsEmailPutAsync(String email, SubaccountEmailSettings subaccountEmailSettings, final ApiCallback<SubaccountEmailSettings> _callback) throws ApiException {
+    public okhttp3.Call subaccountsByEmailSettingsEmailPutAsync(@javax.annotation.Nonnull String email, @javax.annotation.Nonnull SubaccountEmailSettings subaccountEmailSettings, final ApiCallback<SubaccountEmailSettings> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = subaccountsByEmailSettingsEmailPutValidateBeforeCall(email, subaccountEmailSettings, _callback);
         Type localVarReturnType = new TypeToken<SubaccountEmailSettings>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for subaccountsGet
      * @param limit Maximum number of returned items. (optional)
@@ -734,7 +739,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsGetCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call subaccountsGetCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -787,7 +792,7 @@ public class SubAccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call subaccountsGetValidateBeforeCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call subaccountsGetValidateBeforeCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         return subaccountsGetCall(limit, offset, _callback);
 
     }
@@ -806,7 +811,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<SubAccountInfo> subaccountsGet(Integer limit, Integer offset) throws ApiException {
+    public List<SubAccountInfo> subaccountsGet(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<SubAccountInfo>> localVarResp = subaccountsGetWithHttpInfo(limit, offset);
         return localVarResp.getData();
     }
@@ -825,7 +830,7 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<SubAccountInfo>> subaccountsGetWithHttpInfo(Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<SubAccountInfo>> subaccountsGetWithHttpInfo(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = subaccountsGetValidateBeforeCall(limit, offset, null);
         Type localVarReturnType = new TypeToken<List<SubAccountInfo>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -846,13 +851,14 @@ public class SubAccountsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsGetAsync(Integer limit, Integer offset, final ApiCallback<List<SubAccountInfo>> _callback) throws ApiException {
+    public okhttp3.Call subaccountsGetAsync(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<SubAccountInfo>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = subaccountsGetValidateBeforeCall(limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<SubAccountInfo>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for subaccountsPost
      * @param subaccountPayload  (required)
@@ -866,7 +872,7 @@ public class SubAccountsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsPostCall(SubaccountPayload subaccountPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call subaccountsPostCall(@javax.annotation.Nonnull SubaccountPayload subaccountPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -912,7 +918,7 @@ public class SubAccountsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call subaccountsPostValidateBeforeCall(SubaccountPayload subaccountPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call subaccountsPostValidateBeforeCall(@javax.annotation.Nonnull SubaccountPayload subaccountPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'subaccountPayload' is set
         if (subaccountPayload == null) {
             throw new ApiException("Missing the required parameter 'subaccountPayload' when calling subaccountsPost(Async)");
@@ -935,7 +941,7 @@ public class SubAccountsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public SubAccountInfo subaccountsPost(SubaccountPayload subaccountPayload) throws ApiException {
+    public SubAccountInfo subaccountsPost(@javax.annotation.Nonnull SubaccountPayload subaccountPayload) throws ApiException {
         ApiResponse<SubAccountInfo> localVarResp = subaccountsPostWithHttpInfo(subaccountPayload);
         return localVarResp.getData();
     }
@@ -953,7 +959,7 @@ public class SubAccountsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<SubAccountInfo> subaccountsPostWithHttpInfo(SubaccountPayload subaccountPayload) throws ApiException {
+    public ApiResponse<SubAccountInfo> subaccountsPostWithHttpInfo(@javax.annotation.Nonnull SubaccountPayload subaccountPayload) throws ApiException {
         okhttp3.Call localVarCall = subaccountsPostValidateBeforeCall(subaccountPayload, null);
         Type localVarReturnType = new TypeToken<SubAccountInfo>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -973,11 +979,12 @@ public class SubAccountsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call subaccountsPostAsync(SubaccountPayload subaccountPayload, final ApiCallback<SubAccountInfo> _callback) throws ApiException {
+    public okhttp3.Call subaccountsPostAsync(@javax.annotation.Nonnull SubaccountPayload subaccountPayload, final ApiCallback<SubAccountInfo> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = subaccountsPostValidateBeforeCall(subaccountPayload, _callback);
         Type localVarReturnType = new TypeToken<SubAccountInfo>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

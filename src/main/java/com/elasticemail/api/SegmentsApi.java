@@ -86,7 +86,7 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call segmentsByNameDeleteCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call segmentsByNameDeleteCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -131,7 +131,7 @@ public class SegmentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call segmentsByNameDeleteValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call segmentsByNameDeleteValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling segmentsByNameDelete(Async)");
@@ -153,7 +153,7 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void segmentsByNameDelete(String name) throws ApiException {
+    public void segmentsByNameDelete(@javax.annotation.Nonnull String name) throws ApiException {
         segmentsByNameDeleteWithHttpInfo(name);
     }
 
@@ -170,7 +170,7 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> segmentsByNameDeleteWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<Void> segmentsByNameDeleteWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = segmentsByNameDeleteValidateBeforeCall(name, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -189,12 +189,13 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call segmentsByNameDeleteAsync(String name, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call segmentsByNameDeleteAsync(@javax.annotation.Nonnull String name, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = segmentsByNameDeleteValidateBeforeCall(name, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for segmentsByNameGet
      * @param name Name of the segment you want to load. Will load all contacts if the &#39;All Contacts&#39; name has been provided (required)
@@ -208,7 +209,7 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call segmentsByNameGetCall(String name, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call segmentsByNameGetCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -254,7 +255,7 @@ public class SegmentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call segmentsByNameGetValidateBeforeCall(String name, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call segmentsByNameGetValidateBeforeCall(@javax.annotation.Nonnull String name, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling segmentsByNameGet(Async)");
@@ -277,7 +278,7 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public Segment segmentsByNameGet(String name) throws ApiException {
+    public Segment segmentsByNameGet(@javax.annotation.Nonnull String name) throws ApiException {
         ApiResponse<Segment> localVarResp = segmentsByNameGetWithHttpInfo(name);
         return localVarResp.getData();
     }
@@ -295,7 +296,7 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Segment> segmentsByNameGetWithHttpInfo(String name) throws ApiException {
+    public ApiResponse<Segment> segmentsByNameGetWithHttpInfo(@javax.annotation.Nonnull String name) throws ApiException {
         okhttp3.Call localVarCall = segmentsByNameGetValidateBeforeCall(name, null);
         Type localVarReturnType = new TypeToken<Segment>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -315,13 +316,14 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call segmentsByNameGetAsync(String name, final ApiCallback<Segment> _callback) throws ApiException {
+    public okhttp3.Call segmentsByNameGetAsync(@javax.annotation.Nonnull String name, final ApiCallback<Segment> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = segmentsByNameGetValidateBeforeCall(name, _callback);
         Type localVarReturnType = new TypeToken<Segment>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for segmentsByNamePut
      * @param name Name of your segment. (required)
@@ -336,7 +338,7 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call segmentsByNamePutCall(String name, SegmentPayload segmentPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call segmentsByNamePutCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull SegmentPayload segmentPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -383,7 +385,7 @@ public class SegmentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call segmentsByNamePutValidateBeforeCall(String name, SegmentPayload segmentPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call segmentsByNamePutValidateBeforeCall(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull SegmentPayload segmentPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'name' is set
         if (name == null) {
             throw new ApiException("Missing the required parameter 'name' when calling segmentsByNamePut(Async)");
@@ -412,7 +414,7 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public Segment segmentsByNamePut(String name, SegmentPayload segmentPayload) throws ApiException {
+    public Segment segmentsByNamePut(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull SegmentPayload segmentPayload) throws ApiException {
         ApiResponse<Segment> localVarResp = segmentsByNamePutWithHttpInfo(name, segmentPayload);
         return localVarResp.getData();
     }
@@ -431,7 +433,7 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Segment> segmentsByNamePutWithHttpInfo(String name, SegmentPayload segmentPayload) throws ApiException {
+    public ApiResponse<Segment> segmentsByNamePutWithHttpInfo(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull SegmentPayload segmentPayload) throws ApiException {
         okhttp3.Call localVarCall = segmentsByNamePutValidateBeforeCall(name, segmentPayload, null);
         Type localVarReturnType = new TypeToken<Segment>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -452,13 +454,14 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call segmentsByNamePutAsync(String name, SegmentPayload segmentPayload, final ApiCallback<Segment> _callback) throws ApiException {
+    public okhttp3.Call segmentsByNamePutAsync(@javax.annotation.Nonnull String name, @javax.annotation.Nonnull SegmentPayload segmentPayload, final ApiCallback<Segment> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = segmentsByNamePutValidateBeforeCall(name, segmentPayload, _callback);
         Type localVarReturnType = new TypeToken<Segment>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for segmentsGet
      * @param limit Maximum number of returned items. (optional)
@@ -473,7 +476,7 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call segmentsGetCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call segmentsGetCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -526,7 +529,7 @@ public class SegmentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call segmentsGetValidateBeforeCall(Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call segmentsGetValidateBeforeCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback _callback) throws ApiException {
         return segmentsGetCall(limit, offset, _callback);
 
     }
@@ -545,7 +548,7 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<Segment> segmentsGet(Integer limit, Integer offset) throws ApiException {
+    public List<Segment> segmentsGet(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         ApiResponse<List<Segment>> localVarResp = segmentsGetWithHttpInfo(limit, offset);
         return localVarResp.getData();
     }
@@ -564,7 +567,7 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<Segment>> segmentsGetWithHttpInfo(Integer limit, Integer offset) throws ApiException {
+    public ApiResponse<List<Segment>> segmentsGetWithHttpInfo(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset) throws ApiException {
         okhttp3.Call localVarCall = segmentsGetValidateBeforeCall(limit, offset, null);
         Type localVarReturnType = new TypeToken<List<Segment>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -585,13 +588,14 @@ public class SegmentsApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call segmentsGetAsync(Integer limit, Integer offset, final ApiCallback<List<Segment>> _callback) throws ApiException {
+    public okhttp3.Call segmentsGetAsync(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, final ApiCallback<List<Segment>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = segmentsGetValidateBeforeCall(limit, offset, _callback);
         Type localVarReturnType = new TypeToken<List<Segment>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for segmentsPost
      * @param segmentPayload  (required)
@@ -605,7 +609,7 @@ public class SegmentsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call segmentsPostCall(SegmentPayload segmentPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call segmentsPostCall(@javax.annotation.Nonnull SegmentPayload segmentPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -651,7 +655,7 @@ public class SegmentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call segmentsPostValidateBeforeCall(SegmentPayload segmentPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call segmentsPostValidateBeforeCall(@javax.annotation.Nonnull SegmentPayload segmentPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'segmentPayload' is set
         if (segmentPayload == null) {
             throw new ApiException("Missing the required parameter 'segmentPayload' when calling segmentsPost(Async)");
@@ -674,7 +678,7 @@ public class SegmentsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public Segment segmentsPost(SegmentPayload segmentPayload) throws ApiException {
+    public Segment segmentsPost(@javax.annotation.Nonnull SegmentPayload segmentPayload) throws ApiException {
         ApiResponse<Segment> localVarResp = segmentsPostWithHttpInfo(segmentPayload);
         return localVarResp.getData();
     }
@@ -692,7 +696,7 @@ public class SegmentsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Segment> segmentsPostWithHttpInfo(SegmentPayload segmentPayload) throws ApiException {
+    public ApiResponse<Segment> segmentsPostWithHttpInfo(@javax.annotation.Nonnull SegmentPayload segmentPayload) throws ApiException {
         okhttp3.Call localVarCall = segmentsPostValidateBeforeCall(segmentPayload, null);
         Type localVarReturnType = new TypeToken<Segment>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -712,11 +716,12 @@ public class SegmentsApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call segmentsPostAsync(SegmentPayload segmentPayload, final ApiCallback<Segment> _callback) throws ApiException {
+    public okhttp3.Call segmentsPostAsync(@javax.annotation.Nonnull SegmentPayload segmentPayload, final ApiCallback<Segment> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = segmentsPostValidateBeforeCall(segmentPayload, _callback);
         Type localVarReturnType = new TypeToken<Segment>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

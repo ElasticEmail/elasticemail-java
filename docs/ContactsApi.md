@@ -540,7 +540,7 @@ public class Example {
     ContactsApi apiInstance = new ContactsApi(defaultClient);
     String listName = "listName_example"; // String | Name of an existing list to add these contacts to
     String encodingName = "encodingName_example"; // String | In what encoding the file is uploaded
-    String fileUrl = "fileUrl_example"; // String | Optional url of csv to import
+    String fileUrl = "fileUrl_example"; // String | Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one.
     File _file = new File("/path/to/file"); // File | 
     try {
       apiInstance.contactsImportPost(listName, encodingName, fileUrl, _file);
@@ -561,7 +561,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **listName** | **String**| Name of an existing list to add these contacts to | [optional] |
 | **encodingName** | **String**| In what encoding the file is uploaded | [optional] |
-| **fileUrl** | **String**| Optional url of csv to import | [optional] |
+| **fileUrl** | **String**| Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. | [optional] |
 | **_file** | **File**|  | [optional] |
 
 ### Return type

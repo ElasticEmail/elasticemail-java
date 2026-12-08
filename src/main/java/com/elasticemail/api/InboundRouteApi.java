@@ -87,7 +87,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call inboundrouteByIdDeleteCall(String id, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call inboundrouteByIdDeleteCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -132,7 +132,7 @@ public class InboundRouteApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call inboundrouteByIdDeleteValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call inboundrouteByIdDeleteValidateBeforeCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling inboundrouteByIdDelete(Async)");
@@ -154,7 +154,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void inboundrouteByIdDelete(String id) throws ApiException {
+    public void inboundrouteByIdDelete(@javax.annotation.Nonnull String id) throws ApiException {
         inboundrouteByIdDeleteWithHttpInfo(id);
     }
 
@@ -171,7 +171,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> inboundrouteByIdDeleteWithHttpInfo(String id) throws ApiException {
+    public ApiResponse<Void> inboundrouteByIdDeleteWithHttpInfo(@javax.annotation.Nonnull String id) throws ApiException {
         okhttp3.Call localVarCall = inboundrouteByIdDeleteValidateBeforeCall(id, null);
         return localVarApiClient.execute(localVarCall);
     }
@@ -190,12 +190,13 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call inboundrouteByIdDeleteAsync(String id, final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call inboundrouteByIdDeleteAsync(@javax.annotation.Nonnull String id, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = inboundrouteByIdDeleteValidateBeforeCall(id, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for inboundrouteByIdGet
      * @param id ID number of your attachment (required)
@@ -209,7 +210,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call inboundrouteByIdGetCall(String id, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call inboundrouteByIdGetCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -255,7 +256,7 @@ public class InboundRouteApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call inboundrouteByIdGetValidateBeforeCall(String id, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call inboundrouteByIdGetValidateBeforeCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling inboundrouteByIdGet(Async)");
@@ -278,7 +279,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public InboundRoute inboundrouteByIdGet(String id) throws ApiException {
+    public InboundRoute inboundrouteByIdGet(@javax.annotation.Nonnull String id) throws ApiException {
         ApiResponse<InboundRoute> localVarResp = inboundrouteByIdGetWithHttpInfo(id);
         return localVarResp.getData();
     }
@@ -296,7 +297,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<InboundRoute> inboundrouteByIdGetWithHttpInfo(String id) throws ApiException {
+    public ApiResponse<InboundRoute> inboundrouteByIdGetWithHttpInfo(@javax.annotation.Nonnull String id) throws ApiException {
         okhttp3.Call localVarCall = inboundrouteByIdGetValidateBeforeCall(id, null);
         Type localVarReturnType = new TypeToken<InboundRoute>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -316,13 +317,14 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call inboundrouteByIdGetAsync(String id, final ApiCallback<InboundRoute> _callback) throws ApiException {
+    public okhttp3.Call inboundrouteByIdGetAsync(@javax.annotation.Nonnull String id, final ApiCallback<InboundRoute> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = inboundrouteByIdGetValidateBeforeCall(id, _callback);
         Type localVarReturnType = new TypeToken<InboundRoute>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for inboundrouteByIdPut
      * @param id  (required)
@@ -337,7 +339,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call inboundrouteByIdPutCall(String id, InboundPayload inboundPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call inboundrouteByIdPutCall(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull InboundPayload inboundPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -384,7 +386,7 @@ public class InboundRouteApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call inboundrouteByIdPutValidateBeforeCall(String id, InboundPayload inboundPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call inboundrouteByIdPutValidateBeforeCall(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull InboundPayload inboundPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling inboundrouteByIdPut(Async)");
@@ -413,7 +415,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public InboundRoute inboundrouteByIdPut(String id, InboundPayload inboundPayload) throws ApiException {
+    public InboundRoute inboundrouteByIdPut(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull InboundPayload inboundPayload) throws ApiException {
         ApiResponse<InboundRoute> localVarResp = inboundrouteByIdPutWithHttpInfo(id, inboundPayload);
         return localVarResp.getData();
     }
@@ -432,7 +434,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<InboundRoute> inboundrouteByIdPutWithHttpInfo(String id, InboundPayload inboundPayload) throws ApiException {
+    public ApiResponse<InboundRoute> inboundrouteByIdPutWithHttpInfo(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull InboundPayload inboundPayload) throws ApiException {
         okhttp3.Call localVarCall = inboundrouteByIdPutValidateBeforeCall(id, inboundPayload, null);
         Type localVarReturnType = new TypeToken<InboundRoute>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -453,13 +455,14 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call inboundrouteByIdPutAsync(String id, InboundPayload inboundPayload, final ApiCallback<InboundRoute> _callback) throws ApiException {
+    public okhttp3.Call inboundrouteByIdPutAsync(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull InboundPayload inboundPayload, final ApiCallback<InboundRoute> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = inboundrouteByIdPutValidateBeforeCall(id, inboundPayload, _callback);
         Type localVarReturnType = new TypeToken<InboundRoute>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for inboundrouteGet
      * @param _callback Callback for upload/download progress
@@ -577,6 +580,7 @@ public class InboundRouteApi {
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for inboundrouteOrderPut
      * @param sortOrderItem Change the ordering of inbound routes for when matching the inbound (required)
@@ -590,7 +594,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call inboundrouteOrderPutCall(List<SortOrderItem> sortOrderItem, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call inboundrouteOrderPutCall(@javax.annotation.Nonnull List<SortOrderItem> sortOrderItem, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -636,7 +640,7 @@ public class InboundRouteApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call inboundrouteOrderPutValidateBeforeCall(List<SortOrderItem> sortOrderItem, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call inboundrouteOrderPutValidateBeforeCall(@javax.annotation.Nonnull List<SortOrderItem> sortOrderItem, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'sortOrderItem' is set
         if (sortOrderItem == null) {
             throw new ApiException("Missing the required parameter 'sortOrderItem' when calling inboundrouteOrderPut(Async)");
@@ -659,7 +663,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public List<InboundRoute> inboundrouteOrderPut(List<SortOrderItem> sortOrderItem) throws ApiException {
+    public List<InboundRoute> inboundrouteOrderPut(@javax.annotation.Nonnull List<SortOrderItem> sortOrderItem) throws ApiException {
         ApiResponse<List<InboundRoute>> localVarResp = inboundrouteOrderPutWithHttpInfo(sortOrderItem);
         return localVarResp.getData();
     }
@@ -677,7 +681,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<InboundRoute>> inboundrouteOrderPutWithHttpInfo(List<SortOrderItem> sortOrderItem) throws ApiException {
+    public ApiResponse<List<InboundRoute>> inboundrouteOrderPutWithHttpInfo(@javax.annotation.Nonnull List<SortOrderItem> sortOrderItem) throws ApiException {
         okhttp3.Call localVarCall = inboundrouteOrderPutValidateBeforeCall(sortOrderItem, null);
         Type localVarReturnType = new TypeToken<List<InboundRoute>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -697,13 +701,14 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call inboundrouteOrderPutAsync(List<SortOrderItem> sortOrderItem, final ApiCallback<List<InboundRoute>> _callback) throws ApiException {
+    public okhttp3.Call inboundrouteOrderPutAsync(@javax.annotation.Nonnull List<SortOrderItem> sortOrderItem, final ApiCallback<List<InboundRoute>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = inboundrouteOrderPutValidateBeforeCall(sortOrderItem, _callback);
         Type localVarReturnType = new TypeToken<List<InboundRoute>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
     /**
      * Build call for inboundroutePost
      * @param inboundPayload  (required)
@@ -717,7 +722,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call inboundroutePostCall(InboundPayload inboundPayload, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call inboundroutePostCall(@javax.annotation.Nonnull InboundPayload inboundPayload, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -763,7 +768,7 @@ public class InboundRouteApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call inboundroutePostValidateBeforeCall(InboundPayload inboundPayload, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call inboundroutePostValidateBeforeCall(@javax.annotation.Nonnull InboundPayload inboundPayload, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'inboundPayload' is set
         if (inboundPayload == null) {
             throw new ApiException("Missing the required parameter 'inboundPayload' when calling inboundroutePost(Async)");
@@ -786,7 +791,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public InboundRoute inboundroutePost(InboundPayload inboundPayload) throws ApiException {
+    public InboundRoute inboundroutePost(@javax.annotation.Nonnull InboundPayload inboundPayload) throws ApiException {
         ApiResponse<InboundRoute> localVarResp = inboundroutePostWithHttpInfo(inboundPayload);
         return localVarResp.getData();
     }
@@ -804,7 +809,7 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<InboundRoute> inboundroutePostWithHttpInfo(InboundPayload inboundPayload) throws ApiException {
+    public ApiResponse<InboundRoute> inboundroutePostWithHttpInfo(@javax.annotation.Nonnull InboundPayload inboundPayload) throws ApiException {
         okhttp3.Call localVarCall = inboundroutePostValidateBeforeCall(inboundPayload, null);
         Type localVarReturnType = new TypeToken<InboundRoute>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -824,11 +829,12 @@ public class InboundRouteApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call inboundroutePostAsync(InboundPayload inboundPayload, final ApiCallback<InboundRoute> _callback) throws ApiException {
+    public okhttp3.Call inboundroutePostAsync(@javax.annotation.Nonnull InboundPayload inboundPayload, final ApiCallback<InboundRoute> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = inboundroutePostValidateBeforeCall(inboundPayload, _callback);
         Type localVarReturnType = new TypeToken<InboundRoute>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
+    
 }

@@ -34,6 +34,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -53,7 +54,7 @@ import com.elasticemail.client.JSON;
 /**
  * Email data
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-08-27T04:05:08.905783Z[Etc/UTC]", comments = "Generator version: 7.11.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class EmailMessageData {
   public static final String SERIALIZED_NAME_RECIPIENTS = "Recipients";
   @SerializedName(SERIALIZED_NAME_RECIPIENTS)
@@ -174,10 +175,7 @@ public class EmailMessageData {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -186,15 +184,10 @@ public class EmailMessageData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>();
-    openapiFields.add("Recipients");
-    openapiFields.add("Content");
-    openapiFields.add("Options");
+    openapiFields = new HashSet<String>(Arrays.asList("Recipients", "Content", "Options"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("Recipients");
-    openapiRequiredFields.add("Content");
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("Recipients", "Content"));
   }
 
   /**
@@ -206,7 +199,7 @@ public class EmailMessageData {
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
         if (!EmailMessageData.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in EmailMessageData is not found in the empty JSON string", EmailMessageData.openapiRequiredFields.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in EmailMessageData is not found in the empty JSON string", EmailMessageData.openapiRequiredFields.toString()));
         }
       }
 
@@ -214,27 +207,27 @@ public class EmailMessageData {
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!EmailMessageData.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `EmailMessageData` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `EmailMessageData` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : EmailMessageData.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // ensure the json data is an array
-      if (!jsonObj.get("Recipients").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Recipients` to be an array in the JSON string but got `%s`", jsonObj.get("Recipients").toString()));
+      if (jsonObj.get("Recipients") != null) {
+        if (!jsonObj.get("Recipients").isJsonArray()) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Recipients` to be an array in the JSON string but got `%s`", jsonObj.get("Recipients").toString()));
+        }
+        JsonArray jsonArrayrecipients = jsonObj.getAsJsonArray("Recipients");
+        // validate the required field `Recipients` (array)
+        for (int i = 0; i < jsonArrayrecipients.size(); i++) {
+          EmailRecipient.validateJsonElement(jsonArrayrecipients.get(i));
+        }
       }
-
-      JsonArray jsonArrayrecipients = jsonObj.getAsJsonArray("Recipients");
-      // validate the required field `Recipients` (array)
-      for (int i = 0; i < jsonArrayrecipients.size(); i++) {
-        EmailRecipient.validateJsonElement(jsonArrayrecipients.get(i));
-      };
       // validate the required field `Content`
       EmailContent.validateJsonElement(jsonObj.get("Content"));
       // validate the optional field `Options`

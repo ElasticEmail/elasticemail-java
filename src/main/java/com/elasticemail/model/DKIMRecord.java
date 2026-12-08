@@ -29,6 +29,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -48,7 +49,7 @@ import com.elasticemail.client.JSON;
 /**
  * Content of the DKIM record to be added to DNS for the domain.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-08-27T04:05:08.905783Z[Etc/UTC]", comments = "Generator version: 7.11.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class DKIMRecord {
   public static final String SERIALIZED_NAME_SELECTOR = "Selector";
   @SerializedName(SERIALIZED_NAME_SELECTOR)
@@ -213,10 +214,7 @@ public class DKIMRecord {
    * (except the first line).
    */
   private String toIndentedString(Object o) {
-    if (o == null) {
-      return "null";
-    }
-    return o.toString().replace("\n", "\n    ");
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
 
@@ -225,15 +223,10 @@ public class DKIMRecord {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>();
-    openapiFields.add("Selector");
-    openapiFields.add("PublicKey");
-    openapiFields.add("HostName");
-    openapiFields.add("RecordValue");
-    openapiFields.add("Domain");
+    openapiFields = new HashSet<String>(Arrays.asList("Selector", "PublicKey", "HostName", "RecordValue", "Domain"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -245,7 +238,7 @@ public class DKIMRecord {
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
         if (!DKIMRecord.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in DKIMRecord is not found in the empty JSON string", DKIMRecord.openapiRequiredFields.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in DKIMRecord is not found in the empty JSON string", DKIMRecord.openapiRequiredFields.toString()));
         }
       }
 
@@ -253,24 +246,24 @@ public class DKIMRecord {
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!DKIMRecord.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `DKIMRecord` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `DKIMRecord` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("Selector") != null && !jsonObj.get("Selector").isJsonNull()) && !jsonObj.get("Selector").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Selector` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Selector").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Selector` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Selector").toString()));
       }
       if ((jsonObj.get("PublicKey") != null && !jsonObj.get("PublicKey").isJsonNull()) && !jsonObj.get("PublicKey").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `PublicKey` to be a primitive type in the JSON string but got `%s`", jsonObj.get("PublicKey").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `PublicKey` to be a primitive type in the JSON string but got `%s`", jsonObj.get("PublicKey").toString()));
       }
       if ((jsonObj.get("HostName") != null && !jsonObj.get("HostName").isJsonNull()) && !jsonObj.get("HostName").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `HostName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("HostName").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `HostName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("HostName").toString()));
       }
       if ((jsonObj.get("RecordValue") != null && !jsonObj.get("RecordValue").isJsonNull()) && !jsonObj.get("RecordValue").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `RecordValue` to be a primitive type in the JSON string but got `%s`", jsonObj.get("RecordValue").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `RecordValue` to be a primitive type in the JSON string but got `%s`", jsonObj.get("RecordValue").toString()));
       }
       if ((jsonObj.get("Domain") != null && !jsonObj.get("Domain").isJsonNull()) && !jsonObj.get("Domain").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `Domain` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Domain").toString()));
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `Domain` to be a primitive type in the JSON string but got `%s`", jsonObj.get("Domain").toString()));
       }
   }
 
