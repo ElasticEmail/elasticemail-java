@@ -9,7 +9,7 @@
 <!-- BEGIN GENERATED:header -->
 The official Java client library for the [Elastic Email](https://elasticemail.com) REST API v4.
 
-[![JitPack](https://jitpack.io/v/ElasticEmail/elasticemail-java.svg)](https://jitpack.io/#ElasticEmail/elasticemail-java)
+[![Maven Central](https://img.shields.io/maven-central/v/com.elasticemail/elasticemail?logo=apachemaven&label=Maven%20Central)](https://central.sonatype.com/artifact/com.elasticemail/elasticemail)
 [![Java](https://img.shields.io/badge/Java-8%2B-ED8B00?logo=openjdk&logoColor=white)](https://adoptium.net)
 [![API](https://img.shields.io/badge/API-v4-0A7BBB)](https://elasticemail.com/developers/api-documentation/rest-api)
 [![OpenAPI Generator](https://img.shields.io/badge/generated%20by-OpenAPI%20Generator-6BA539?logo=openapiinitiative&logoColor=white)](https://openapi-generator.tech)
@@ -56,22 +56,15 @@ You'll also need an Elastic Email **API key**. You can create one in your [API s
 
 ## Installation
 
-The SDK is published on [JitPack](https://jitpack.io/#ElasticEmail/elasticemail-java). Add the JitPack repository and the dependency to your build.
+The SDK is published on [Maven Central](https://central.sonatype.com/artifact/com.elasticemail/elasticemail) as `com.elasticemail:elasticemail`. Add the dependency to your build.
 
 **Maven** (`pom.xml`):
 
 <!-- BEGIN GENERATED:install -->
 ```xml
-<repositories>
-  <repository>
-    <id>jitpack.io</id>
-    <url>https://jitpack.io</url>
-  </repository>
-</repositories>
-
 <dependency>
-  <groupId>com.github.ElasticEmail</groupId>
-  <artifactId>elasticemail-java</artifactId>
+  <groupId>com.elasticemail</groupId>
+  <artifactId>elasticemail</artifactId>
   <version>4.5.0</version>
 </dependency>
 ```
@@ -83,11 +76,10 @@ The SDK is published on [JitPack](https://jitpack.io/#ElasticEmail/elasticemail-
 ```groovy
 repositories {
     mavenCentral()
-    maven { url 'https://jitpack.io' }
 }
 
 dependencies {
-    implementation 'com.github.ElasticEmail:elasticemail-java:4.5.0'
+    implementation 'com.elasticemail:elasticemail:4.5.0'
 }
 ```
 <!-- END GENERATED:install-gradle -->
@@ -112,7 +104,7 @@ This installs `com.elasticemail:elasticemail:4.5.0` to your local Maven reposito
 ## Quick start
 
 > [!IMPORTANT]
-> Elastic Email only sends from verified domains. Before your first send, [verify your sending domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain) and use an address on that domain as the sender.
+> Elastic Email only sends from verified domains. Before your first send, [verify your sending domain](https://docs.elasticemail.com/docs/verify-domain) and use an address on that domain as the sender.
 
 ### Configure the client
 
@@ -160,7 +152,7 @@ try {
 }
 ```
 
-The `from` address must use a domain you've [verified in your Elastic Email account](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+The `from` address must use a domain you've [verified in your Elastic Email account](https://docs.elasticemail.com/docs/verify-domain).
 
 ### Retry a send safely (Idempotency-Key)
 
@@ -564,7 +556,7 @@ mvn test
 ## Versioning
 
 <!-- BEGIN GENERATED:versioning -->
-The SDK follows the Elastic Email API v4. Versions and release notes are listed on [JitPack](https://jitpack.io/#ElasticEmail/elasticemail-java) and in [GitHub Releases](https://github.com/ElasticEmail/elasticemail-java/releases).
+The SDK follows the Elastic Email API v4. Versions and release notes are listed on [Maven Central](https://central.sonatype.com/artifact/com.elasticemail/elasticemail) and in [GitHub Releases](https://github.com/ElasticEmail/elasticemail-java/releases).
 
 <details>
 <summary>Build details</summary>
