@@ -8,15 +8,15 @@ Each example in [functions/](functions) is a single file with one public class n
 
 - Java 11 or later to run the files from source (`java <name>.java`). The example code itself compiles on Java 8, so you can copy it into an existing Java 8 project.
 - Maven, to download the SDK and its dependencies.
-- An Elastic Email API key with the access level the example needs (listed in the table below). You can create one in your [API settings](https://help.elasticemail.com/en/articles/4799160-api-settings).
+- An Elastic Email API key with the access level the example needs (listed in the table below). See [Create an API key](https://docs.elasticemail.com/docs/create-api-key).
 
 ## Install the SDK and get the classpath
 
 The examples need the SDK and its dependencies (OkHttp, Gson, gson-fire) on the classpath. Pick one of the two ways below. Both end with a `CP` shell variable that you pass to `java -cp`.
 
-### From JitPack
+### From Maven Central
 
-The SDK is published on [JitPack](https://jitpack.io/#ElasticEmail/elasticemail-java). Create an empty folder with this `pom.xml`:
+The SDK is published on [Maven Central](https://central.sonatype.com/artifact/com.elasticemail/elasticemail). Create an empty folder with this `pom.xml`:
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0">
@@ -25,18 +25,11 @@ The SDK is published on [JitPack](https://jitpack.io/#ElasticEmail/elasticemail-
   <artifactId>elasticemail-classpath</artifactId>
   <version>1.0</version>
 
-  <repositories>
-    <repository>
-      <id>jitpack.io</id>
-      <url>https://jitpack.io</url>
-    </repository>
-  </repositories>
-
   <dependencies>
     <dependency>
-      <groupId>com.github.ElasticEmail</groupId>
-      <artifactId>elasticemail-java</artifactId>
-      <version>4.5.0</version>
+      <groupId>com.elasticemail</groupId>
+      <artifactId>elasticemail</artifactId>
+      <version>4.5.1</version>
     </dependency>
   </dependencies>
 </project>
@@ -55,7 +48,7 @@ CP="$(cat "$PWD/classpath.txt")"
 git clone https://github.com/ElasticEmail/elasticemail-java.git
 cd elasticemail-java
 mvn -DskipTests package
-CP="$PWD/target/elasticemail-4.5.0.jar:$PWD/target/lib/*"
+CP="$PWD/target/elasticemail-4.5.1.jar:$PWD/target/lib/*"
 ```
 
 `mvn package` builds the SDK JAR and copies its dependencies to `target/lib/`.
@@ -74,7 +67,7 @@ export ELASTICEMAIL_API_KEY="your-api-key"
 
 ## Run an example
 
-1. Open the example and replace the placeholder values: the sender (`myemail@domain.com`), recipients (`johnsmith@domain.com`), and list, template or campaign names. The sender must be on a domain you have verified in Elastic Email; see [How to verify your domain](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+1. Open the example and replace the placeholder values: the sender (`myemail@domain.com`), recipients (`johnsmith@domain.com`), and list, template or campaign names. The sender must be on a domain you have verified in Elastic Email; see [How to verify your domain](https://docs.elasticemail.com/docs/verify-domain).
 2. Run it from the `functions` folder:
 
    ```bash

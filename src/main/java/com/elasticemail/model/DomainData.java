@@ -56,7 +56,7 @@ import com.elasticemail.client.JSON;
 /**
  * Domain data, with information about domain records.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T08:31:44.112389609Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class DomainData {
   public static final String SERIALIZED_NAME_VALIDATION_LOG = "ValidationLog";
   @SerializedName(SERIALIZED_NAME_VALIDATION_LOG)

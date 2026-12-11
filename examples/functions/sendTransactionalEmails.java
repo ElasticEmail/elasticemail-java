@@ -56,9 +56,8 @@ public class sendTransactionalEmails {
 
         try {
             EmailSend result = emails.emailsTransactionalPost(message, idempotencyKey);
-            System.out.println("TransactionID: " + result.getTransactionID()
-                + ", MessageID: " + result.getMessageID()
-                + ", Idempotency-Key: " + idempotencyKey);
+            System.out.println("Email sent. TransactionID: " + result.getTransactionID());
+            System.out.println("Idempotency-Key: " + idempotencyKey);
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
             System.exit(1);

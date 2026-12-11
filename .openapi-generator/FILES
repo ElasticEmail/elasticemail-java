@@ -279,14 +279,3 @@ src/main/java/com/elasticemail/model/Webhook.java
 src/main/java/com/elasticemail/model/WebhookCreatePayload.java
 src/main/java/com/elasticemail/model/WebhookDeliveryMethod.java
 src/main/java/com/elasticemail/model/WebhookUpdatePayload.java
-src/test/java/com/elasticemail/api/AccountApiTest.java
-src/test/java/com/elasticemail/api/AccountsApiTest.java
-src/test/java/com/elasticemail/model/AccountSummaryTest.java
-src/test/java/com/elasticemail/model/AccountTest.java
-src/test/java/com/elasticemail/model/BillingDetailsTest.java
-src/test/java/com/elasticemail/model/BrandingDetailsTest.java
-src/test/java/com/elasticemail/model/FeatureDetailsTest.java
-src/test/java/com/elasticemail/model/IdentityDetailsTest.java
-src/test/java/com/elasticemail/model/ProfileDetailsTest.java
-src/test/java/com/elasticemail/model/SendingDetailsTest.java
-src/test/java/com/elasticemail/model/UsageDetailsTest.java
