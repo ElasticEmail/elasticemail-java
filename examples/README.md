@@ -29,7 +29,7 @@ The SDK is published on [Maven Central](https://central.sonatype.com/artifact/co
     <dependency>
       <groupId>com.elasticemail</groupId>
       <artifactId>elasticemail</artifactId>
-      <version>4.5.1</version>
+      <version>4.5.2</version>
     </dependency>
   </dependencies>
 </project>
@@ -48,7 +48,7 @@ CP="$(cat "$PWD/classpath.txt")"
 git clone https://github.com/ElasticEmail/elasticemail-java.git
 cd elasticemail-java
 mvn -DskipTests package
-CP="$PWD/target/elasticemail-4.5.1.jar:$PWD/target/lib/*"
+CP="$PWD/target/elasticemail-4.5.2.jar:$PWD/target/lib/*"
 ```
 
 `mvn package` builds the SDK JAR and copies its dependencies to `target/lib/`.
