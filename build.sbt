@@ -2,7 +2,7 @@ lazy val root = (project in file(".")).
   settings(
     organization := "com.elasticemail",
     name := "elasticemail",
-    version := "4.5.0",
+    version := "4.5.1",
     scalaVersion := "2.13.6",
     scalacOptions ++= Seq("-feature"),
     compile / javacOptions ++= Seq("-Xlint:deprecation"),

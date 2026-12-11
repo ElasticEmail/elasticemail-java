@@ -1,6 +1,6 @@
 # Load Statistics
 
-`loadStatistics.java` loads account statistics for the last 30 days.
+`loadStatistics.java` loads account statistics for November 2026.
 
 *Required Access Level: ViewReports*
 
@@ -58,17 +58,22 @@ Create a `StatisticsApi` and set the date range. `from` is required; pass `null`
 ```java
 StatisticsApi statistics = new StatisticsApi(client);
 
-OffsetDateTime to = OffsetDateTime.now(ZoneOffset.UTC);
-OffsetDateTime from = to.minusDays(30);
+OffsetDateTime from = OffsetDateTime.of(2026, 11, 1, 0, 0, 0, 0, ZoneOffset.UTC);
+OffsetDateTime to = OffsetDateTime.of(2026, 11, 30, 0, 0, 0, 0, ZoneOffset.UTC); // optional, null counts up to now
 ```
 
-Call `statisticsGet` and print the summary:
+Call `statisticsGet` and print the totals:
 
 ```java
 try {
     LogStatusSummary summary = statistics.statisticsGet(from, to);
-    System.out.println("From " + from + " to " + to);
-    System.out.println(summary);
+    System.out.println("Statistics from 2026-11-01 to 2026-11-30");
+    System.out.println("Recipients: " + summary.getRecipients());
+    System.out.println("Delivered: " + summary.getDelivered());
+    System.out.println("Opened: " + summary.getOpened());
+    System.out.println("Clicked: " + summary.getClicked());
+    System.out.println("Bounced: " + summary.getBounced());
+    System.out.println("Unsubscribed: " + summary.getUnsubscribed());
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
     System.exit(1);
@@ -82,7 +87,7 @@ On an error, the API's status code and message are printed and the program exits
 ```java
 /*
  * Load Statistics
- * Loads account statistics for the last 30 days.
+ * Loads account statistics for November 2026.
  *
  * Required access level: ViewReports
  */
@@ -112,13 +117,18 @@ public class loadStatistics {
 
         StatisticsApi statistics = new StatisticsApi(client);
 
-        OffsetDateTime to = OffsetDateTime.now(ZoneOffset.UTC);
-        OffsetDateTime from = to.minusDays(30);
+        OffsetDateTime from = OffsetDateTime.of(2026, 11, 1, 0, 0, 0, 0, ZoneOffset.UTC);
+        OffsetDateTime to = OffsetDateTime.of(2026, 11, 30, 0, 0, 0, 0, ZoneOffset.UTC); // optional, null counts up to now
 
         try {
             LogStatusSummary summary = statistics.statisticsGet(from, to);
-            System.out.println("From " + from + " to " + to);
-            System.out.println(summary);
+            System.out.println("Statistics from 2026-11-01 to 2026-11-30");
+            System.out.println("Recipients: " + summary.getRecipients());
+            System.out.println("Delivered: " + summary.getDelivered());
+            System.out.println("Opened: " + summary.getOpened());
+            System.out.println("Clicked: " + summary.getClicked());
+            System.out.println("Bounced: " + summary.getBounced());
+            System.out.println("Unsubscribed: " + summary.getUnsubscribed());
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
             System.exit(1);

@@ -49,7 +49,7 @@ import com.elasticemail.client.JSON;
 /**
  * Summary of log status
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T08:24:55.791563472Z[Etc/UTC]", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T08:31:44.112389609Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class LogStatusSummary {
   public static final String SERIALIZED_NAME_RECIPIENTS = "Recipients";
   @SerializedName(SERIALIZED_NAME_RECIPIENTS)

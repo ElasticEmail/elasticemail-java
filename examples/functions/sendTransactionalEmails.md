@@ -84,14 +84,13 @@ String idempotencyKey = UUID.randomUUID().toString();
 
 The call passes an `Idempotency-Key`. Create one key per logical send, before the first attempt, and reuse it only to retry that same send. If a retry reaches Elastic Email after the first request went through, it returns the stored response (same `TransactionID`) and sends nothing again.
 
-Call `emailsTransactionalPost` with the message and the key, and print the `TransactionID` next to the key:
+Call `emailsTransactionalPost` with the message and the key, and print the `TransactionID` and the key:
 
 ```java
 try {
     EmailSend result = emails.emailsTransactionalPost(message, idempotencyKey);
-    System.out.println("TransactionID: " + result.getTransactionID()
-        + ", MessageID: " + result.getMessageID()
-        + ", Idempotency-Key: " + idempotencyKey);
+    System.out.println("Email sent. TransactionID: " + result.getTransactionID());
+    System.out.println("Idempotency-Key: " + idempotencyKey);
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
     System.exit(1);
@@ -160,9 +159,8 @@ public class sendTransactionalEmails {
 
         try {
             EmailSend result = emails.emailsTransactionalPost(message, idempotencyKey);
-            System.out.println("TransactionID: " + result.getTransactionID()
-                + ", MessageID: " + result.getMessageID()
-                + ", Idempotency-Key: " + idempotencyKey);
+            System.out.println("Email sent. TransactionID: " + result.getTransactionID());
+            System.out.println("Idempotency-Key: " + idempotencyKey);
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
             System.exit(1);
