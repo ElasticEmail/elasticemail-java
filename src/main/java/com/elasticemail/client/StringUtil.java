@@ -16,7 +16,7 @@ package com.elasticemail.client;
 import java.util.Collection;
 import java.util.Iterator;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T08:31:44.112389609Z[Etc/UTC]", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T09:42:22.914397086Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class StringUtil {
   /**
    * Check if the given array contains the given value (with case-insensitive comparison).

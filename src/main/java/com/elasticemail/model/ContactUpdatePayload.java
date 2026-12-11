@@ -51,7 +51,7 @@ import com.elasticemail.client.JSON;
 /**
  * ContactUpdatePayload
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T08:31:44.112389609Z[Etc/UTC]", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T09:42:22.914397086Z[Etc/UTC]", comments = "Generator version: 7.27.0")
 public class ContactUpdatePayload {
   public static final String SERIALIZED_NAME_FIRST_NAME = "FirstName";
   @SerializedName(SERIALIZED_NAME_FIRST_NAME)

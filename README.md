@@ -99,7 +99,7 @@ The SDK is published on [Maven Central](https://central.sonatype.com/artifact/co
 <dependency>
   <groupId>com.elasticemail</groupId>
   <artifactId>elasticemail</artifactId>
-  <version>4.5.1</version>
+  <version>4.5.2</version>
 </dependency>
 ```
 <!-- END GENERATED:install -->
@@ -113,7 +113,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.elasticemail:elasticemail:4.5.1'
+    implementation 'com.elasticemail:elasticemail:4.5.2'
 }
 ```
 <!-- END GENERATED:install-gradle -->
@@ -130,7 +130,7 @@ mvn clean install
 ```
 
 <!-- BEGIN GENERATED:install-source -->
-This installs `com.elasticemail:elasticemail:4.5.1` to your local Maven repository. To get a single JAR, run `mvn clean package` and use `target/elasticemail-4.5.1.jar` together with the JARs in `target/lib/`.
+This installs `com.elasticemail:elasticemail:4.5.2` to your local Maven repository. To get a single JAR, run `mvn clean package` and use `target/elasticemail-4.5.2.jar` together with the JARs in `target/lib/`.
 <!-- END GENERATED:install-source -->
 
 </details>
@@ -607,7 +607,7 @@ The SDK follows the Elastic Email API v4. Versions and release notes are listed 
 <summary>Build details</summary>
 
 - API version: 4.0.0
-- SDK version: 4.5.1
+- SDK version: 4.5.2
 - Generator version: 7.27.0
 - Build package: `org.openapitools.codegen.languages.JavaClientCodegen`
 
