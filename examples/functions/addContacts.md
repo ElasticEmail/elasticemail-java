@@ -28,12 +28,10 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.Contact;
-import com.elasticemail.model.ContactPayload;
+import com.elasticemail.model.ContactAdditionsApi5Envelope;
 import com.elasticemail.model.ContactStatus;
-
-import java.util.Arrays;
-import java.util.List;
+import com.elasticemail.model.ContactToAdd;
+import com.elasticemail.model.ContactsToAdd;
 ```
 
 Inside `main`, read the API key from the environment and stop with a clear message if it's missing:
@@ -50,31 +48,33 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
 
-Create a `ContactsApi` and build the contacts to add, up to 1000 per call. Pass the names of the lists to add them to, or `null` to add them to your contacts without a list:
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
+
+Create a `ContactsApi` and build the contacts to add, up to 1000 per call. Add the names of the lists to add them to, or leave `listNames` out to add them to your contacts without a list:
 
 ```java
 ContactsApi contacts = new ContactsApi(client);
 
-List<ContactPayload> newContacts = Arrays.asList(
-    new ContactPayload()
+ContactsToAdd newContacts = new ContactsToAdd()
+    .addContactsItem(new ContactToAdd()
         .email("johnsmith@domain.com")
         .status(ContactStatus.ACTIVE)
         .firstName("John")
-        .lastName("Smith"));
-List<String> listNames = Arrays.asList("New list");
+        .lastName("Smith"))
+    .addListNamesItem("New list");
 ```
 
-Call `contactsPost` and print the contacts that were added:
+Call `contactsPost` and print the result for each contact in `data`:
 
 ```java
 try {
-    List<Contact> added = contacts.contactsPost(newContacts, listNames);
-    System.out.println(added);
+    ContactAdditionsApi5Envelope added = contacts.contactsPost(newContacts, null);
+    System.out.println(added.getData());
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
     System.exit(1);
@@ -98,12 +98,10 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.Contact;
-import com.elasticemail.model.ContactPayload;
+import com.elasticemail.model.ContactAdditionsApi5Envelope;
 import com.elasticemail.model.ContactStatus;
-
-import java.util.Arrays;
-import java.util.List;
+import com.elasticemail.model.ContactToAdd;
+import com.elasticemail.model.ContactsToAdd;
 
 public class addContacts {
     public static void main(String[] args) {
@@ -114,23 +112,23 @@ public class addContacts {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
         ContactsApi contacts = new ContactsApi(client);
 
-        List<ContactPayload> newContacts = Arrays.asList(
-            new ContactPayload()
+        ContactsToAdd newContacts = new ContactsToAdd()
+            .addContactsItem(new ContactToAdd()
                 .email("johnsmith@domain.com")
                 .status(ContactStatus.ACTIVE)
                 .firstName("John")
-                .lastName("Smith"));
-        List<String> listNames = Arrays.asList("New list");
+                .lastName("Smith"))
+            .addListNamesItem("New list");
 
         try {
-            List<Contact> added = contacts.contactsPost(newContacts, listNames);
-            System.out.println(added);
+            ContactAdditionsApi5Envelope added = contacts.contactsPost(newContacts, null);
+            System.out.println(added.getData());
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
             System.exit(1);

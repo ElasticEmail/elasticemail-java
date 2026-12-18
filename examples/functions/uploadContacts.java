@@ -24,7 +24,7 @@ public class uploadContacts {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -34,7 +34,7 @@ public class uploadContacts {
         String listName = "example list";
 
         try {
-            contacts.contactsImportPost(listName, "utf-8", null, csv);
+            contacts.contactsImportPost(csv, "attachment; filename=contacts.csv", listName, "utf-8", null);
             System.out.println("Contacts uploaded.");
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());

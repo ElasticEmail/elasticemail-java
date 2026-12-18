@@ -44,10 +44,12 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
+
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
 
 Create a `ContactsApi` and set the email address of the contact to delete. To delete many contacts in one call, see [deleteContacts](deleteContacts.md):
 
@@ -57,11 +59,11 @@ ContactsApi contacts = new ContactsApi(client);
 String email = "johnsmith@domain.com";
 ```
 
-Call `contactsByEmailDelete`. It returns nothing when the contact is deleted:
+Call `contactsByEmailDelete`. It returns without an error when the contact is deleted:
 
 ```java
 try {
-    contacts.contactsByEmailDelete(email);
+    contacts.contactsByEmailDelete(email, null);
     System.out.println("Contact deleted.");
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
@@ -96,7 +98,7 @@ public class deleteContact {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -105,7 +107,7 @@ public class deleteContact {
         String email = "johnsmith@domain.com";
 
         try {
-            contacts.contactsByEmailDelete(email);
+            contacts.contactsByEmailDelete(email, null);
             System.out.println("Contact deleted.");
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());

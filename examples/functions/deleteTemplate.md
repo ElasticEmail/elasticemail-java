@@ -44,10 +44,12 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
+
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
 
 Create a `TemplatesApi` and set the name of the template to delete:
 
@@ -57,11 +59,11 @@ TemplatesApi templates = new TemplatesApi(client);
 String name = "My new template";
 ```
 
-Call `templatesByNameDelete`. It returns nothing when the template is deleted:
+Call `templatesByTemplatenameDelete`. It returns without an error when the template is deleted:
 
 ```java
 try {
-    templates.templatesByNameDelete(name);
+    templates.templatesByTemplatenameDelete(name, null);
     System.out.println("Template deleted.");
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
@@ -96,7 +98,7 @@ public class deleteTemplate {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -105,7 +107,7 @@ public class deleteTemplate {
         String name = "My new template";
 
         try {
-            templates.templatesByNameDelete(name);
+            templates.templatesByTemplatenameDelete(name, null);
             System.out.println("Template deleted.");
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());

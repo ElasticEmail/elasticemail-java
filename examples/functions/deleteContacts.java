@@ -10,7 +10,7 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.EmailsPayload;
+import com.elasticemail.model.ContactSelectionByEmails;
 
 public class deleteContacts {
     public static void main(String[] args) {
@@ -21,18 +21,18 @@ public class deleteContacts {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
         ContactsApi contacts = new ContactsApi(client);
 
-        EmailsPayload toDelete = new EmailsPayload()
+        ContactSelectionByEmails toDelete = new ContactSelectionByEmails()
             .addEmailsItem("johnsmith@domain.com")
             .addEmailsItem("janesmith@domain.com");
 
         try {
-            contacts.contactsDeletePost(toDelete);
+            contacts.contactsDeletePost(toDelete, null);
             System.out.println("Contacts deleted.");
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());

@@ -28,7 +28,7 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.EmailsPayload;
+import com.elasticemail.model.ContactSelectionByEmails;
 ```
 
 Inside `main`, read the API key from the environment and stop with a clear message if it's missing:
@@ -45,26 +45,28 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
 
-Create a `ContactsApi` and list the email addresses to delete. `EmailsPayload` takes either a list of emails or a `rule` (a query that selects contacts), not both:
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
+
+Create a `ContactsApi` and list the email addresses to delete, up to 1000 per call. To delete the contacts a `rule` (a query that selects contacts) matches instead, call `contactsDeleteByRulePost`:
 
 ```java
 ContactsApi contacts = new ContactsApi(client);
 
-EmailsPayload toDelete = new EmailsPayload()
+ContactSelectionByEmails toDelete = new ContactSelectionByEmails()
     .addEmailsItem("johnsmith@domain.com")
     .addEmailsItem("janesmith@domain.com");
 ```
 
-Call `contactsDeletePost`. It returns nothing when the contacts are deleted:
+Call `contactsDeletePost`. It returns without an error when the contacts are deleted:
 
 ```java
 try {
-    contacts.contactsDeletePost(toDelete);
+    contacts.contactsDeletePost(toDelete, null);
     System.out.println("Contacts deleted.");
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
@@ -89,7 +91,7 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.EmailsPayload;
+import com.elasticemail.model.ContactSelectionByEmails;
 
 public class deleteContacts {
     public static void main(String[] args) {
@@ -100,18 +102,18 @@ public class deleteContacts {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
         ContactsApi contacts = new ContactsApi(client);
 
-        EmailsPayload toDelete = new EmailsPayload()
+        ContactSelectionByEmails toDelete = new ContactSelectionByEmails()
             .addEmailsItem("johnsmith@domain.com")
             .addEmailsItem("janesmith@domain.com");
 
         try {
-            contacts.contactsDeletePost(toDelete);
+            contacts.contactsDeletePost(toDelete, null);
             System.out.println("Contacts deleted.");
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());

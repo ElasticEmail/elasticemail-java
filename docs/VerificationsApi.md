@@ -1,28 +1,29 @@
 # VerificationsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**verificationsByEmailDelete**](VerificationsApi.md#verificationsByEmailDelete) | **DELETE** /verifications/{email} | Delete Email Verification Result |
-| [**verificationsByEmailGet**](VerificationsApi.md#verificationsByEmailGet) | **GET** /verifications/{email} | Get Email Verification Result |
+| [**verificationsByEmailDelete**](VerificationsApi.md#verificationsByEmailDelete) | **DELETE** /verifications/{email} | Delete Email Verification |
+| [**verificationsByEmailGet**](VerificationsApi.md#verificationsByEmailGet) | **GET** /verifications/{email} | Get Email Verification |
 | [**verificationsByEmailPost**](VerificationsApi.md#verificationsByEmailPost) | **POST** /verifications/{email} | Verify Email |
-| [**verificationsFilesByIdDelete**](VerificationsApi.md#verificationsFilesByIdDelete) | **DELETE** /verifications/files/{id} | Delete File Verification Result |
-| [**verificationsFilesByIdResultDownloadGet**](VerificationsApi.md#verificationsFilesByIdResultDownloadGet) | **GET** /verifications/files/{id}/result/download | Download File Verification Result |
-| [**verificationsFilesByIdResultGet**](VerificationsApi.md#verificationsFilesByIdResultGet) | **GET** /verifications/files/{id}/result | Get Detailed File Verification Result |
-| [**verificationsFilesByIdVerificationPost**](VerificationsApi.md#verificationsFilesByIdVerificationPost) | **POST** /verifications/files/{id}/verification | Start verification |
-| [**verificationsFilesPost**](VerificationsApi.md#verificationsFilesPost) | **POST** /verifications/files | Upload File with Emails |
-| [**verificationsFilesResultGet**](VerificationsApi.md#verificationsFilesResultGet) | **GET** /verifications/files/result | Get Files Verification Results |
-| [**verificationsGet**](VerificationsApi.md#verificationsGet) | **GET** /verifications | Get Emails Verification Results |
+| [**verificationsFilesByIdDelete**](VerificationsApi.md#verificationsFilesByIdDelete) | **DELETE** /verifications/files/{id} | Delete Verification File |
+| [**verificationsFilesByIdDownloadGet**](VerificationsApi.md#verificationsFilesByIdDownloadGet) | **GET** /verifications/files/{id}/download | Get Verification File Download |
+| [**verificationsFilesByIdGet**](VerificationsApi.md#verificationsFilesByIdGet) | **GET** /verifications/files/{id} | Get Verification File |
+| [**verificationsFilesByIdResultsGet**](VerificationsApi.md#verificationsFilesByIdResultsGet) | **GET** /verifications/files/{id}/results | List Verification File Results |
+| [**verificationsFilesByIdStartPost**](VerificationsApi.md#verificationsFilesByIdStartPost) | **POST** /verifications/files/{id}/start | Start Verification File |
+| [**verificationsFilesGet**](VerificationsApi.md#verificationsFilesGet) | **GET** /verifications/files | List Verification Files |
+| [**verificationsFilesPost**](VerificationsApi.md#verificationsFilesPost) | **POST** /verifications/files | Upload Verification File |
+| [**verificationsGet**](VerificationsApi.md#verificationsGet) | **GET** /verifications | List Email Verifications |
 
 
 <a id="verificationsByEmailDelete"></a>
 # **verificationsByEmailDelete**
-> verificationsByEmailDelete(email)
+> EmailVerificationApi5Envelope verificationsByEmailDelete(email, xElasticEmailImpersonateAs)
 
-Delete Email Verification Result
+Delete Email Verification
 
-Delete a result with given email if exists. Required Access Level: VerifyEmails
+Permanently deletes the recorded result for one email address. Required Access Level: VerifyEmails
 
 ### Example
 ```java
@@ -37,7 +38,7 @@ import com.elasticemail.api.VerificationsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -46,9 +47,11 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     VerificationsApi apiInstance = new VerificationsApi(defaultClient);
-    String email = "email_example"; // String | Email address to verification
+    String email = "email_example"; // String | Email address whose result to delete.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      apiInstance.verificationsByEmailDelete(email);
+      EmailVerificationApi5Envelope result = apiInstance.verificationsByEmailDelete(email, xElasticEmailImpersonateAs);
+      System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VerificationsApi#verificationsByEmailDelete");
       System.err.println("Status code: " + e.getCode());
@@ -64,11 +67,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **email** | **String**| Email address to verification | |
+| **email** | **String**| Email address whose result to delete. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-null (empty response body)
+[**EmailVerificationApi5Envelope**](EmailVerificationApi5Envelope.md)
 
 ### Authorization
 
@@ -77,20 +81,21 @@ null (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="verificationsByEmailGet"></a>
 # **verificationsByEmailGet**
-> EmailValidationResult verificationsByEmailGet(email)
+> EmailVerificationApi5Envelope verificationsByEmailGet(email, xElasticEmailImpersonateAs)
 
-Get Email Verification Result
+Get Email Verification
 
-Returns a result of verified email. Required Access Level: ViewVerifyEmails
+Returns the recorded result for one email address. Required Access Level: ViewVerifyEmails
 
 ### Example
 ```java
@@ -105,7 +110,7 @@ import com.elasticemail.api.VerificationsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -114,9 +119,10 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     VerificationsApi apiInstance = new VerificationsApi(defaultClient);
-    String email = "email_example"; // String | Email address to view verification result of
+    String email = "email_example"; // String | Email address whose result to return.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      EmailValidationResult result = apiInstance.verificationsByEmailGet(email);
+      EmailVerificationApi5Envelope result = apiInstance.verificationsByEmailGet(email, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VerificationsApi#verificationsByEmailGet");
@@ -133,11 +139,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **email** | **String**| Email address to view verification result of | |
+| **email** | **String**| Email address whose result to return. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**EmailValidationResult**](EmailValidationResult.md)
+[**EmailVerificationApi5Envelope**](EmailVerificationApi5Envelope.md)
 
 ### Authorization
 
@@ -146,20 +153,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="verificationsByEmailPost"></a>
 # **verificationsByEmailPost**
-> EmailValidationResult verificationsByEmailPost(email)
+> EmailVerificationApi5Envelope verificationsByEmailPost(email, xElasticEmailImpersonateAs)
 
 Verify Email
 
-Verify single email address and returns result of verification. Required Access Level: VerifyEmails
+Verifies one email address immediately and records its result for later retrieval. Required Access Level: VerifyEmails
 
 ### Example
 ```java
@@ -174,7 +182,7 @@ import com.elasticemail.api.VerificationsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -183,9 +191,10 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     VerificationsApi apiInstance = new VerificationsApi(defaultClient);
-    String email = "email_example"; // String | Email address to verify
+    String email = "email_example"; // String | Email address to verify.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      EmailValidationResult result = apiInstance.verificationsByEmailPost(email);
+      EmailVerificationApi5Envelope result = apiInstance.verificationsByEmailPost(email, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VerificationsApi#verificationsByEmailPost");
@@ -202,11 +211,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **email** | **String**| Email address to verify | |
+| **email** | **String**| Email address to verify. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**EmailValidationResult**](EmailValidationResult.md)
+[**EmailVerificationApi5Envelope**](EmailVerificationApi5Envelope.md)
 
 ### Authorization
 
@@ -215,20 +225,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="verificationsFilesByIdDelete"></a>
 # **verificationsFilesByIdDelete**
-> verificationsFilesByIdDelete(id)
+> VerificationFileApi5Envelope verificationsFilesByIdDelete(id, xElasticEmailImpersonateAs)
 
-Delete File Verification Result
+Delete Verification File
 
-Delete Verification Results if they exist. Required Access Level: VerifyEmails
+Permanently deletes an uploaded verification file and its results. Required Access Level: VerifyEmails
 
 ### Example
 ```java
@@ -243,7 +254,7 @@ import com.elasticemail.api.VerificationsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -252,9 +263,11 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     VerificationsApi apiInstance = new VerificationsApi(defaultClient);
-    String id = "E33EBA7A-C20D-4D3D-8F2F-5EEF42F58E6F"; // String | ID of the exported file
+    String id = "id_example"; // String | Verification file identifier.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      apiInstance.verificationsFilesByIdDelete(id);
+      VerificationFileApi5Envelope result = apiInstance.verificationsFilesByIdDelete(id, xElasticEmailImpersonateAs);
+      System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VerificationsApi#verificationsFilesByIdDelete");
       System.err.println("Status code: " + e.getCode());
@@ -270,11 +283,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **id** | **String**| ID of the exported file | |
+| **id** | **String**| Verification file identifier. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-null (empty response body)
+[**VerificationFileApi5Envelope**](VerificationFileApi5Envelope.md)
 
 ### Authorization
 
@@ -283,20 +297,21 @@ null (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
-<a id="verificationsFilesByIdResultDownloadGet"></a>
-# **verificationsFilesByIdResultDownloadGet**
-> File verificationsFilesByIdResultDownloadGet(id)
+<a id="verificationsFilesByIdDownloadGet"></a>
+# **verificationsFilesByIdDownloadGet**
+> VerificationFileDownloadApi5Envelope verificationsFilesByIdDownloadGet(id, xElasticEmailImpersonateAs)
 
-Download File Verification Result
+Get Verification File Download
 
-Download verification results as a ZIP file. Required Access Level: ViewVerifyEmails
+Returns the direct ZIP download URL for a completed verification file. This preserves the v5 JSON envelope while the result itself stays binary. Required Access Level: ViewVerifyEmails
 
 ### Example
 ```java
@@ -311,7 +326,7 @@ import com.elasticemail.api.VerificationsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -320,12 +335,13 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     VerificationsApi apiInstance = new VerificationsApi(defaultClient);
-    String id = "id_example"; // String | Verification ID to download
+    String id = "id_example"; // String | Completed verification file identifier.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      File result = apiInstance.verificationsFilesByIdResultDownloadGet(id);
+      VerificationFileDownloadApi5Envelope result = apiInstance.verificationsFilesByIdDownloadGet(id, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
-      System.err.println("Exception when calling VerificationsApi#verificationsFilesByIdResultDownloadGet");
+      System.err.println("Exception when calling VerificationsApi#verificationsFilesByIdDownloadGet");
       System.err.println("Status code: " + e.getCode());
       System.err.println("Reason: " + e.getResponseBody());
       System.err.println("Response headers: " + e.getResponseHeaders());
@@ -339,11 +355,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **id** | **String**| Verification ID to download | |
+| **id** | **String**| Completed verification file identifier. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**File**](File.md)
+[**VerificationFileDownloadApi5Envelope**](VerificationFileDownloadApi5Envelope.md)
 
 ### Authorization
 
@@ -352,20 +369,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/*
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | A ZIP file with verification details |  -  |
+| **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
-<a id="verificationsFilesByIdResultGet"></a>
-# **verificationsFilesByIdResultGet**
-> VerificationFileResultDetails verificationsFilesByIdResultGet(id, limit, offset)
+<a id="verificationsFilesByIdGet"></a>
+# **verificationsFilesByIdGet**
+> VerificationFileApi5Envelope verificationsFilesByIdGet(id, xElasticEmailImpersonateAs)
 
-Get Detailed File Verification Result
+Get Verification File
 
-Returns status and results (if verified) of file with given ID. Required Access Level: ViewVerifyEmails
+Returns a verification file&#39;s state. While it is processing, follow poll; when complete, follow the results or download step. Required Access Level: ViewVerifyEmails
 
 ### Example
 ```java
@@ -380,7 +398,7 @@ import com.elasticemail.api.VerificationsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -389,14 +407,13 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     VerificationsApi apiInstance = new VerificationsApi(defaultClient);
-    String id = "id_example"; // String | ID of the Verification to display status of
-    Integer limit = 56; // Integer | Maximum number of returned email verification results
-    Integer offset = 56; // Integer | How many result items should be returned ahead
+    String id = "id_example"; // String | Verification file identifier.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      VerificationFileResultDetails result = apiInstance.verificationsFilesByIdResultGet(id, limit, offset);
+      VerificationFileApi5Envelope result = apiInstance.verificationsFilesByIdGet(id, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
-      System.err.println("Exception when calling VerificationsApi#verificationsFilesByIdResultGet");
+      System.err.println("Exception when calling VerificationsApi#verificationsFilesByIdGet");
       System.err.println("Status code: " + e.getCode());
       System.err.println("Reason: " + e.getResponseBody());
       System.err.println("Response headers: " + e.getResponseHeaders());
@@ -410,13 +427,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **id** | **String**| ID of the Verification to display status of | |
-| **limit** | **Integer**| Maximum number of returned email verification results | [optional] |
-| **offset** | **Integer**| How many result items should be returned ahead | [optional] |
+| **id** | **String**| Verification file identifier. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**VerificationFileResultDetails**](VerificationFileResultDetails.md)
+[**VerificationFileApi5Envelope**](VerificationFileApi5Envelope.md)
 
 ### Authorization
 
@@ -425,20 +441,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
-<a id="verificationsFilesByIdVerificationPost"></a>
-# **verificationsFilesByIdVerificationPost**
-> verificationsFilesByIdVerificationPost(id)
+<a id="verificationsFilesByIdResultsGet"></a>
+# **verificationsFilesByIdResultsGet**
+> EmailVerificationListApi5Envelope verificationsFilesByIdResultsGet(id, limit, offset, xElasticEmailImpersonateAs)
 
-Start verification
+List Verification File Results
 
-Start a verification of the previously uploaded file with emails. Required Access Level: VerifyEmails
+Returns a page of verified addresses from a completed verification file. When the file is still processing, follow poll on the empty page. Required Access Level: ViewVerifyEmails
 
 ### Example
 ```java
@@ -453,7 +470,7 @@ import com.elasticemail.api.VerificationsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -462,11 +479,15 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     VerificationsApi apiInstance = new VerificationsApi(defaultClient);
-    String id = "id_example"; // String | File ID to start verification
+    String id = "id_example"; // String | Verification file identifier.
+    Integer limit = 50; // Integer | Maximum number of result rows to return.
+    Integer offset = 0; // Integer | Number of result rows to skip.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      apiInstance.verificationsFilesByIdVerificationPost(id);
+      EmailVerificationListApi5Envelope result = apiInstance.verificationsFilesByIdResultsGet(id, limit, offset, xElasticEmailImpersonateAs);
+      System.out.println(result);
     } catch (ApiException e) {
-      System.err.println("Exception when calling VerificationsApi#verificationsFilesByIdVerificationPost");
+      System.err.println("Exception when calling VerificationsApi#verificationsFilesByIdResultsGet");
       System.err.println("Status code: " + e.getCode());
       System.err.println("Reason: " + e.getResponseBody());
       System.err.println("Response headers: " + e.getResponseHeaders());
@@ -480,11 +501,14 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **id** | **String**| File ID to start verification | |
+| **id** | **String**| Verification file identifier. | |
+| **limit** | **Integer**| Maximum number of result rows to return. | [optional] [default to 50] |
+| **offset** | **Integer**| Number of result rows to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-null (empty response body)
+[**EmailVerificationListApi5Envelope**](EmailVerificationListApi5Envelope.md)
 
 ### Authorization
 
@@ -493,20 +517,167 @@ null (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
+
+<a id="verificationsFilesByIdStartPost"></a>
+# **verificationsFilesByIdStartPost**
+> VerificationFileStartApi5Envelope verificationsFilesByIdStartPost(id, xElasticEmailImpersonateAs)
+
+Start Verification File
+
+Starts asynchronous verification of an uploaded file. This consumes verification credits; follow poll until the file completes. Required Access Level: VerifyEmails
+
+### Example
+```java
+// Import classes:
+import com.elasticemail.client.ApiClient;
+import com.elasticemail.client.ApiException;
+import com.elasticemail.client.Configuration;
+import com.elasticemail.client.auth.*;
+import com.elasticemail.client.models.*;
+import com.elasticemail.api.VerificationsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
+    
+    // Configure API key authorization: apikey
+    ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
+    apikey.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //apikey.setApiKeyPrefix("Token");
+
+    VerificationsApi apiInstance = new VerificationsApi(defaultClient);
+    String id = "id_example"; // String | Verification file identifier.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+    try {
+      VerificationFileStartApi5Envelope result = apiInstance.verificationsFilesByIdStartPost(id, xElasticEmailImpersonateAs);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling VerificationsApi#verificationsFilesByIdStartPost");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| Verification file identifier. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
+
+### Return type
+
+[**VerificationFileStartApi5Envelope**](VerificationFileStartApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Accepted |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
+
+<a id="verificationsFilesGet"></a>
+# **verificationsFilesGet**
+> VerificationFileListApi5Envelope verificationsFilesGet(limit, offset, xElasticEmailImpersonateAs)
+
+List Verification Files
+
+Returns a page of uploaded verification files. Follow the page.next operation when page.has_more is true. Required Access Level: ViewVerifyEmails
+
+### Example
+```java
+// Import classes:
+import com.elasticemail.client.ApiClient;
+import com.elasticemail.client.ApiException;
+import com.elasticemail.client.Configuration;
+import com.elasticemail.client.auth.*;
+import com.elasticemail.client.models.*;
+import com.elasticemail.api.VerificationsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
+    
+    // Configure API key authorization: apikey
+    ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
+    apikey.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //apikey.setApiKeyPrefix("Token");
+
+    VerificationsApi apiInstance = new VerificationsApi(defaultClient);
+    Integer limit = 50; // Integer | Maximum number of files to return.
+    Integer offset = 0; // Integer | Number of files to skip.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+    try {
+      VerificationFileListApi5Envelope result = apiInstance.verificationsFilesGet(limit, offset, xElasticEmailImpersonateAs);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling VerificationsApi#verificationsFilesGet");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **limit** | **Integer**| Maximum number of files to return. | [optional] [default to 50] |
+| **offset** | **Integer**| Number of files to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
+
+### Return type
+
+[**VerificationFileListApi5Envelope**](VerificationFileListApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="verificationsFilesPost"></a>
 # **verificationsFilesPost**
-> VerificationFileResult verificationsFilesPost(_file)
+> VerificationFileApi5Envelope verificationsFilesPost(body, contentDisposition, xElasticEmailImpersonateAs)
 
-Upload File with Emails
+Upload Verification File
 
-Uploads a CSV file with list of emails that can then be triggered for verification. An &#39;email&#39; column is required. Required Access Level: VerifyEmails
+Uploads a CSV file with an email or e-mail column. Send the file&#39;s raw bytes as the whole request body, then follow the start step. Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. Required Access Level: VerifyEmails
 
 ### Example
 ```java
@@ -521,7 +692,7 @@ import com.elasticemail.api.VerificationsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -530,9 +701,11 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     VerificationsApi apiInstance = new VerificationsApi(defaultClient);
-    File _file = new File("/path/to/file"); // File | 
+    File body = new File("/path/to/file"); // File | Send the file's raw bytes as the whole body, not JSON or multipart, with the file's own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation's other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. CSV file sent as the raw request body.
+    String contentDisposition = "contentDisposition_example"; // String | The file's name, as attachment; filename=\"name.ext\" (or filename*= for a non-ASCII name).
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      VerificationFileResult result = apiInstance.verificationsFilesPost(_file);
+      VerificationFileApi5Envelope result = apiInstance.verificationsFilesPost(body, contentDisposition, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VerificationsApi#verificationsFilesPost");
@@ -549,11 +722,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **_file** | **File**|  | [optional] |
+| **body** | **File**| Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. CSV file sent as the raw request body. | |
+| **contentDisposition** | **String**| The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name). | [optional] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**VerificationFileResult**](VerificationFileResult.md)
+[**VerificationFileApi5Envelope**](VerificationFileApi5Envelope.md)
 
 ### Authorization
 
@@ -561,86 +736,22 @@ public class Example {
 
 ### HTTP request headers
 
- - **Content-Type**: multipart/form-data
- - **Accept**: application/json
+ - **Content-Type**: application/octet-stream
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | OK |  -  |
-
-<a id="verificationsFilesResultGet"></a>
-# **verificationsFilesResultGet**
-> List&lt;VerificationFileResult&gt; verificationsFilesResultGet()
-
-Get Files Verification Results
-
-Returns a list of uploaded files, their statuses and results. Required Access Level: ViewVerifyEmails
-
-### Example
-```java
-// Import classes:
-import com.elasticemail.client.ApiClient;
-import com.elasticemail.client.ApiException;
-import com.elasticemail.client.Configuration;
-import com.elasticemail.client.auth.*;
-import com.elasticemail.client.models.*;
-import com.elasticemail.api.VerificationsApi;
-
-public class Example {
-  public static void main(String[] args) {
-    ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
-    
-    // Configure API key authorization: apikey
-    ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
-    apikey.setApiKey("YOUR API KEY");
-    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-    //apikey.setApiKeyPrefix("Token");
-
-    VerificationsApi apiInstance = new VerificationsApi(defaultClient);
-    try {
-      List<VerificationFileResult> result = apiInstance.verificationsFilesResultGet();
-      System.out.println(result);
-    } catch (ApiException e) {
-      System.err.println("Exception when calling VerificationsApi#verificationsFilesResultGet");
-      System.err.println("Status code: " + e.getCode());
-      System.err.println("Reason: " + e.getResponseBody());
-      System.err.println("Response headers: " + e.getResponseHeaders());
-      e.printStackTrace();
-    }
-  }
-}
-```
-
-### Parameters
-This endpoint does not need any parameter.
-
-### Return type
-
-[**List&lt;VerificationFileResult&gt;**](VerificationFileResult.md)
-
-### Authorization
-
-[apikey](../README.md#apikey)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | OK |  -  |
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="verificationsGet"></a>
 # **verificationsGet**
-> List&lt;EmailValidationResult&gt; verificationsGet(limit, offset)
+> EmailVerificationListApi5Envelope verificationsGet(limit, offset, xElasticEmailImpersonateAs)
 
-Get Emails Verification Results
+List Email Verifications
 
-Returns a results of all verified single emails. Required Access Level: ViewVerifyEmails
+Returns a page of the account&#39;s recorded single-email verification results. Required Access Level: ViewVerifyEmails
 
 ### Example
 ```java
@@ -655,7 +766,7 @@ import com.elasticemail.api.VerificationsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -664,10 +775,11 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     VerificationsApi apiInstance = new VerificationsApi(defaultClient);
-    Integer limit = 100; // Integer | Maximum number of returned items.
-    Integer offset = 20; // Integer | How many items should be returned ahead.
+    Integer limit = 50; // Integer | Maximum number of results to return.
+    Integer offset = 0; // Integer | Number of results to skip.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      List<EmailValidationResult> result = apiInstance.verificationsGet(limit, offset);
+      EmailVerificationListApi5Envelope result = apiInstance.verificationsGet(limit, offset, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling VerificationsApi#verificationsGet");
@@ -684,12 +796,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **limit** | **Integer**| Maximum number of returned items. | [optional] |
-| **offset** | **Integer**| How many items should be returned ahead. | [optional] |
+| **limit** | **Integer**| Maximum number of results to return. | [optional] [default to 50] |
+| **offset** | **Integer**| Number of results to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**List&lt;EmailValidationResult&gt;**](EmailValidationResult.md)
+[**EmailVerificationListApi5Envelope**](EmailVerificationListApi5Envelope.md)
 
 ### Authorization
 
@@ -698,10 +811,11 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 

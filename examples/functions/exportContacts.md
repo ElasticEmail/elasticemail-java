@@ -28,9 +28,9 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.CompressionFormat;
-import com.elasticemail.model.ExportFileFormats;
-import com.elasticemail.model.ExportLink;
+import com.elasticemail.model.ContactExportApi5Envelope;
+import com.elasticemail.model.ContactExportCompressionFormat;
+import com.elasticemail.model.ContactExportFileFormat;
 ```
 
 Inside `main`, read the API key from the environment and stop with a clear message if it's missing:
@@ -47,27 +47,30 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
 
-Create a `ContactsApi` and choose the export options: the file format (`CSV`, `XML` or `JSON`), the compression (`NONE` or `ZIP`) and the file name. To export only some contacts, pass a `rule` (for example `"Status = Engaged"`) or a list of emails instead of `null`:
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
+
+Create a `ContactsApi` and choose the export options: the file format (`CSV`, `XML` or `JSON`), the compression (`NONE` or `ZIP`) and the file name. This exports every contact; to export only some, call `contactsExportByRulePost` with a `rule` (for example `"Status = Engaged"`) or `contactsExportPost` with a list of emails:
 
 ```java
 ContactsApi contacts = new ContactsApi(client);
 
-ExportFileFormats fileFormat = ExportFileFormats.CSV;
-CompressionFormat compression = CompressionFormat.NONE;
+ContactExportFileFormat fileFormat = ContactExportFileFormat.CSV;
+ContactExportCompressionFormat compression = ContactExportCompressionFormat.NONE;
 String fileName = "exported.csv";
 ```
 
-Call `contactsExportPost`. It returns an `ExportLink` with the URL to download the file from:
+Call `contactsExportAllPost`. Its `data` holds the export's ID and the URL to download the file from once the export is ready; `contactsExportByIdStatusGet` reports its status:
 
 ```java
 try {
-    ExportLink export = contacts.contactsExportPost(fileFormat, null, null, compression, fileName);
-    System.out.println("Download link: " + export.getLink());
+    ContactExportApi5Envelope export = contacts.contactsExportAllPost(fileFormat, compression, fileName, null);
+    System.out.println("Export ID: " + export.getData().getId());
+    System.out.println("Download link: " + export.getData().getDownloadUrl());
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
     System.exit(1);
@@ -91,9 +94,9 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.CompressionFormat;
-import com.elasticemail.model.ExportFileFormats;
-import com.elasticemail.model.ExportLink;
+import com.elasticemail.model.ContactExportApi5Envelope;
+import com.elasticemail.model.ContactExportCompressionFormat;
+import com.elasticemail.model.ContactExportFileFormat;
 
 public class exportContacts {
     public static void main(String[] args) {
@@ -104,19 +107,20 @@ public class exportContacts {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
         ContactsApi contacts = new ContactsApi(client);
 
-        ExportFileFormats fileFormat = ExportFileFormats.CSV;
-        CompressionFormat compression = CompressionFormat.NONE;
+        ContactExportFileFormat fileFormat = ContactExportFileFormat.CSV;
+        ContactExportCompressionFormat compression = ContactExportCompressionFormat.NONE;
         String fileName = "exported.csv";
 
         try {
-            ExportLink export = contacts.contactsExportPost(fileFormat, null, null, compression, fileName);
-            System.out.println("Download link: " + export.getLink());
+            ContactExportApi5Envelope export = contacts.contactsExportAllPost(fileFormat, compression, fileName, null);
+            System.out.println("Export ID: " + export.getData().getId());
+            System.out.println("Download link: " + export.getData().getDownloadUrl());
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
             System.exit(1);

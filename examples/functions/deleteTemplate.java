@@ -20,7 +20,7 @@ public class deleteTemplate {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -29,7 +29,7 @@ public class deleteTemplate {
         String name = "My new template";
 
         try {
-            templates.templatesByNameDelete(name);
+            templates.templatesByTemplatenameDelete(name, null);
             System.out.println("Template deleted.");
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());

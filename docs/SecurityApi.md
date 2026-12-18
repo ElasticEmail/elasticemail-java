@@ -1,28 +1,28 @@
 # SecurityApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**securityApikeysByNameDelete**](SecurityApi.md#securityApikeysByNameDelete) | **DELETE** /security/apikeys/{name} | Delete ApiKey |
-| [**securityApikeysByNameGet**](SecurityApi.md#securityApikeysByNameGet) | **GET** /security/apikeys/{name} | Load ApiKey |
-| [**securityApikeysByNamePut**](SecurityApi.md#securityApikeysByNamePut) | **PUT** /security/apikeys/{name} | Update ApiKey |
-| [**securityApikeysGet**](SecurityApi.md#securityApikeysGet) | **GET** /security/apikeys | List ApiKeys |
-| [**securityApikeysPost**](SecurityApi.md#securityApikeysPost) | **POST** /security/apikeys | Add ApiKey |
+| [**securityApikeysByNameDelete**](SecurityApi.md#securityApikeysByNameDelete) | **DELETE** /security/apikeys/{name} | Delete API Key |
+| [**securityApikeysByNameGet**](SecurityApi.md#securityApikeysByNameGet) | **GET** /security/apikeys/{name} | Load API Key |
+| [**securityApikeysByNamePatch**](SecurityApi.md#securityApikeysByNamePatch) | **PATCH** /security/apikeys/{name} | Update API Key |
+| [**securityApikeysGet**](SecurityApi.md#securityApikeysGet) | **GET** /security/apikeys | List API Keys |
+| [**securityApikeysPost**](SecurityApi.md#securityApikeysPost) | **POST** /security/apikeys | Add API Key |
 | [**securitySmtpByNameDelete**](SecurityApi.md#securitySmtpByNameDelete) | **DELETE** /security/smtp/{name} | Delete SMTP Credential |
 | [**securitySmtpByNameGet**](SecurityApi.md#securitySmtpByNameGet) | **GET** /security/smtp/{name} | Load SMTP Credential |
-| [**securitySmtpByNamePut**](SecurityApi.md#securitySmtpByNamePut) | **PUT** /security/smtp/{name} | Update SMTP Credential |
+| [**securitySmtpByNamePatch**](SecurityApi.md#securitySmtpByNamePatch) | **PATCH** /security/smtp/{name} | Update SMTP Credential |
 | [**securitySmtpGet**](SecurityApi.md#securitySmtpGet) | **GET** /security/smtp | List SMTP Credentials |
 | [**securitySmtpPost**](SecurityApi.md#securitySmtpPost) | **POST** /security/smtp | Add SMTP Credential |
 
 
 <a id="securityApikeysByNameDelete"></a>
 # **securityApikeysByNameDelete**
-> securityApikeysByNameDelete(name, subaccount)
+> Api5Envelope securityApikeysByNameDelete(name, xElasticEmailImpersonateAs)
 
-Delete ApiKey
+Delete API Key
 
-Delete your existing ApiKey. Required Access Level: ModifyAccessTokens
+Deletes an API key. Calls made with it are refused from then on, including calls already on their way. A key can only delete a key whose access levels it holds itself; it can delete itself. Required Access Level: ModifyAccessTokens
 
 ### Example
 ```java
@@ -37,7 +37,7 @@ import com.elasticemail.api.SecurityApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -46,10 +46,11 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SecurityApi apiInstance = new SecurityApi(defaultClient);
-    String name = "name_example"; // String | Name of the ApiKey
-    String subaccount = "subaccount_example"; // String | Email of the subaccount of which ApiKey should be deleted
+    String name = "name_example"; // String | Name of the API key.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      apiInstance.securityApikeysByNameDelete(name, subaccount);
+      Api5Envelope result = apiInstance.securityApikeysByNameDelete(name, xElasticEmailImpersonateAs);
+      System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SecurityApi#securityApikeysByNameDelete");
       System.err.println("Status code: " + e.getCode());
@@ -65,12 +66,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **name** | **String**| Name of the ApiKey | |
-| **subaccount** | **String**| Email of the subaccount of which ApiKey should be deleted | [optional] |
+| **name** | **String**| Name of the API key. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-null (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -79,20 +80,21 @@ null (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="securityApikeysByNameGet"></a>
 # **securityApikeysByNameGet**
-> ApiKey securityApikeysByNameGet(name, subaccount)
+> ApiKeyDetailsApi5Envelope securityApikeysByNameGet(name, xElasticEmailImpersonateAs)
 
-Load ApiKey
+Load API Key
 
-Load your existing ApiKey info. Required Access Level: ViewAccessTokens
+Returns an API key, including whether it has expired. Its token is never included. Required Access Level: ViewAccessTokens
 
 ### Example
 ```java
@@ -107,7 +109,7 @@ import com.elasticemail.api.SecurityApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -116,10 +118,10 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SecurityApi apiInstance = new SecurityApi(defaultClient);
-    String name = "name_example"; // String | Name of the ApiKey
-    String subaccount = "subaccount_example"; // String | Email of the subaccount of which ApiKey should be loaded. The default API key created for the subaccount has a 48-hour expiration period.
+    String name = "name_example"; // String | Name of the API key.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      ApiKey result = apiInstance.securityApikeysByNameGet(name, subaccount);
+      ApiKeyDetailsApi5Envelope result = apiInstance.securityApikeysByNameGet(name, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SecurityApi#securityApikeysByNameGet");
@@ -136,12 +138,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **name** | **String**| Name of the ApiKey | |
-| **subaccount** | **String**| Email of the subaccount of which ApiKey should be loaded. The default API key created for the subaccount has a 48-hour expiration period. | [optional] |
+| **name** | **String**| Name of the API key. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**ApiKey**](ApiKey.md)
+[**ApiKeyDetailsApi5Envelope**](ApiKeyDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -150,20 +152,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
-<a id="securityApikeysByNamePut"></a>
-# **securityApikeysByNamePut**
-> ApiKey securityApikeysByNamePut(name, apiKeyPayload)
+<a id="securityApikeysByNamePatch"></a>
+# **securityApikeysByNamePatch**
+> ApiKeyDetailsApi5Envelope securityApikeysByNamePatch(name, apiKeyChanges, xElasticEmailImpersonateAs)
 
-Update ApiKey
+Update API Key
 
-Update your existing ApiKey. Required Access Level: ModifyAccessTokens
+Changes an API key. Only the fields in the body change: a field left out, or sent as null, keeps its current value. AccessLevels (or Preset) and AllowedIpRanges replace the current values as a whole. The token stays the same and is not returned. A key can only change a key whose access levels it holds itself, and only grant levels it holds and that are on the account&#39;s plan. Required Access Level: ModifyAccessTokens
 
 ### Example
 ```java
@@ -178,7 +181,7 @@ import com.elasticemail.api.SecurityApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -187,13 +190,14 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SecurityApi apiInstance = new SecurityApi(defaultClient);
-    String name = "name_example"; // String | Name of the ApiKey
-    ApiKeyPayload apiKeyPayload = new ApiKeyPayload(); // ApiKeyPayload | 
+    String name = "name_example"; // String | Name of the API key.
+    ApiKeyChanges apiKeyChanges = new ApiKeyChanges(); // ApiKeyChanges | Values to change
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      ApiKey result = apiInstance.securityApikeysByNamePut(name, apiKeyPayload);
+      ApiKeyDetailsApi5Envelope result = apiInstance.securityApikeysByNamePatch(name, apiKeyChanges, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
-      System.err.println("Exception when calling SecurityApi#securityApikeysByNamePut");
+      System.err.println("Exception when calling SecurityApi#securityApikeysByNamePatch");
       System.err.println("Status code: " + e.getCode());
       System.err.println("Reason: " + e.getResponseBody());
       System.err.println("Response headers: " + e.getResponseHeaders());
@@ -207,12 +211,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **name** | **String**| Name of the ApiKey | |
-| **apiKeyPayload** | [**ApiKeyPayload**](ApiKeyPayload.md)|  | |
+| **name** | **String**| Name of the API key. | |
+| **apiKeyChanges** | [**ApiKeyChanges**](ApiKeyChanges.md)| Values to change | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**ApiKey**](ApiKey.md)
+[**ApiKeyDetailsApi5Envelope**](ApiKeyDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -221,20 +226,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="securityApikeysGet"></a>
 # **securityApikeysGet**
-> List&lt;ApiKey&gt; securityApikeysGet(subaccount)
+> ApiKeyDetailsListApi5Envelope securityApikeysGet(xElasticEmailImpersonateAs)
 
-List ApiKeys
+List API Keys
 
-List all your existing ApiKeys. Required Access Level: ViewAccessTokens
+Returns every API key of the account. Tokens are never included. Required Access Level: ViewAccessTokens
 
 ### Example
 ```java
@@ -249,7 +255,7 @@ import com.elasticemail.api.SecurityApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -258,9 +264,9 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SecurityApi apiInstance = new SecurityApi(defaultClient);
-    String subaccount = "subaccount_example"; // String | Email of the subaccount of which ApiKeys should be loaded. The default API key created for the subaccount has a 48-hour expiration period.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      List<ApiKey> result = apiInstance.securityApikeysGet(subaccount);
+      ApiKeyDetailsListApi5Envelope result = apiInstance.securityApikeysGet(xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SecurityApi#securityApikeysGet");
@@ -277,11 +283,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **subaccount** | **String**| Email of the subaccount of which ApiKeys should be loaded. The default API key created for the subaccount has a 48-hour expiration period. | [optional] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**List&lt;ApiKey&gt;**](ApiKey.md)
+[**ApiKeyDetailsListApi5Envelope**](ApiKeyDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -290,20 +296,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="securityApikeysPost"></a>
 # **securityApikeysPost**
-> NewApiKey securityApikeysPost(apiKeyPayload)
+> NewApiKeyApi5Envelope securityApikeysPost(apiKeyToAdd, xElasticEmailImpersonateAs)
 
-Add ApiKey
+Add API Key
 
-Add a new ApiKey. Required Access Level: ModifyAccessTokens
+Creates an API key and returns its token. The token is returned in this response only and can never be read again, by any operation: store it before doing anything else. If it is lost, delete the key and create a new one. Grant either a list of AccessLevels or a Preset. A key can only grant access levels it holds itself, and only those on the account&#39;s plan. To create a key for a sub-account, send the sub-account&#39;s email in the X-ElasticEmail-ImpersonateAs header. Required Access Level: ModifyAccessTokens
 
 ### Example
 ```java
@@ -318,7 +325,7 @@ import com.elasticemail.api.SecurityApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -327,9 +334,10 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SecurityApi apiInstance = new SecurityApi(defaultClient);
-    ApiKeyPayload apiKeyPayload = new ApiKeyPayload(); // ApiKeyPayload | 
+    ApiKeyToAdd apiKeyToAdd = new ApiKeyToAdd(); // ApiKeyToAdd | API key to create
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      NewApiKey result = apiInstance.securityApikeysPost(apiKeyPayload);
+      NewApiKeyApi5Envelope result = apiInstance.securityApikeysPost(apiKeyToAdd, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SecurityApi#securityApikeysPost");
@@ -346,11 +354,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **apiKeyPayload** | [**ApiKeyPayload**](ApiKeyPayload.md)|  | |
+| **apiKeyToAdd** | [**ApiKeyToAdd**](ApiKeyToAdd.md)| API key to create | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**NewApiKey**](NewApiKey.md)
+[**NewApiKeyApi5Envelope**](NewApiKeyApi5Envelope.md)
 
 ### Authorization
 
@@ -359,20 +368,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Created |  -  |
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="securitySmtpByNameDelete"></a>
 # **securitySmtpByNameDelete**
-> securitySmtpByNameDelete(name, subaccount)
+> Api5Envelope securitySmtpByNameDelete(name, xElasticEmailImpersonateAs)
 
 Delete SMTP Credential
 
-Delete your existing SMTP Credentials. Required Access Level: ModifyAccessTokens
+Deletes an SMTP credential. SMTP logins with it are refused from then on. The key making this call must itself be able to send (SendHttp). Required Access Level: ModifyAccessTokens
 
 ### Example
 ```java
@@ -387,7 +397,7 @@ import com.elasticemail.api.SecurityApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -396,10 +406,11 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SecurityApi apiInstance = new SecurityApi(defaultClient);
-    String name = "name_example"; // String | Name of the SMTP Credential
-    String subaccount = "subaccount_example"; // String | Email of the subaccount of which credential should be deleted
+    String name = "name_example"; // String | The SMTP username of the credential.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      apiInstance.securitySmtpByNameDelete(name, subaccount);
+      Api5Envelope result = apiInstance.securitySmtpByNameDelete(name, xElasticEmailImpersonateAs);
+      System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SecurityApi#securitySmtpByNameDelete");
       System.err.println("Status code: " + e.getCode());
@@ -415,12 +426,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **name** | **String**| Name of the SMTP Credential | |
-| **subaccount** | **String**| Email of the subaccount of which credential should be deleted | [optional] |
+| **name** | **String**| The SMTP username of the credential. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-null (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -429,20 +440,21 @@ null (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="securitySmtpByNameGet"></a>
 # **securitySmtpByNameGet**
-> SmtpCredentials securitySmtpByNameGet(name, subaccount)
+> SmtpCredentialDetailsApi5Envelope securitySmtpByNameGet(name, xElasticEmailImpersonateAs)
 
 Load SMTP Credential
 
-Load your existing SMTP Credential info. Required Access Level: ViewAccessTokens
+Returns an SMTP credential, including whether it has expired. Its password is never included. Required Access Level: ViewAccessTokens
 
 ### Example
 ```java
@@ -457,7 +469,7 @@ import com.elasticemail.api.SecurityApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -466,10 +478,10 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SecurityApi apiInstance = new SecurityApi(defaultClient);
-    String name = "name_example"; // String | Name of the SMTP Credential
-    String subaccount = "subaccount_example"; // String | Email of the subaccount of which credential should be loaded
+    String name = "name_example"; // String | The SMTP username of the credential.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      SmtpCredentials result = apiInstance.securitySmtpByNameGet(name, subaccount);
+      SmtpCredentialDetailsApi5Envelope result = apiInstance.securitySmtpByNameGet(name, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SecurityApi#securitySmtpByNameGet");
@@ -486,12 +498,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **name** | **String**| Name of the SMTP Credential | |
-| **subaccount** | **String**| Email of the subaccount of which credential should be loaded | [optional] |
+| **name** | **String**| The SMTP username of the credential. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**SmtpCredentials**](SmtpCredentials.md)
+[**SmtpCredentialDetailsApi5Envelope**](SmtpCredentialDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -500,20 +512,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
-<a id="securitySmtpByNamePut"></a>
-# **securitySmtpByNamePut**
-> SmtpCredentials securitySmtpByNamePut(name, smtpCredentialsPayload)
+<a id="securitySmtpByNamePatch"></a>
+# **securitySmtpByNamePatch**
+> SmtpCredentialDetailsApi5Envelope securitySmtpByNamePatch(name, smtpCredentialChanges, xElasticEmailImpersonateAs)
 
 Update SMTP Credential
 
-Update your existing SMTP Credentials. Required Access Level: ModifyAccessTokens
+Changes an SMTP credential. Only the fields in the body change: a field left out, or sent as null, keeps its current value. AllowedIpRanges replaces the current ranges as a whole. The password stays the same and is not returned. The key making this call must itself be able to send (SendHttp). Required Access Level: ModifyAccessTokens
 
 ### Example
 ```java
@@ -528,7 +541,7 @@ import com.elasticemail.api.SecurityApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -537,13 +550,14 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SecurityApi apiInstance = new SecurityApi(defaultClient);
-    String name = "name_example"; // String | Name of the SMTP Credential
-    SmtpCredentialsPayload smtpCredentialsPayload = new SmtpCredentialsPayload(); // SmtpCredentialsPayload | 
+    String name = "name_example"; // String | The SMTP username of the credential.
+    SmtpCredentialChanges smtpCredentialChanges = new SmtpCredentialChanges(); // SmtpCredentialChanges | Values to change
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      SmtpCredentials result = apiInstance.securitySmtpByNamePut(name, smtpCredentialsPayload);
+      SmtpCredentialDetailsApi5Envelope result = apiInstance.securitySmtpByNamePatch(name, smtpCredentialChanges, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
-      System.err.println("Exception when calling SecurityApi#securitySmtpByNamePut");
+      System.err.println("Exception when calling SecurityApi#securitySmtpByNamePatch");
       System.err.println("Status code: " + e.getCode());
       System.err.println("Reason: " + e.getResponseBody());
       System.err.println("Response headers: " + e.getResponseHeaders());
@@ -557,12 +571,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **name** | **String**| Name of the SMTP Credential | |
-| **smtpCredentialsPayload** | [**SmtpCredentialsPayload**](SmtpCredentialsPayload.md)|  | |
+| **name** | **String**| The SMTP username of the credential. | |
+| **smtpCredentialChanges** | [**SmtpCredentialChanges**](SmtpCredentialChanges.md)| Values to change | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**SmtpCredentials**](SmtpCredentials.md)
+[**SmtpCredentialDetailsApi5Envelope**](SmtpCredentialDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -571,20 +586,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="securitySmtpGet"></a>
 # **securitySmtpGet**
-> List&lt;SmtpCredentials&gt; securitySmtpGet(subaccount)
+> SmtpCredentialDetailsListApi5Envelope securitySmtpGet(xElasticEmailImpersonateAs)
 
 List SMTP Credentials
 
-List all your existing SMTP Credentials. Required Access Level: ViewAccessTokens
+Returns every SMTP credential of the account. Passwords are never included. Required Access Level: ViewAccessTokens
 
 ### Example
 ```java
@@ -599,7 +615,7 @@ import com.elasticemail.api.SecurityApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -608,9 +624,9 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SecurityApi apiInstance = new SecurityApi(defaultClient);
-    String subaccount = "subaccount_example"; // String | Email of the subaccount of which credentials should be listed
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      List<SmtpCredentials> result = apiInstance.securitySmtpGet(subaccount);
+      SmtpCredentialDetailsListApi5Envelope result = apiInstance.securitySmtpGet(xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SecurityApi#securitySmtpGet");
@@ -627,11 +643,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **subaccount** | **String**| Email of the subaccount of which credentials should be listed | [optional] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**List&lt;SmtpCredentials&gt;**](SmtpCredentials.md)
+[**SmtpCredentialDetailsListApi5Envelope**](SmtpCredentialDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -640,20 +656,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="securitySmtpPost"></a>
 # **securitySmtpPost**
-> NewSmtpCredentials securitySmtpPost(smtpCredentialsPayload)
+> NewSmtpCredentialApi5Envelope securitySmtpPost(smtpCredentialToAdd, xElasticEmailImpersonateAs)
 
 Add SMTP Credential
 
-Add new SMTP Credential. Required Access Level: ModifyAccessTokens
+Creates an SMTP credential and returns its password. The password is returned in this response only and can never be read again, by any operation: store it before doing anything else. If it is lost, delete the credential and create a new one. The credential can only send email over SMTP, using Name as the username; the key making this call must itself be able to send (SendHttp). To create a credential for a sub-account, send the sub-account&#39;s email in the X-ElasticEmail-ImpersonateAs header. Required Access Level: ModifyAccessTokens
 
 ### Example
 ```java
@@ -668,7 +685,7 @@ import com.elasticemail.api.SecurityApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -677,9 +694,10 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SecurityApi apiInstance = new SecurityApi(defaultClient);
-    SmtpCredentialsPayload smtpCredentialsPayload = new SmtpCredentialsPayload(); // SmtpCredentialsPayload | 
+    SmtpCredentialToAdd smtpCredentialToAdd = new SmtpCredentialToAdd(); // SmtpCredentialToAdd | SMTP credential to create
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      NewSmtpCredentials result = apiInstance.securitySmtpPost(smtpCredentialsPayload);
+      NewSmtpCredentialApi5Envelope result = apiInstance.securitySmtpPost(smtpCredentialToAdd, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SecurityApi#securitySmtpPost");
@@ -696,11 +714,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **smtpCredentialsPayload** | [**SmtpCredentialsPayload**](SmtpCredentialsPayload.md)|  | |
+| **smtpCredentialToAdd** | [**SmtpCredentialToAdd**](SmtpCredentialToAdd.md)| SMTP credential to create | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**NewSmtpCredentials**](NewSmtpCredentials.md)
+[**NewSmtpCredentialApi5Envelope**](NewSmtpCredentialApi5Envelope.md)
 
 ### Authorization
 
@@ -709,10 +728,11 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Created |  -  |
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 

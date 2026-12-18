@@ -28,8 +28,8 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.ContactsList;
-import com.elasticemail.model.ListPayload;
+import com.elasticemail.model.ListContactChangesApi5Envelope;
+import com.elasticemail.model.ListToAdd;
 ```
 
 Inside `main`, read the API key from the environment and stop with a clear message if it's missing:
@@ -46,28 +46,30 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
+
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
 
 Create a `ListsApi` and describe the list. `emails` takes addresses of contacts that already exist in your account; leave it out to create an empty list:
 
 ```java
 ListsApi lists = new ListsApi(client);
 
-ListPayload list = new ListPayload()
-    .listName("Best contacts")
+ListToAdd list = new ListToAdd()
+    .name("Best contacts")
     .allowUnsubscribe(true)
     .addEmailsItem("johnsmith@domain.com");
 ```
 
-Call `listsPost` and print the new list:
+Call `listsPost` and print the new list and its contacts from `data`:
 
 ```java
 try {
-    ContactsList created = lists.listsPost(list);
-    System.out.println(created);
+    ListContactChangesApi5Envelope created = lists.listsPost(list, null);
+    System.out.println(created.getData());
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
     System.exit(1);
@@ -91,8 +93,8 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.ContactsList;
-import com.elasticemail.model.ListPayload;
+import com.elasticemail.model.ListContactChangesApi5Envelope;
+import com.elasticemail.model.ListToAdd;
 
 public class addList {
     public static void main(String[] args) {
@@ -103,20 +105,20 @@ public class addList {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
         ListsApi lists = new ListsApi(client);
 
-        ListPayload list = new ListPayload()
-            .listName("Best contacts")
+        ListToAdd list = new ListToAdd()
+            .name("Best contacts")
             .allowUnsubscribe(true)
             .addEmailsItem("johnsmith@domain.com");
 
         try {
-            ContactsList created = lists.listsPost(list);
-            System.out.println(created);
+            ListContactChangesApi5Envelope created = lists.listsPost(list, null);
+            System.out.println(created.getData());
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
             System.exit(1);

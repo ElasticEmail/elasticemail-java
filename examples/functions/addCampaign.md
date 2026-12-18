@@ -28,10 +28,11 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.Campaign;
-import com.elasticemail.model.CampaignRecipient;
+import com.elasticemail.model.CampaignContent;
+import com.elasticemail.model.CampaignDetailsApi5Envelope;
+import com.elasticemail.model.CampaignRecipients;
 import com.elasticemail.model.CampaignStatus;
-import com.elasticemail.model.CampaignTemplate;
+import com.elasticemail.model.CampaignToSave;
 ```
 
 Inside `main`, read the API key from the environment and stop with a clear message if it's missing:
@@ -48,34 +49,36 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
+
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
 
 Create a `CampaignsApi` and describe the campaign: its name, status, content (sender, subject and the template to use) and recipients (one or more list names). The sender address must be on a domain you have verified in Elastic Email. `CampaignStatus.DRAFT` saves the campaign without sending it; `CampaignStatus.ACTIVE` sends it right away.
 
 ```java
 CampaignsApi campaigns = new CampaignsApi(client);
 
-Campaign campaign = new Campaign()
+CampaignToSave campaign = new CampaignToSave()
     .name("hello campaign")
     .status(CampaignStatus.DRAFT)
-    .addContentItem(new CampaignTemplate()
+    .addContentItem(new CampaignContent()
         .from("myemail@domain.com")
         .replyTo("myemail@domain.com")
         .subject("Hello")
         .templateName("hello_template"))
-    .recipients(new CampaignRecipient()
+    .recipients(new CampaignRecipients()
         .addListNamesItem("my list name"));
 ```
 
-Call `campaignsPost` to create the campaign and print what the API returns:
+Call `campaignsPost` to create the campaign and print the campaign the API returns in `data`:
 
 ```java
 try {
-    Campaign created = campaigns.campaignsPost(campaign);
-    System.out.println(created);
+    CampaignDetailsApi5Envelope created = campaigns.campaignsPost(campaign, null);
+    System.out.println(created.getData());
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
     System.exit(1);
@@ -99,10 +102,11 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.Campaign;
-import com.elasticemail.model.CampaignRecipient;
+import com.elasticemail.model.CampaignContent;
+import com.elasticemail.model.CampaignDetailsApi5Envelope;
+import com.elasticemail.model.CampaignRecipients;
 import com.elasticemail.model.CampaignStatus;
-import com.elasticemail.model.CampaignTemplate;
+import com.elasticemail.model.CampaignToSave;
 
 public class addCampaign {
     public static void main(String[] args) {
@@ -113,26 +117,26 @@ public class addCampaign {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
         CampaignsApi campaigns = new CampaignsApi(client);
 
-        Campaign campaign = new Campaign()
+        CampaignToSave campaign = new CampaignToSave()
             .name("hello campaign")
             .status(CampaignStatus.DRAFT)
-            .addContentItem(new CampaignTemplate()
+            .addContentItem(new CampaignContent()
                 .from("myemail@domain.com")
                 .replyTo("myemail@domain.com")
                 .subject("Hello")
                 .templateName("hello_template"))
-            .recipients(new CampaignRecipient()
+            .recipients(new CampaignRecipients()
                 .addListNamesItem("my list name"));
 
         try {
-            Campaign created = campaigns.campaignsPost(campaign);
-            System.out.println(created);
+            CampaignDetailsApi5Envelope created = campaigns.campaignsPost(campaign, null);
+            System.out.println(created.getData());
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
             System.exit(1);

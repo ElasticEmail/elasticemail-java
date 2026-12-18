@@ -10,10 +10,11 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.Campaign;
-import com.elasticemail.model.CampaignRecipient;
+import com.elasticemail.model.CampaignContent;
+import com.elasticemail.model.CampaignDetailsApi5Envelope;
+import com.elasticemail.model.CampaignRecipients;
 import com.elasticemail.model.CampaignStatus;
-import com.elasticemail.model.CampaignTemplate;
+import com.elasticemail.model.CampaignToSave;
 
 public class addCampaign {
     public static void main(String[] args) {
@@ -24,26 +25,26 @@ public class addCampaign {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
         CampaignsApi campaigns = new CampaignsApi(client);
 
-        Campaign campaign = new Campaign()
+        CampaignToSave campaign = new CampaignToSave()
             .name("hello campaign")
             .status(CampaignStatus.DRAFT)
-            .addContentItem(new CampaignTemplate()
+            .addContentItem(new CampaignContent()
                 .from("myemail@domain.com")
                 .replyTo("myemail@domain.com")
                 .subject("Hello")
                 .templateName("hello_template"))
-            .recipients(new CampaignRecipient()
+            .recipients(new CampaignRecipients()
                 .addListNamesItem("my list name"));
 
         try {
-            Campaign created = campaigns.campaignsPost(campaign);
-            System.out.println(created);
+            CampaignDetailsApi5Envelope created = campaigns.campaignsPost(campaign, null);
+            System.out.println(created.getData());
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
             System.exit(1);

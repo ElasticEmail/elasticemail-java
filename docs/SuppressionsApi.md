@@ -1,30 +1,31 @@
 # SuppressionsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**suppressionsBouncesGet**](SuppressionsApi.md#suppressionsBouncesGet) | **GET** /suppressions/bounces | Get Bounce List |
-| [**suppressionsBouncesImportPost**](SuppressionsApi.md#suppressionsBouncesImportPost) | **POST** /suppressions/bounces/import | Add Bounces Async |
-| [**suppressionsBouncesPost**](SuppressionsApi.md#suppressionsBouncesPost) | **POST** /suppressions/bounces | Add Bounces |
+| [**suppressionsBouncesGet**](SuppressionsApi.md#suppressionsBouncesGet) | **GET** /suppressions/bounces | List Bounced Suppressions |
+| [**suppressionsBouncesImportPost**](SuppressionsApi.md#suppressionsBouncesImportPost) | **POST** /suppressions/bounces/import | Import Bounced Suppressions |
+| [**suppressionsBouncesPost**](SuppressionsApi.md#suppressionsBouncesPost) | **POST** /suppressions/bounces | Add Bounced Suppressions |
 | [**suppressionsByEmailDelete**](SuppressionsApi.md#suppressionsByEmailDelete) | **DELETE** /suppressions/{email} | Delete Suppression |
 | [**suppressionsByEmailGet**](SuppressionsApi.md#suppressionsByEmailGet) | **GET** /suppressions/{email} | Get Suppression |
-| [**suppressionsComplaintsGet**](SuppressionsApi.md#suppressionsComplaintsGet) | **GET** /suppressions/complaints | Get Complaints List |
-| [**suppressionsComplaintsImportPost**](SuppressionsApi.md#suppressionsComplaintsImportPost) | **POST** /suppressions/complaints/import | Add Complaints Async |
-| [**suppressionsComplaintsPost**](SuppressionsApi.md#suppressionsComplaintsPost) | **POST** /suppressions/complaints | Add Complaints |
-| [**suppressionsGet**](SuppressionsApi.md#suppressionsGet) | **GET** /suppressions | Get Suppressions |
-| [**suppressionsUnsubscribesGet**](SuppressionsApi.md#suppressionsUnsubscribesGet) | **GET** /suppressions/unsubscribes | Get Unsubscribes List |
-| [**suppressionsUnsubscribesImportPost**](SuppressionsApi.md#suppressionsUnsubscribesImportPost) | **POST** /suppressions/unsubscribes/import | Add Unsubscribes Async |
-| [**suppressionsUnsubscribesPost**](SuppressionsApi.md#suppressionsUnsubscribesPost) | **POST** /suppressions/unsubscribes | Add Unsubscribes |
+| [**suppressionsComplaintsGet**](SuppressionsApi.md#suppressionsComplaintsGet) | **GET** /suppressions/complaints | List Complaint Suppressions |
+| [**suppressionsComplaintsImportPost**](SuppressionsApi.md#suppressionsComplaintsImportPost) | **POST** /suppressions/complaints/import | Import Complaint Suppressions |
+| [**suppressionsComplaintsPost**](SuppressionsApi.md#suppressionsComplaintsPost) | **POST** /suppressions/complaints | Add Complaint Suppressions |
+| [**suppressionsGet**](SuppressionsApi.md#suppressionsGet) | **GET** /suppressions | List Suppressions |
+| [**suppressionsPost**](SuppressionsApi.md#suppressionsPost) | **POST** /suppressions | Add Suppressions |
+| [**suppressionsUnsubscribesGet**](SuppressionsApi.md#suppressionsUnsubscribesGet) | **GET** /suppressions/unsubscribes | List Unsubscribed Suppressions |
+| [**suppressionsUnsubscribesImportPost**](SuppressionsApi.md#suppressionsUnsubscribesImportPost) | **POST** /suppressions/unsubscribes/import | Import Unsubscribed Suppressions |
+| [**suppressionsUnsubscribesPost**](SuppressionsApi.md#suppressionsUnsubscribesPost) | **POST** /suppressions/unsubscribes | Add Unsubscribed Suppressions |
 
 
 <a id="suppressionsBouncesGet"></a>
 # **suppressionsBouncesGet**
-> List&lt;Suppression&gt; suppressionsBouncesGet(search, limit, offset)
+> SuppressionListApi5Envelope suppressionsBouncesGet(search, limit, offset, xElasticEmailImpersonateAs)
 
-Get Bounce List
+List Bounced Suppressions
 
-Retrieve your list of bounced emails. Required Access Level: ViewContacts, ViewSuppressions
+Returns recipients whose delivery permanently bounced. Required Access Level: ViewContacts, ViewSuppressions
 
 ### Example
 ```java
@@ -39,7 +40,7 @@ import com.elasticemail.api.SuppressionsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -48,11 +49,12 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SuppressionsApi apiInstance = new SuppressionsApi(defaultClient);
-    String search = "text"; // String | Text fragment used for searching.
-    Integer limit = 100; // Integer | Maximum number of returned items.
-    Integer offset = 20; // Integer | How many items should be returned ahead.
+    String search = "search_example"; // String | Optional text in the recipient address.
+    Integer limit = 50; // Integer | How many suppressions to return.
+    Integer offset = 0; // Integer | How many suppressions to skip.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      List<Suppression> result = apiInstance.suppressionsBouncesGet(search, limit, offset);
+      SuppressionListApi5Envelope result = apiInstance.suppressionsBouncesGet(search, limit, offset, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SuppressionsApi#suppressionsBouncesGet");
@@ -69,13 +71,14 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **search** | **String**| Text fragment used for searching. | [optional] |
-| **limit** | **Integer**| Maximum number of returned items. | [optional] |
-| **offset** | **Integer**| How many items should be returned ahead. | [optional] |
+| **search** | **String**| Optional text in the recipient address. | [optional] |
+| **limit** | **Integer**| How many suppressions to return. | [optional] [default to 50] |
+| **offset** | **Integer**| How many suppressions to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**List&lt;Suppression&gt;**](Suppression.md)
+[**SuppressionListApi5Envelope**](SuppressionListApi5Envelope.md)
 
 ### Authorization
 
@@ -84,20 +87,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="suppressionsBouncesImportPost"></a>
 # **suppressionsBouncesImportPost**
-> suppressionsBouncesImportPost(_file)
+> SuppressionImportApi5Envelope suppressionsBouncesImportPost(body, contentDisposition, xElasticEmailImpersonateAs)
 
-Add Bounces Async
+Import Bounced Suppressions
 
-Add Bounced. Required Access Level: ModifyContacts, ModifySuppressions
+Imports a file of recipients whose delivery permanently bounced. Send the file as the raw request body. Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. Required Access Level: ModifyContacts, ModifySuppressions
 
 ### Example
 ```java
@@ -112,7 +116,7 @@ import com.elasticemail.api.SuppressionsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -121,9 +125,12 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SuppressionsApi apiInstance = new SuppressionsApi(defaultClient);
-    File _file = new File("/path/to/file"); // File | 
+    File body = new File("/path/to/file"); // File | Send the file's raw bytes as the whole body, not JSON or multipart, with the file's own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation's other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. File to import, sent as the whole body.
+    String contentDisposition = "contentDisposition_example"; // String | The file's name, as attachment; filename=\"name.ext\" (or filename*= for a non-ASCII name).
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      apiInstance.suppressionsBouncesImportPost(_file);
+      SuppressionImportApi5Envelope result = apiInstance.suppressionsBouncesImportPost(body, contentDisposition, xElasticEmailImpersonateAs);
+      System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SuppressionsApi#suppressionsBouncesImportPost");
       System.err.println("Status code: " + e.getCode());
@@ -139,11 +146,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **_file** | **File**|  | [optional] |
+| **body** | **File**| Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. File to import, sent as the whole body. | |
+| **contentDisposition** | **String**| The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name). | [optional] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-null (empty response body)
+[**SuppressionImportApi5Envelope**](SuppressionImportApi5Envelope.md)
 
 ### Authorization
 
@@ -151,21 +160,22 @@ null (empty response body)
 
 ### HTTP request headers
 
- - **Content-Type**: multipart/form-data
- - **Accept**: Not defined
+ - **Content-Type**: application/octet-stream
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **202** | Accepted |  -  |
+| **202** | Accepted |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="suppressionsBouncesPost"></a>
 # **suppressionsBouncesPost**
-> List&lt;Suppression&gt; suppressionsBouncesPost(requestBody)
+> SuppressionsAddedApi5Envelope suppressionsBouncesPost(emailsToSuppress, xElasticEmailImpersonateAs)
 
-Add Bounces
+Add Bounced Suppressions
 
-Add Bounced. Required Access Level: ModifyContacts, ModifySuppressions
+Suppresses up to 1,000 recipients whose delivery permanently bounced. Required Access Level: ModifyContacts, ModifySuppressions
 
 ### Example
 ```java
@@ -180,7 +190,7 @@ import com.elasticemail.api.SuppressionsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -189,9 +199,10 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SuppressionsApi apiInstance = new SuppressionsApi(defaultClient);
-    List<String> requestBody = Arrays.asList(); // List<String> | Emails to add as bounces. Limited to 1000 per request
+    EmailsToSuppress emailsToSuppress = new EmailsToSuppress(); // EmailsToSuppress | Addresses to suppress.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      List<Suppression> result = apiInstance.suppressionsBouncesPost(requestBody);
+      SuppressionsAddedApi5Envelope result = apiInstance.suppressionsBouncesPost(emailsToSuppress, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SuppressionsApi#suppressionsBouncesPost");
@@ -208,11 +219,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **requestBody** | [**List&lt;String&gt;**](String.md)| Emails to add as bounces. Limited to 1000 per request | |
+| **emailsToSuppress** | [**EmailsToSuppress**](EmailsToSuppress.md)| Addresses to suppress. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**List&lt;Suppression&gt;**](Suppression.md)
+[**SuppressionsAddedApi5Envelope**](SuppressionsAddedApi5Envelope.md)
 
 ### Authorization
 
@@ -221,20 +233,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Created |  -  |
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="suppressionsByEmailDelete"></a>
 # **suppressionsByEmailDelete**
-> suppressionsByEmailDelete(email)
+> SuppressionApi5Envelope suppressionsByEmailDelete(email, humanApproved, xElasticEmailImpersonateAs)
 
 Delete Suppression
 
-Delete Suppression. Required Access Level: ViewContacts, ViewSuppressions
+Removes one suppressed recipient after the caller confirms a person has approved removal for its particular reason. Required Access Level: ModifyContacts, ModifySuppressions
 
 ### Example
 ```java
@@ -249,7 +262,7 @@ import com.elasticemail.api.SuppressionsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -258,9 +271,12 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SuppressionsApi apiInstance = new SuppressionsApi(defaultClient);
-    String email = "mail@example.com"; // String | Proper email address.
+    String email = "email_example"; // String | Suppressed email address to remove.
+    Boolean humanApproved = false; // Boolean | Set to true only after a person has approved removal after inspecting the suppression. This confirmation is not independently verifiable by the API.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      apiInstance.suppressionsByEmailDelete(email);
+      SuppressionApi5Envelope result = apiInstance.suppressionsByEmailDelete(email, humanApproved, xElasticEmailImpersonateAs);
+      System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SuppressionsApi#suppressionsByEmailDelete");
       System.err.println("Status code: " + e.getCode());
@@ -276,11 +292,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **email** | **String**| Proper email address. | |
+| **email** | **String**| Suppressed email address to remove. | |
+| **humanApproved** | **Boolean**| Set to true only after a person has approved removal after inspecting the suppression. This confirmation is not independently verifiable by the API. | [optional] [default to false] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-null (empty response body)
+[**SuppressionApi5Envelope**](SuppressionApi5Envelope.md)
 
 ### Authorization
 
@@ -289,20 +307,21 @@ null (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="suppressionsByEmailGet"></a>
 # **suppressionsByEmailGet**
-> Suppression suppressionsByEmailGet(email)
+> SuppressionApi5Envelope suppressionsByEmailGet(email, xElasticEmailImpersonateAs)
 
 Get Suppression
 
-Retrieve your suppression. Required Access Level: ViewContacts, ViewSuppressions
+Returns why one recipient is suppressed and whether a person may decide to remove it. Required Access Level: ViewContacts, ViewSuppressions
 
 ### Example
 ```java
@@ -317,7 +336,7 @@ import com.elasticemail.api.SuppressionsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -326,9 +345,10 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SuppressionsApi apiInstance = new SuppressionsApi(defaultClient);
-    String email = "mail@example.com"; // String | Proper email address.
+    String email = "email_example"; // String | Suppressed email address.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      Suppression result = apiInstance.suppressionsByEmailGet(email);
+      SuppressionApi5Envelope result = apiInstance.suppressionsByEmailGet(email, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SuppressionsApi#suppressionsByEmailGet");
@@ -345,11 +365,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **email** | **String**| Proper email address. | |
+| **email** | **String**| Suppressed email address. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**Suppression**](Suppression.md)
+[**SuppressionApi5Envelope**](SuppressionApi5Envelope.md)
 
 ### Authorization
 
@@ -358,20 +379,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="suppressionsComplaintsGet"></a>
 # **suppressionsComplaintsGet**
-> List&lt;Suppression&gt; suppressionsComplaintsGet(search, limit, offset)
+> SuppressionListApi5Envelope suppressionsComplaintsGet(search, limit, offset, xElasticEmailImpersonateAs)
 
-Get Complaints List
+List Complaint Suppressions
 
-Retrieve your list of complaints. Required Access Level: ViewContacts, ViewSuppressions
+Returns recipients who reported email as spam or abuse. Required Access Level: ViewContacts, ViewSuppressions
 
 ### Example
 ```java
@@ -386,7 +408,7 @@ import com.elasticemail.api.SuppressionsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -395,11 +417,12 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SuppressionsApi apiInstance = new SuppressionsApi(defaultClient);
-    String search = "text"; // String | Text fragment used for searching.
-    Integer limit = 100; // Integer | Maximum number of returned items.
-    Integer offset = 20; // Integer | How many items should be returned ahead.
+    String search = "search_example"; // String | Optional text in the recipient address.
+    Integer limit = 50; // Integer | How many suppressions to return.
+    Integer offset = 0; // Integer | How many suppressions to skip.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      List<Suppression> result = apiInstance.suppressionsComplaintsGet(search, limit, offset);
+      SuppressionListApi5Envelope result = apiInstance.suppressionsComplaintsGet(search, limit, offset, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SuppressionsApi#suppressionsComplaintsGet");
@@ -416,13 +439,14 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **search** | **String**| Text fragment used for searching. | [optional] |
-| **limit** | **Integer**| Maximum number of returned items. | [optional] |
-| **offset** | **Integer**| How many items should be returned ahead. | [optional] |
+| **search** | **String**| Optional text in the recipient address. | [optional] |
+| **limit** | **Integer**| How many suppressions to return. | [optional] [default to 50] |
+| **offset** | **Integer**| How many suppressions to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**List&lt;Suppression&gt;**](Suppression.md)
+[**SuppressionListApi5Envelope**](SuppressionListApi5Envelope.md)
 
 ### Authorization
 
@@ -431,20 +455,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="suppressionsComplaintsImportPost"></a>
 # **suppressionsComplaintsImportPost**
-> suppressionsComplaintsImportPost(_file)
+> SuppressionImportApi5Envelope suppressionsComplaintsImportPost(body, contentDisposition, xElasticEmailImpersonateAs)
 
-Add Complaints Async
+Import Complaint Suppressions
 
-Add Complaints. Required Access Level: ModifyContacts, ModifySuppressions
+Imports a file of recipients who reported email as spam or abuse. Send the file as the raw request body. Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. Required Access Level: ModifyContacts, ModifySuppressions
 
 ### Example
 ```java
@@ -459,7 +484,7 @@ import com.elasticemail.api.SuppressionsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -468,9 +493,12 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SuppressionsApi apiInstance = new SuppressionsApi(defaultClient);
-    File _file = new File("/path/to/file"); // File | 
+    File body = new File("/path/to/file"); // File | Send the file's raw bytes as the whole body, not JSON or multipart, with the file's own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation's other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. File to import, sent as the whole body.
+    String contentDisposition = "contentDisposition_example"; // String | The file's name, as attachment; filename=\"name.ext\" (or filename*= for a non-ASCII name).
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      apiInstance.suppressionsComplaintsImportPost(_file);
+      SuppressionImportApi5Envelope result = apiInstance.suppressionsComplaintsImportPost(body, contentDisposition, xElasticEmailImpersonateAs);
+      System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SuppressionsApi#suppressionsComplaintsImportPost");
       System.err.println("Status code: " + e.getCode());
@@ -486,11 +514,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **_file** | **File**|  | [optional] |
+| **body** | **File**| Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. File to import, sent as the whole body. | |
+| **contentDisposition** | **String**| The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name). | [optional] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-null (empty response body)
+[**SuppressionImportApi5Envelope**](SuppressionImportApi5Envelope.md)
 
 ### Authorization
 
@@ -498,21 +528,22 @@ null (empty response body)
 
 ### HTTP request headers
 
- - **Content-Type**: multipart/form-data
- - **Accept**: Not defined
+ - **Content-Type**: application/octet-stream
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **202** | Accepted |  -  |
+| **202** | Accepted |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="suppressionsComplaintsPost"></a>
 # **suppressionsComplaintsPost**
-> List&lt;Suppression&gt; suppressionsComplaintsPost(requestBody)
+> SuppressionsAddedApi5Envelope suppressionsComplaintsPost(emailsToSuppress, xElasticEmailImpersonateAs)
 
-Add Complaints
+Add Complaint Suppressions
 
-Add Complaints. Required Access Level: ModifyContacts, ModifySuppressions
+Suppresses up to 1,000 recipients who reported email as spam or abuse. Required Access Level: ModifyContacts, ModifySuppressions
 
 ### Example
 ```java
@@ -527,7 +558,7 @@ import com.elasticemail.api.SuppressionsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -536,9 +567,10 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SuppressionsApi apiInstance = new SuppressionsApi(defaultClient);
-    List<String> requestBody = Arrays.asList(); // List<String> | Emails to add as complaints. Limited to 1000 per request
+    EmailsToSuppress emailsToSuppress = new EmailsToSuppress(); // EmailsToSuppress | Addresses to suppress.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      List<Suppression> result = apiInstance.suppressionsComplaintsPost(requestBody);
+      SuppressionsAddedApi5Envelope result = apiInstance.suppressionsComplaintsPost(emailsToSuppress, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SuppressionsApi#suppressionsComplaintsPost");
@@ -555,11 +587,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **requestBody** | [**List&lt;String&gt;**](String.md)| Emails to add as complaints. Limited to 1000 per request | |
+| **emailsToSuppress** | [**EmailsToSuppress**](EmailsToSuppress.md)| Addresses to suppress. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**List&lt;Suppression&gt;**](Suppression.md)
+[**SuppressionsAddedApi5Envelope**](SuppressionsAddedApi5Envelope.md)
 
 ### Authorization
 
@@ -568,20 +601,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Created |  -  |
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="suppressionsGet"></a>
 # **suppressionsGet**
-> List&lt;Suppression&gt; suppressionsGet(limit, offset)
+> SuppressionListApi5Envelope suppressionsGet(limit, offset, xElasticEmailImpersonateAs)
 
-Get Suppressions
+List Suppressions
 
-Retrieve your suppressions. Required Access Level: ViewContacts, ViewSuppressions
+Returns suppressed recipients on the account, regardless of their suppression reason. Required Access Level: ViewContacts, ViewSuppressions
 
 ### Example
 ```java
@@ -596,7 +630,7 @@ import com.elasticemail.api.SuppressionsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -605,10 +639,11 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SuppressionsApi apiInstance = new SuppressionsApi(defaultClient);
-    Integer limit = 100; // Integer | Maximum number of returned items.
-    Integer offset = 20; // Integer | How many items should be returned ahead.
+    Integer limit = 50; // Integer | How many suppressions to return.
+    Integer offset = 0; // Integer | How many suppressions to skip.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      List<Suppression> result = apiInstance.suppressionsGet(limit, offset);
+      SuppressionListApi5Envelope result = apiInstance.suppressionsGet(limit, offset, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SuppressionsApi#suppressionsGet");
@@ -625,12 +660,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **limit** | **Integer**| Maximum number of returned items. | [optional] |
-| **offset** | **Integer**| How many items should be returned ahead. | [optional] |
+| **limit** | **Integer**| How many suppressions to return. | [optional] [default to 50] |
+| **offset** | **Integer**| How many suppressions to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**List&lt;Suppression&gt;**](Suppression.md)
+[**SuppressionListApi5Envelope**](SuppressionListApi5Envelope.md)
 
 ### Authorization
 
@@ -639,20 +675,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
-<a id="suppressionsUnsubscribesGet"></a>
-# **suppressionsUnsubscribesGet**
-> List&lt;Suppression&gt; suppressionsUnsubscribesGet(search, limit, offset)
+<a id="suppressionsPost"></a>
+# **suppressionsPost**
+> SuppressionsAddedApi5Envelope suppressionsPost(suppressionsToAdd, xElasticEmailImpersonateAs)
 
-Get Unsubscribes List
+Add Suppressions
 
-Retrieve your list of unsubscribes. Required Access Level: ViewContacts, ViewSuppressions
+Suppresses up to 1,000 recipients for one specified reason. Required Access Level: ModifyContacts, ModifySuppressions
 
 ### Example
 ```java
@@ -667,7 +704,7 @@ import com.elasticemail.api.SuppressionsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -676,11 +713,84 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SuppressionsApi apiInstance = new SuppressionsApi(defaultClient);
-    String search = "text"; // String | Text fragment used for searching.
-    Integer limit = 100; // Integer | Maximum number of returned items.
-    Integer offset = 20; // Integer | How many items should be returned ahead.
+    SuppressionsToAdd suppressionsToAdd = new SuppressionsToAdd(); // SuppressionsToAdd | Addresses and the reason to suppress them.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      List<Suppression> result = apiInstance.suppressionsUnsubscribesGet(search, limit, offset);
+      SuppressionsAddedApi5Envelope result = apiInstance.suppressionsPost(suppressionsToAdd, xElasticEmailImpersonateAs);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling SuppressionsApi#suppressionsPost");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **suppressionsToAdd** | [**SuppressionsToAdd**](SuppressionsToAdd.md)| Addresses and the reason to suppress them. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
+
+### Return type
+
+[**SuppressionsAddedApi5Envelope**](SuppressionsAddedApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
+
+<a id="suppressionsUnsubscribesGet"></a>
+# **suppressionsUnsubscribesGet**
+> SuppressionListApi5Envelope suppressionsUnsubscribesGet(search, limit, offset, xElasticEmailImpersonateAs)
+
+List Unsubscribed Suppressions
+
+Returns recipients who opted out of email. Required Access Level: ViewContacts, ViewSuppressions
+
+### Example
+```java
+// Import classes:
+import com.elasticemail.client.ApiClient;
+import com.elasticemail.client.ApiException;
+import com.elasticemail.client.Configuration;
+import com.elasticemail.client.auth.*;
+import com.elasticemail.client.models.*;
+import com.elasticemail.api.SuppressionsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
+    
+    // Configure API key authorization: apikey
+    ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
+    apikey.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //apikey.setApiKeyPrefix("Token");
+
+    SuppressionsApi apiInstance = new SuppressionsApi(defaultClient);
+    String search = "search_example"; // String | Optional text in the recipient address.
+    Integer limit = 50; // Integer | How many suppressions to return.
+    Integer offset = 0; // Integer | How many suppressions to skip.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
+    try {
+      SuppressionListApi5Envelope result = apiInstance.suppressionsUnsubscribesGet(search, limit, offset, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SuppressionsApi#suppressionsUnsubscribesGet");
@@ -697,13 +807,14 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **search** | **String**| Text fragment used for searching. | [optional] |
-| **limit** | **Integer**| Maximum number of returned items. | [optional] |
-| **offset** | **Integer**| How many items should be returned ahead. | [optional] |
+| **search** | **String**| Optional text in the recipient address. | [optional] |
+| **limit** | **Integer**| How many suppressions to return. | [optional] [default to 50] |
+| **offset** | **Integer**| How many suppressions to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**List&lt;Suppression&gt;**](Suppression.md)
+[**SuppressionListApi5Envelope**](SuppressionListApi5Envelope.md)
 
 ### Authorization
 
@@ -712,20 +823,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="suppressionsUnsubscribesImportPost"></a>
 # **suppressionsUnsubscribesImportPost**
-> suppressionsUnsubscribesImportPost(_file)
+> SuppressionImportApi5Envelope suppressionsUnsubscribesImportPost(body, contentDisposition, xElasticEmailImpersonateAs)
 
-Add Unsubscribes Async
+Import Unsubscribed Suppressions
 
-Add Unsubscribes. Required Access Level: ModifyContacts, ModifySuppressions
+Imports a file of recipients who opted out of email. Send the file as the raw request body. Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. Required Access Level: ModifyContacts, ModifySuppressions
 
 ### Example
 ```java
@@ -740,7 +852,7 @@ import com.elasticemail.api.SuppressionsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -749,9 +861,12 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SuppressionsApi apiInstance = new SuppressionsApi(defaultClient);
-    File _file = new File("/path/to/file"); // File | 
+    File body = new File("/path/to/file"); // File | Send the file's raw bytes as the whole body, not JSON or multipart, with the file's own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation's other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. File to import, sent as the whole body.
+    String contentDisposition = "contentDisposition_example"; // String | The file's name, as attachment; filename=\"name.ext\" (or filename*= for a non-ASCII name).
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      apiInstance.suppressionsUnsubscribesImportPost(_file);
+      SuppressionImportApi5Envelope result = apiInstance.suppressionsUnsubscribesImportPost(body, contentDisposition, xElasticEmailImpersonateAs);
+      System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SuppressionsApi#suppressionsUnsubscribesImportPost");
       System.err.println("Status code: " + e.getCode());
@@ -767,11 +882,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **_file** | **File**|  | [optional] |
+| **body** | **File**| Send the file&#39;s raw bytes as the whole body, not JSON or multipart, with the file&#39;s own Content-Type (such as application/pdf, or application/octet-stream) and its name in a Content-Disposition header; give the operation&#39;s other values as query parameters. A file that is itself JSON goes as application/octet-stream, since a JSON body is taken for a mistake, such as base64 in JSON. File to import, sent as the whole body. | |
+| **contentDisposition** | **String**| The file&#39;s name, as attachment; filename&#x3D;\&quot;name.ext\&quot; (or filename*&#x3D; for a non-ASCII name). | [optional] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-null (empty response body)
+[**SuppressionImportApi5Envelope**](SuppressionImportApi5Envelope.md)
 
 ### Authorization
 
@@ -779,21 +896,22 @@ null (empty response body)
 
 ### HTTP request headers
 
- - **Content-Type**: multipart/form-data
- - **Accept**: Not defined
+ - **Content-Type**: application/octet-stream
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **202** | Accepted |  -  |
+| **202** | Accepted |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="suppressionsUnsubscribesPost"></a>
 # **suppressionsUnsubscribesPost**
-> List&lt;Suppression&gt; suppressionsUnsubscribesPost(requestBody)
+> SuppressionsAddedApi5Envelope suppressionsUnsubscribesPost(emailsToSuppress, xElasticEmailImpersonateAs)
 
-Add Unsubscribes
+Add Unsubscribed Suppressions
 
-Add Unsubscribes. Required Access Level: ModifyContacts, ModifySuppressions
+Suppresses up to 1,000 recipients who opted out of email. Required Access Level: ModifyContacts, ModifySuppressions
 
 ### Example
 ```java
@@ -808,7 +926,7 @@ import com.elasticemail.api.SuppressionsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -817,9 +935,10 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     SuppressionsApi apiInstance = new SuppressionsApi(defaultClient);
-    List<String> requestBody = Arrays.asList(); // List<String> | Emails to add as unsubscribes. Limited to 1000 per request
+    EmailsToSuppress emailsToSuppress = new EmailsToSuppress(); // EmailsToSuppress | Addresses to suppress.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      List<Suppression> result = apiInstance.suppressionsUnsubscribesPost(requestBody);
+      SuppressionsAddedApi5Envelope result = apiInstance.suppressionsUnsubscribesPost(emailsToSuppress, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SuppressionsApi#suppressionsUnsubscribesPost");
@@ -836,11 +955,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **requestBody** | [**List&lt;String&gt;**](String.md)| Emails to add as unsubscribes. Limited to 1000 per request | |
+| **emailsToSuppress** | [**EmailsToSuppress**](EmailsToSuppress.md)| Addresses to suppress. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**List&lt;Suppression&gt;**](Suppression.md)
+[**SuppressionsAddedApi5Envelope**](SuppressionsAddedApi5Envelope.md)
 
 ### Authorization
 
@@ -849,10 +969,11 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Created |  -  |
+| **201** | Created |  * Location -  <br>  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
