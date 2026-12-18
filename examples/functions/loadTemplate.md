@@ -28,7 +28,7 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.Template;
+import com.elasticemail.model.TemplateDetailsApi5Envelope;
 ```
 
 Inside `main`, read the API key from the environment and stop with a clear message if it's missing:
@@ -45,10 +45,12 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
+
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
 
 Create a `TemplatesApi` and set the name of the template to load:
 
@@ -58,12 +60,12 @@ TemplatesApi templates = new TemplatesApi(client);
 String name = "hello_template";
 ```
 
-Call `templatesByNameGet` and print the template:
+Call `templatesByTemplatenameGet` and print the template from `data`:
 
 ```java
 try {
-    Template template = templates.templatesByNameGet(name);
-    System.out.println(template);
+    TemplateDetailsApi5Envelope template = templates.templatesByTemplatenameGet(name, null);
+    System.out.println(template.getData());
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
     System.exit(1);
@@ -87,7 +89,7 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.Template;
+import com.elasticemail.model.TemplateDetailsApi5Envelope;
 
 public class loadTemplate {
     public static void main(String[] args) {
@@ -98,7 +100,7 @@ public class loadTemplate {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -107,8 +109,8 @@ public class loadTemplate {
         String name = "hello_template";
 
         try {
-            Template template = templates.templatesByNameGet(name);
-            System.out.println(template);
+            TemplateDetailsApi5Envelope template = templates.templatesByTemplatenameGet(name, null);
+            System.out.println(template.getData());
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
             System.exit(1);

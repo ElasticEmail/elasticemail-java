@@ -1,6 +1,6 @@
 # Elastic Email Java SDK examples
 
-Small, runnable Java programs for common Elastic Email API v4 tasks: sending email, managing contacts, lists, templates and campaigns, and reading statistics.
+Small, runnable Java programs for common Elastic Email API v5 tasks: sending email, managing contacts, lists, templates and campaigns, and reading statistics.
 
 Each example in [functions/](functions) is a single file with one public class named after the file and a `main` method, so you can run it straight from source with `java <name>.java`. Next to every `.java` file is a `.md` walkthrough that explains the code step by step.
 
@@ -29,7 +29,7 @@ The SDK is published on [Maven Central](https://central.sonatype.com/artifact/co
     <dependency>
       <groupId>com.elasticemail</groupId>
       <artifactId>elasticemail</artifactId>
-      <version>4.5.2</version>
+      <version>5.0.0</version>
     </dependency>
   </dependencies>
 </project>
@@ -48,7 +48,7 @@ CP="$(cat "$PWD/classpath.txt")"
 git clone https://github.com/ElasticEmail/elasticemail-java.git
 cd elasticemail-java
 mvn -DskipTests package
-CP="$PWD/target/elasticemail-4.5.2.jar:$PWD/target/lib/*"
+CP="$PWD/target/elasticemail-5.0.0.jar:$PWD/target/lib/*"
 ```
 
 `mvn package` builds the SDK JAR and copies its dependencies to `target/lib/`.

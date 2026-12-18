@@ -20,7 +20,7 @@ public class deleteContact {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -29,7 +29,7 @@ public class deleteContact {
         String email = "johnsmith@domain.com";
 
         try {
-            contacts.contactsByEmailDelete(email);
+            contacts.contactsByEmailDelete(email, null);
             System.out.println("Contact deleted.");
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());

@@ -1,23 +1,23 @@
 # StatisticsApi
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**statisticsCampaignsByNameGet**](StatisticsApi.md#statisticsCampaignsByNameGet) | **GET** /statistics/campaigns/{name} | Load Campaign Stats |
-| [**statisticsCampaignsGet**](StatisticsApi.md#statisticsCampaignsGet) | **GET** /statistics/campaigns | Load Campaigns Stats |
-| [**statisticsChannelsByNameGet**](StatisticsApi.md#statisticsChannelsByNameGet) | **GET** /statistics/channels/{name} | Load Channel Stats |
-| [**statisticsChannelsGet**](StatisticsApi.md#statisticsChannelsGet) | **GET** /statistics/channels | Load Channels Stats |
-| [**statisticsGet**](StatisticsApi.md#statisticsGet) | **GET** /statistics | Load Statistics |
+| [**statisticsCampaignsByNameGet**](StatisticsApi.md#statisticsCampaignsByNameGet) | **GET** /statistics/campaigns/{name} | Load Campaign Statistics |
+| [**statisticsCampaignsGet**](StatisticsApi.md#statisticsCampaignsGet) | **GET** /statistics/campaigns | List Campaign Statistics |
+| [**statisticsChannelsByNameGet**](StatisticsApi.md#statisticsChannelsByNameGet) | **GET** /statistics/channels/{name} | Load Channel Statistics |
+| [**statisticsChannelsGet**](StatisticsApi.md#statisticsChannelsGet) | **GET** /statistics/channels | List Channel Statistics |
+| [**statisticsGet**](StatisticsApi.md#statisticsGet) | **GET** /statistics | Load Account Statistics |
 
 
 <a id="statisticsCampaignsByNameGet"></a>
 # **statisticsCampaignsByNameGet**
-> ChannelLogStatusSummary statisticsCampaignsByNameGet(name)
+> ChannelStatisticsSummaryApi5Envelope statisticsCampaignsByNameGet(name, xElasticEmailImpersonateAs)
 
-Load Campaign Stats
+Load Campaign Statistics
 
-Retrieve stats of an existing campaign. Required Access Level: ViewChannels
+Returns delivery and engagement totals for one campaign. Required Access Level: ViewChannels
 
 ### Example
 ```java
@@ -32,7 +32,7 @@ import com.elasticemail.api.StatisticsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -41,9 +41,10 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     StatisticsApi apiInstance = new StatisticsApi(defaultClient);
-    String name = "name_example"; // String | The name of the campaign to get.
+    String name = "name_example"; // String | Name of the campaign to retrieve.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      ChannelLogStatusSummary result = apiInstance.statisticsCampaignsByNameGet(name);
+      ChannelStatisticsSummaryApi5Envelope result = apiInstance.statisticsCampaignsByNameGet(name, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StatisticsApi#statisticsCampaignsByNameGet");
@@ -60,11 +61,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **name** | **String**| The name of the campaign to get. | |
+| **name** | **String**| Name of the campaign to retrieve. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**ChannelLogStatusSummary**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryApi5Envelope**](ChannelStatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -73,20 +75,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="statisticsCampaignsGet"></a>
 # **statisticsCampaignsGet**
-> List&lt;ChannelLogStatusSummary&gt; statisticsCampaignsGet(limit, offset)
+> ChannelStatisticsSummaryListApi5Envelope statisticsCampaignsGet(limit, offset, xElasticEmailImpersonateAs)
 
-Load Campaigns Stats
+List Campaign Statistics
 
-Returns a list of your Campaigns&#39; stats. Required Access Level: ViewChannels
+Returns statistics for the account&#39;s campaigns. Follow the page.next operation when page.has_more is true. Required Access Level: ViewChannels
 
 ### Example
 ```java
@@ -101,7 +104,7 @@ import com.elasticemail.api.StatisticsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -110,10 +113,11 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     StatisticsApi apiInstance = new StatisticsApi(defaultClient);
-    Integer limit = 100; // Integer | Maximum number of returned items.
-    Integer offset = 20; // Integer | How many items should be returned ahead.
+    Integer limit = 50; // Integer | How many campaign statistics to return.
+    Integer offset = 0; // Integer | How many campaign statistics to skip.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      List<ChannelLogStatusSummary> result = apiInstance.statisticsCampaignsGet(limit, offset);
+      ChannelStatisticsSummaryListApi5Envelope result = apiInstance.statisticsCampaignsGet(limit, offset, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StatisticsApi#statisticsCampaignsGet");
@@ -130,12 +134,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **limit** | **Integer**| Maximum number of returned items. | [optional] |
-| **offset** | **Integer**| How many items should be returned ahead. | [optional] |
+| **limit** | **Integer**| How many campaign statistics to return. | [optional] [default to 50] |
+| **offset** | **Integer**| How many campaign statistics to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**List&lt;ChannelLogStatusSummary&gt;**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryListApi5Envelope**](ChannelStatisticsSummaryListApi5Envelope.md)
 
 ### Authorization
 
@@ -144,20 +149,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="statisticsChannelsByNameGet"></a>
 # **statisticsChannelsByNameGet**
-> ChannelLogStatusSummary statisticsChannelsByNameGet(name)
+> ChannelStatisticsSummaryApi5Envelope statisticsChannelsByNameGet(name, xElasticEmailImpersonateAs)
 
-Load Channel Stats
+Load Channel Statistics
 
-Retrieve an existing channel stats. Required Access Level: ViewChannels
+Returns delivery and engagement totals for one named channel. Required Access Level: ViewChannels
 
 ### Example
 ```java
@@ -172,7 +178,7 @@ import com.elasticemail.api.StatisticsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -181,9 +187,10 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     StatisticsApi apiInstance = new StatisticsApi(defaultClient);
-    String name = "name_example"; // String | The name of the channel to get.
+    String name = "name_example"; // String | Name of the channel to retrieve.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      ChannelLogStatusSummary result = apiInstance.statisticsChannelsByNameGet(name);
+      ChannelStatisticsSummaryApi5Envelope result = apiInstance.statisticsChannelsByNameGet(name, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StatisticsApi#statisticsChannelsByNameGet");
@@ -200,11 +207,12 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **name** | **String**| The name of the channel to get. | |
+| **name** | **String**| Name of the channel to retrieve. | |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**ChannelLogStatusSummary**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryApi5Envelope**](ChannelStatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -213,20 +221,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="statisticsChannelsGet"></a>
 # **statisticsChannelsGet**
-> List&lt;ChannelLogStatusSummary&gt; statisticsChannelsGet(limit, offset)
+> ChannelStatisticsSummaryListApi5Envelope statisticsChannelsGet(limit, offset, xElasticEmailImpersonateAs)
 
-Load Channels Stats
+List Channel Statistics
 
-Returns a list of your Channels&#39; stats. Required Access Level: ViewChannels
+Returns statistics for the account&#39;s active non-campaign channels. Follow the page.next operation when page.has_more is true. Required Access Level: ViewChannels
 
 ### Example
 ```java
@@ -241,7 +250,7 @@ import com.elasticemail.api.StatisticsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -250,10 +259,11 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     StatisticsApi apiInstance = new StatisticsApi(defaultClient);
-    Integer limit = 100; // Integer | Maximum number of returned items.
-    Integer offset = 20; // Integer | How many items should be returned ahead.
+    Integer limit = 50; // Integer | How many channel statistics to return.
+    Integer offset = 0; // Integer | How many channel statistics to skip.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      List<ChannelLogStatusSummary> result = apiInstance.statisticsChannelsGet(limit, offset);
+      ChannelStatisticsSummaryListApi5Envelope result = apiInstance.statisticsChannelsGet(limit, offset, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StatisticsApi#statisticsChannelsGet");
@@ -270,12 +280,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **limit** | **Integer**| Maximum number of returned items. | [optional] |
-| **offset** | **Integer**| How many items should be returned ahead. | [optional] |
+| **limit** | **Integer**| How many channel statistics to return. | [optional] [default to 50] |
+| **offset** | **Integer**| How many channel statistics to skip. | [optional] [default to 0] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**List&lt;ChannelLogStatusSummary&gt;**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryListApi5Envelope**](ChannelStatisticsSummaryListApi5Envelope.md)
 
 ### Authorization
 
@@ -284,20 +295,21 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 
 <a id="statisticsGet"></a>
 # **statisticsGet**
-> LogStatusSummary statisticsGet(from, to)
+> StatisticsSummaryApi5Envelope statisticsGet(from, to, xElasticEmailImpersonateAs)
 
-Load Statistics
+Load Account Statistics
 
-Returns basic statistics. Required Access Level: ViewReports
+Returns aggregate account statistics for whole UTC calendar days from from through to, inclusive. When to is omitted, the range ends on the current UTC day. Required Access Level: ViewReports
 
 ### Example
 ```java
@@ -312,7 +324,7 @@ import com.elasticemail.api.StatisticsApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.elasticemail.com/v4");
+    defaultClient.setBasePath("https://api.elasticemail.com/v5");
     
     // Configure API key authorization: apikey
     ApiKeyAuth apikey = (ApiKeyAuth) defaultClient.getAuthentication("apikey");
@@ -321,10 +333,11 @@ public class Example {
     //apikey.setApiKeyPrefix("Token");
 
     StatisticsApi apiInstance = new StatisticsApi(defaultClient);
-    OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | Starting date for search in YYYY-MM-DDThh:mm:ss format.
-    OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | Ending date for search in YYYY-MM-DDThh:mm:ss format.
+    OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | UTC date and time. Its UTC calendar day is included as the first day in the range.
+    OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | Optional UTC date and time. Its UTC calendar day is included as the last day in the range; it must be later than from.
+    String xElasticEmailImpersonateAs = "xElasticEmailImpersonateAs_example"; // String | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account.
     try {
-      LogStatusSummary result = apiInstance.statisticsGet(from, to);
+      StatisticsSummaryApi5Envelope result = apiInstance.statisticsGet(from, to, xElasticEmailImpersonateAs);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling StatisticsApi#statisticsGet");
@@ -341,12 +354,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **from** | **OffsetDateTime**| Starting date for search in YYYY-MM-DDThh:mm:ss format. | |
-| **to** | **OffsetDateTime**| Ending date for search in YYYY-MM-DDThh:mm:ss format. | [optional] |
+| **from** | **OffsetDateTime**| UTC date and time. Its UTC calendar day is included as the first day in the range. | |
+| **to** | **OffsetDateTime**| Optional UTC date and time. Its UTC calendar day is included as the last day in the range; it must be later than from. | [optional] |
+| **xElasticEmailImpersonateAs** | **String**| Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | [optional] |
 
 ### Return type
 
-[**LogStatusSummary**](LogStatusSummary.md)
+[**StatisticsSummaryApi5Envelope**](StatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -355,10 +369,11 @@ public class Example {
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: application/json, application/problem+json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **0** | The call could not be completed. See &#x60;code&#x60; for the reason and &#x60;type&#x60; for its documentation. |  -  |
 

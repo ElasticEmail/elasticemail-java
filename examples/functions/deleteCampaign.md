@@ -44,10 +44,12 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
+
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
 
 Create a `CampaignsApi` and set the name of the campaign to delete:
 
@@ -57,11 +59,11 @@ CampaignsApi campaigns = new CampaignsApi(client);
 String name = "hello campaign";
 ```
 
-Call `campaignsByNameDelete`. It returns nothing when the campaign is deleted:
+Call `campaignsByCampaignnameDelete`. It returns without an error when the campaign is deleted:
 
 ```java
 try {
-    campaigns.campaignsByNameDelete(name);
+    campaigns.campaignsByCampaignnameDelete(name, null);
     System.out.println("Campaign deleted.");
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
@@ -96,7 +98,7 @@ public class deleteCampaign {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -105,7 +107,7 @@ public class deleteCampaign {
         String name = "hello campaign";
 
         try {
-            campaigns.campaignsByNameDelete(name);
+            campaigns.campaignsByCampaignnameDelete(name, null);
             System.out.println("Campaign deleted.");
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());

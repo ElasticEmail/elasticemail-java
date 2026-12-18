@@ -20,7 +20,7 @@ public class deleteCampaign {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -29,7 +29,7 @@ public class deleteCampaign {
         String name = "hello campaign";
 
         try {
-            campaigns.campaignsByNameDelete(name);
+            campaigns.campaignsByCampaignnameDelete(name, null);
             System.out.println("Campaign deleted.");
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());

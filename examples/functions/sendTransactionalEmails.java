@@ -10,12 +10,12 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.BodyContentType;
-import com.elasticemail.model.BodyPart;
+import com.elasticemail.model.EmailBodyPart;
+import com.elasticemail.model.EmailBodyType;
 import com.elasticemail.model.EmailContent;
-import com.elasticemail.model.EmailSend;
-import com.elasticemail.model.EmailTransactionalMessageData;
-import com.elasticemail.model.TransactionalRecipient;
+import com.elasticemail.model.EmailSendResult;
+import com.elasticemail.model.TransactionalEmail;
+import com.elasticemail.model.TransactionalEmailRecipients;
 
 import java.util.UUID;
 
@@ -28,26 +28,26 @@ public class sendTransactionalEmails {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
         // README:BEGIN quickstart
         EmailsApi emails = new EmailsApi(client);
 
-        EmailTransactionalMessageData message = new EmailTransactionalMessageData()
-            .recipients(new TransactionalRecipient()
+        TransactionalEmail message = new TransactionalEmail()
+            .recipients(new TransactionalEmailRecipients()
                 .addToItem("johnsmith@domain.com"))
             .content(new EmailContent()
                 .from("myemail@domain.com")
                 .replyTo("myemail@domain.com")
                 .subject("Example transactional email")
-                .addBodyItem(new BodyPart()
-                    .contentType(BodyContentType.HTML)
+                .addBodyItem(new EmailBodyPart()
+                    .contentType(EmailBodyType.HTML)
                     .content("<strong>Mail content.</strong>")
                     .charset("utf-8"))
-                .addBodyItem(new BodyPart()
-                    .contentType(BodyContentType.PLAIN_TEXT)
+                .addBodyItem(new EmailBodyPart()
+                    .contentType(EmailBodyType.PLAIN_TEXT)
                     .content("Mail content.")
                     .charset("utf-8")));
 
@@ -55,8 +55,8 @@ public class sendTransactionalEmails {
         String idempotencyKey = UUID.randomUUID().toString();
 
         try {
-            EmailSend result = emails.emailsTransactionalPost(message, idempotencyKey);
-            System.out.println("Email sent. TransactionID: " + result.getTransactionID());
+            EmailSendResult result = emails.emailsTransactionalPost(message, idempotencyKey, null).getData();
+            System.out.println("Email sent. TransactionID: " + result.getTransactionId());
             System.out.println("Idempotency-Key: " + idempotencyKey);
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());

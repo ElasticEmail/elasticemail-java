@@ -10,9 +10,7 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.ChannelLogStatusSummary;
-
-import java.util.List;
+import com.elasticemail.model.ChannelStatisticsSummaryListApi5Envelope;
 
 public class loadChannelsStats {
     public static void main(String[] args) {
@@ -23,7 +21,7 @@ public class loadChannelsStats {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -33,8 +31,8 @@ public class loadChannelsStats {
         int offset = 0;
 
         try {
-            List<ChannelLogStatusSummary> stats = statistics.statisticsChannelsGet(limit, offset);
-            System.out.println(stats);
+            ChannelStatisticsSummaryListApi5Envelope stats = statistics.statisticsChannelsGet(limit, offset, null);
+            System.out.println(stats.getData());
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
             System.exit(1);

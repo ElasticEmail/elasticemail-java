@@ -28,12 +28,13 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.BodyContentType;
-import com.elasticemail.model.BodyPart;
+import com.elasticemail.model.BulkEmail;
+import com.elasticemail.model.BulkEmailRecipient;
+import com.elasticemail.model.EmailBodyPart;
+import com.elasticemail.model.EmailBodyType;
 import com.elasticemail.model.EmailContent;
-import com.elasticemail.model.EmailMessageData;
-import com.elasticemail.model.EmailRecipient;
-import com.elasticemail.model.EmailSend;
+import com.elasticemail.model.EmailMergeField;
+import com.elasticemail.model.EmailSendResult;
 
 import java.util.UUID;
 ```
@@ -52,30 +53,32 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
+
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
 
 Create an `EmailsApi` and build the message: the recipients, each with their own merge fields, and the content. `{name}` in the body is replaced with each recipient's `name` field. Set both an HTML and a plain-text body. The `from` address must be on a domain you have verified in Elastic Email. Then create the `Idempotency-Key` for this send:
 
 ```java
 EmailsApi emails = new EmailsApi(client);
 
-EmailMessageData message = new EmailMessageData()
-    .addRecipientsItem(new EmailRecipient()
+BulkEmail message = new BulkEmail()
+    .addRecipientsItem(new BulkEmailRecipient()
         .email("johnsmith@domain.com")
-        .putFieldsItem("name", "John"))
+        .addFieldsItem(new EmailMergeField().name("name").value("John")))
     .content(new EmailContent()
         .from("myemail@domain.com")
         .replyTo("myemail@domain.com")
         .subject("Example email")
-        .addBodyItem(new BodyPart()
-            .contentType(BodyContentType.HTML)
+        .addBodyItem(new EmailBodyPart()
+            .contentType(EmailBodyType.HTML)
             .content("<strong>Hi {name}!</strong>")
             .charset("utf-8"))
-        .addBodyItem(new BodyPart()
-            .contentType(BodyContentType.PLAIN_TEXT)
+        .addBodyItem(new EmailBodyPart()
+            .contentType(EmailBodyType.PLAIN_TEXT)
             .content("Hi {name}!")
             .charset("utf-8")));
 
@@ -85,12 +88,12 @@ String idempotencyKey = UUID.randomUUID().toString();
 
 The call passes an `Idempotency-Key`. Create one key per logical send, before the first attempt, and reuse it only to retry that same send. If a retry reaches Elastic Email after the first request went through, it returns the stored response (same `TransactionID`) and sends nothing again.
 
-Call `emailsPost` with the message and the key, and print the `TransactionID` next to the key:
+Call `emailsPost` with the message and the key, and print the `TransactionID` from `data` next to the key:
 
 ```java
 try {
-    EmailSend result = emails.emailsPost(message, idempotencyKey);
-    System.out.println("TransactionID: " + result.getTransactionID()
+    EmailSendResult result = emails.emailsPost(message, idempotencyKey, null).getData();
+    System.out.println("TransactionID: " + result.getTransactionId()
         + ", Idempotency-Key: " + idempotencyKey);
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
@@ -115,12 +118,13 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.BodyContentType;
-import com.elasticemail.model.BodyPart;
+import com.elasticemail.model.BulkEmail;
+import com.elasticemail.model.BulkEmailRecipient;
+import com.elasticemail.model.EmailBodyPart;
+import com.elasticemail.model.EmailBodyType;
 import com.elasticemail.model.EmailContent;
-import com.elasticemail.model.EmailMessageData;
-import com.elasticemail.model.EmailRecipient;
-import com.elasticemail.model.EmailSend;
+import com.elasticemail.model.EmailMergeField;
+import com.elasticemail.model.EmailSendResult;
 
 import java.util.UUID;
 
@@ -133,26 +137,26 @@ public class sendBulkEmails {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
         EmailsApi emails = new EmailsApi(client);
 
-        EmailMessageData message = new EmailMessageData()
-            .addRecipientsItem(new EmailRecipient()
+        BulkEmail message = new BulkEmail()
+            .addRecipientsItem(new BulkEmailRecipient()
                 .email("johnsmith@domain.com")
-                .putFieldsItem("name", "John"))
+                .addFieldsItem(new EmailMergeField().name("name").value("John")))
             .content(new EmailContent()
                 .from("myemail@domain.com")
                 .replyTo("myemail@domain.com")
                 .subject("Example email")
-                .addBodyItem(new BodyPart()
-                    .contentType(BodyContentType.HTML)
+                .addBodyItem(new EmailBodyPart()
+                    .contentType(EmailBodyType.HTML)
                     .content("<strong>Hi {name}!</strong>")
                     .charset("utf-8"))
-                .addBodyItem(new BodyPart()
-                    .contentType(BodyContentType.PLAIN_TEXT)
+                .addBodyItem(new EmailBodyPart()
+                    .contentType(EmailBodyType.PLAIN_TEXT)
                     .content("Hi {name}!")
                     .charset("utf-8")));
 
@@ -160,8 +164,8 @@ public class sendBulkEmails {
         String idempotencyKey = UUID.randomUUID().toString();
 
         try {
-            EmailSend result = emails.emailsPost(message, idempotencyKey);
-            System.out.println("TransactionID: " + result.getTransactionID()
+            EmailSendResult result = emails.emailsPost(message, idempotencyKey, null).getData();
+            System.out.println("TransactionID: " + result.getTransactionId()
                 + ", Idempotency-Key: " + idempotencyKey);
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());

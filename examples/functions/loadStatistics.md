@@ -28,7 +28,7 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.LogStatusSummary;
+import com.elasticemail.model.StatisticsSummary;
 
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -48,10 +48,12 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
+
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
 
 Create a `StatisticsApi` and set the date range. `from` is required; pass `null` as `to` to count up to now:
 
@@ -62,11 +64,11 @@ OffsetDateTime from = OffsetDateTime.of(2026, 11, 1, 0, 0, 0, 0, ZoneOffset.UTC)
 OffsetDateTime to = OffsetDateTime.of(2026, 11, 30, 0, 0, 0, 0, ZoneOffset.UTC); // optional, null counts up to now
 ```
 
-Call `statisticsGet` and print the totals:
+Call `statisticsGet` and print the totals from `data`:
 
 ```java
 try {
-    LogStatusSummary summary = statistics.statisticsGet(from, to);
+    StatisticsSummary summary = statistics.statisticsGet(from, to, null).getData();
     System.out.println("Statistics from 2026-11-01 to 2026-11-30");
     System.out.println("Recipients: " + summary.getRecipients());
     System.out.println("Delivered: " + summary.getDelivered());
@@ -97,7 +99,7 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.LogStatusSummary;
+import com.elasticemail.model.StatisticsSummary;
 
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -111,7 +113,7 @@ public class loadStatistics {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -121,7 +123,7 @@ public class loadStatistics {
         OffsetDateTime to = OffsetDateTime.of(2026, 11, 30, 0, 0, 0, 0, ZoneOffset.UTC); // optional, null counts up to now
 
         try {
-            LogStatusSummary summary = statistics.statisticsGet(from, to);
+            StatisticsSummary summary = statistics.statisticsGet(from, to, null).getData();
             System.out.println("Statistics from 2026-11-01 to 2026-11-30");
             System.out.println("Recipients: " + summary.getRecipients());
             System.out.println("Delivered: " + summary.getDelivered());

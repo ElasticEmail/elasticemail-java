@@ -28,7 +28,7 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.Campaign;
+import com.elasticemail.model.CampaignDetailsApi5Envelope;
 ```
 
 Inside `main`, read the API key from the environment and stop with a clear message if it's missing:
@@ -45,10 +45,12 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
+
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
 
 Create a `CampaignsApi` and set the name of the campaign to load:
 
@@ -58,12 +60,12 @@ CampaignsApi campaigns = new CampaignsApi(client);
 String name = "hello campaign";
 ```
 
-Call `campaignsByNameGet` and print the campaign:
+Call `campaignsByCampaignnameGet` and print the campaign from `data`:
 
 ```java
 try {
-    Campaign campaign = campaigns.campaignsByNameGet(name);
-    System.out.println(campaign);
+    CampaignDetailsApi5Envelope campaign = campaigns.campaignsByCampaignnameGet(name, null);
+    System.out.println(campaign.getData());
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
     System.exit(1);
@@ -87,7 +89,7 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.Campaign;
+import com.elasticemail.model.CampaignDetailsApi5Envelope;
 
 public class loadCampaign {
     public static void main(String[] args) {
@@ -98,7 +100,7 @@ public class loadCampaign {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -107,8 +109,8 @@ public class loadCampaign {
         String name = "hello campaign";
 
         try {
-            Campaign campaign = campaigns.campaignsByNameGet(name);
-            System.out.println(campaign);
+            CampaignDetailsApi5Envelope campaign = campaigns.campaignsByCampaignnameGet(name, null);
+            System.out.println(campaign.getData());
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
             System.exit(1);

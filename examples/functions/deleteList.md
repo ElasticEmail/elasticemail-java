@@ -44,10 +44,12 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
+
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
 
 Create a `ListsApi` and set the name of the list to delete. The contacts on the list stay in your account:
 
@@ -57,11 +59,11 @@ ListsApi lists = new ListsApi(client);
 String name = "Best contacts";
 ```
 
-Call `listsByNameDelete`. It returns nothing when the list is deleted:
+Call `listsByListnameDelete`. It returns without an error when the list is deleted:
 
 ```java
 try {
-    lists.listsByNameDelete(name);
+    lists.listsByListnameDelete(name, null);
     System.out.println("List deleted.");
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
@@ -96,7 +98,7 @@ public class deleteList {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -105,7 +107,7 @@ public class deleteList {
         String name = "Best contacts";
 
         try {
-            lists.listsByNameDelete(name);
+            lists.listsByListnameDelete(name, null);
             System.out.println("List deleted.");
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());

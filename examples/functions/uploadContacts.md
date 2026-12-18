@@ -46,10 +46,12 @@ Configure the client with the API base URL and the key:
 
 ```java
 ApiClient client = Configuration.getDefaultApiClient();
-client.setBasePath("https://api.elasticemail.com/v4");
+client.setBasePath("https://api.elasticemail.com/v5");
 ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
 apikey.setApiKey(apiKey);
 ```
+
+Every API method takes, as its last argument, the email address of a subaccount to act for. The example passes `null`, so the call acts on your own account.
 
 Create a `ContactsApi` and point to the CSV file. The file needs an `Email` column; optional columns include `FirstName`, `LastName`, `Status`, `AllowUnsubscribe`, `ConsentDate`, `ConsentIP` and `ConsentTracking`. This example uses [files/contacts.csv](files/contacts.csv):
 
@@ -67,11 +69,11 @@ File csv = new File("files/contacts.csv");
 String listName = "example list";
 ```
 
-Call `contactsImportPost` with the list name, the file encoding and the file. The third argument is a URL to import a CSV from instead of a local file; it's `null` here. Elastic Email accepts the file and imports it in the background:
+Call `contactsImportPost` with the file, its name (sent in the `Content-Disposition` header), the list name and the file encoding. To import a CSV from a URL instead of a local file, call `contactsImportFromUrlPost`. The contacts are saved before the call returns:
 
 ```java
 try {
-    contacts.contactsImportPost(listName, "utf-8", null, csv);
+    contacts.contactsImportPost(csv, "attachment; filename=contacts.csv", listName, "utf-8", null);
     System.out.println("Contacts uploaded.");
 } catch (ApiException e) {
     System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
@@ -110,7 +112,7 @@ public class uploadContacts {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -120,7 +122,7 @@ public class uploadContacts {
         String listName = "example list";
 
         try {
-            contacts.contactsImportPost(listName, "utf-8", null, csv);
+            contacts.contactsImportPost(csv, "attachment; filename=contacts.csv", listName, "utf-8", null);
             System.out.println("Contacts uploaded.");
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());

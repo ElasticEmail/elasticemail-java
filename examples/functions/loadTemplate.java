@@ -10,7 +10,7 @@ import com.elasticemail.client.ApiClient;
 import com.elasticemail.client.ApiException;
 import com.elasticemail.client.Configuration;
 import com.elasticemail.client.auth.ApiKeyAuth;
-import com.elasticemail.model.Template;
+import com.elasticemail.model.TemplateDetailsApi5Envelope;
 
 public class loadTemplate {
     public static void main(String[] args) {
@@ -21,7 +21,7 @@ public class loadTemplate {
         }
 
         ApiClient client = Configuration.getDefaultApiClient();
-        client.setBasePath("https://api.elasticemail.com/v4");
+        client.setBasePath("https://api.elasticemail.com/v5");
         ApiKeyAuth apikey = (ApiKeyAuth) client.getAuthentication("apikey");
         apikey.setApiKey(apiKey);
 
@@ -30,8 +30,8 @@ public class loadTemplate {
         String name = "hello_template";
 
         try {
-            Template template = templates.templatesByNameGet(name);
-            System.out.println(template);
+            TemplateDetailsApi5Envelope template = templates.templatesByTemplatenameGet(name, null);
+            System.out.println(template.getData());
         } catch (ApiException e) {
             System.err.println("Elastic Email API error " + e.getCode() + ": " + e.getResponseBody());
             System.exit(1);
